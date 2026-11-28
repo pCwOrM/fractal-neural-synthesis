@@ -89,7 +89,7 @@ flowchart LR
 ### 🎓 Academic Authorship & Research Affiliations
 * **Volkan Dagli** *(Corresponding Author, Lead Architect & IP Representative)*  
   Anadolu University, Eskişehir, Türkiye  
-  ORCID: [`0009-0000-1587-8703`](https://orcid.org/0009-0000-1587-8703) • GitHub: [`@pCwOrM`](https://github.com/pCwOrM)
+  ORCID: [`0009-0000-1587-8703`](https://orcid.org/0009-0000-1587-8703) • GitHub: [`@pCwOrM`](https://github.com/pCwOrM) • [dblp](https://dblp.org/pid/117/8590.html)
 
 * **Dr. Zerrin Dagli** *(Co-Author: Procedural Pedagogy & Computational Learning Dynamics)*  
   Mersin University, Mersin, Türkiye  

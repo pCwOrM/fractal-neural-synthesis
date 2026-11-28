@@ -44,6 +44,9 @@ identifiers:
   - type: other
     value: "TR 2026/020266"
     description: "TÜRKPATENT National Priority Application (Holomorphic Dynamics & Deterministic Edge Execution)"
+  - type: url
+    value: "https://dblp.org/pid/117/8590.html"
+    description: "dblp Computer Science Bibliography Author Record"
 keywords:
   - "Fractal Neural Synthesis"
   - "Procedural Weight Generation"
