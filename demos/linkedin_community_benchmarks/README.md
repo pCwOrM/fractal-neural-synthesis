@@ -36,3 +36,10 @@ Runnable, zero-bloat Python benchmarks built directly in response to systems, ha
 - **Key finding:** Generator storage stays constant at **24 bytes** (`128 KB -> 1024 KB` saved at `4096-D`, `0.0035–0.0118 ms/window`), while single-layer `H=64` burst accuracy drops from `63.33%` (`512-D`) to `53.33%` (`4096-D`) without a compact per-channel pooling/spectral front-end — showing clearly where a lightweight feature extractor should sit before the 24-byte layer.
 
 ![Biosignal Scaling](../../figures/bench_05_biosignal_scaling.png)
+
+## 6. In-Envelope Governed Topology Adaptation Simulation
+- **Script:** [`bench_06_governed_topology_sim.py`](bench_06_governed_topology_sim.py)
+- **Questions addressed:** *Dr. Thomas R. Glück* (keeping `GROW`, `PRUNE`, and `REWIRE` versioned, auditable, collision-free, and formally enclosed).
+- **Key finding:** Over a 10-step structural adaptation sequence using 24-byte `(cx, cy, zoom)` module descriptors, disjoint aperture partitions (`P0..P7`), and an invariant-preserving commit gate, **7** safe transitions commit with a chained `SHA-256` ledger while **3** unsafe edits (partition collision, stability-corridor violation, locked-core prune) roll back cleanly inside the envelope with **`0.000000` L2 drift** on verified core modules.
+
+![Governed Topology Simulation](../../figures/bench_06_governed_topology_sim.png)
