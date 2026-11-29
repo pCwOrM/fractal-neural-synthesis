@@ -5,7 +5,7 @@ Runnable, zero-bloat Python benchmarks built directly in response to systems, ha
 ## 1. Per-Inference Op Counts & Wider-Layer Energy Scaling
 - **Script:** [`bench_01_opcount_scaling.py`](bench_01_opcount_scaling.py)
 - **Questions addressed:** *faizan ahmed* & *David Leon* (memory-traffic vs. compute trade-off, iterations per generated weight, wider layers).
-- **Key finding:** On the Universal Cusp (`zoom=45.0`), early-escape keeps mean iterations at `14.94` (`max_iter=16`) to `18.13` (`max_iter=100`), or `104.6–126.9` FP64 ops/pixel vs. `~53.3` FP64-equivalent ops for a 4-byte DRAM fetch. On a strict 1:1 per-weight basis without caching, compute exceeds DRAM fetch energy by `~1.96x–2.37x` — meaning FNS wins specifically when Flash/SRAM capacity cannot hold static weights (24 B vs. 524 KB at `W=2048`) or when one synthesized patch/quadtree is amortized across batches/channels.
+- **Key finding:** On the Universal Cusp (`zoom=45.0`), early-escape keeps mean iterations at `14.94` (`max_iter=16`) to `18.13` (`max_iter=100`), or `104.6–126.9` FP64 ops/pixel vs. `~53.3` FP64-equivalent ops for a 4-byte DRAM fetch. On a strict 1:1 per-weight basis without caching, compute exceeds DRAM fetch energy by `~1.96x–2.37x` — meaning the FNS boundary kernel wins specifically when Flash/SRAM capacity cannot hold static weights (24 B vs. 524 KB at `W=2048`) or when one synthesized patch/quadtree is amortized across batches/channels.
 
 ![Op Count & Wider Layer Scaling](../../figures/bench_01_opcount_scaling.png)
 

@@ -3,7 +3,7 @@
 Benchmark 1: Per-Inference Op Counts, Iteration Counts & Wider-Layer Scaling
 (Addresses faizan ahmed & David Leon on memory-traffic vs. compute trade-offs).
 
-Uses real vectorized Mandelbrot escape dynamics from src/mandelbrot_core.py and
+Uses real vectorized FNS boundary dynamics from src/mandelbrot_core.py and
 compares:
   - Stored-Weight FP32 / INT8 MLP baseline (DRAM/Flash read energy + MACs)
   - FNS 24-byte seed generator at max_iter in {16, 32, 64, 100}
