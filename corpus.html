@@ -736,6 +736,105 @@
       font-size: 0.84rem;
     }
 
+    .paper-card.pulse-focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35), 0 14px 36px rgba(56, 189, 248, 0.2);
+    }
+
+    /* 3D Research & Proof Cosmos */
+    .cosmos3d-wrap {
+      background: radial-gradient(ellipse at 50% 42%, #0d1d3a 0%, #060b18 58%, #03050a 100%);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      border-radius: 20px;
+      margin-bottom: 32px;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+    }
+    .cosmos3d-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 18px 22px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .cosmos3d-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .c3d-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .c3d-btn:hover { border-color: var(--cyan); color: #fff; }
+    .c3d-btn.active { background: rgba(56, 189, 248, 0.22); border-color: var(--cyan); color: #e0f2fe; }
+    .cosmos3d-stage {
+      position: relative;
+      height: 520px;
+      width: 100%;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .cosmos3d-stage.dragging { cursor: grabbing; }
+    .cosmos3d-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .cosmos3d-legend {
+      position: absolute;
+      left: 16px;
+      top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      pointer-events: none;
+      background: rgba(4, 7, 15, 0.62);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cosmos3d-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .cosmos3d-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .cosmos3d-inspector {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 22px;
+      background: rgba(4, 7, 15, 0.85);
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+      min-height: 68px;
+    }
+    .c3d-info { flex: 1 1 320px; min-width: 0; }
+    .c3d-info-title { font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .c3d-info-meta { font-family: var(--font-mono); font-size: 0.76rem; color: var(--cyan); margin-top: 2px; }
+    .c3d-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    @media (max-width: 768px) {
+      .cosmos3d-head { padding: 14px 14px 10px; }
+      .cosmos3d-stage { height: 390px; }
+      .cosmos3d-inspector { padding: 12px 14px; }
+      .c3d-info-title { white-space: normal; font-size: 0.9rem; }
+      .c3d-btn { min-height: 34px; }
+    }
+
     @media (max-width: 768px) {
       .container { padding: 20px 14px 68px; }
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -947,6 +1046,49 @@
       </div>
     </section>
 
+    <!-- 3D Research & Proof Cosmos -->
+    <section class="cosmos3d-wrap" id="researchCosmosSection" aria-label="Interactive 3D Research Constellation">
+      <div class="cosmos3d-head">
+        <div>
+          <div style="font-size:0.75rem;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:1px;" id="c3dEyebrow">INTERACTIVE 3D KNOWLEDGE TOPOLOGY</div>
+          <h2 style="font-family:var(--font-display);font-size:1.38rem;color:#fff;margin:2px 0 0;" id="c3dTitle">The 21-Work Proof &amp; Citation Cosmos</h2>
+        </div>
+        <div class="cosmos3d-controls">
+          <button type="button" class="c3d-btn active" data-c3d-filter="all" onclick="setCosmosFilter('all', this)">All (21)</button>
+          <button type="button" class="c3d-btn" data-c3d-filter="formal" onclick="setCosmosFilter('formal', this)">Lean 4</button>
+          <button type="button" class="c3d-btn" data-c3d-filter="math" onclick="setCosmosFilter('math', this)">Math &amp; GPU</button>
+          <button type="button" class="c3d-btn" data-c3d-filter="neural" onclick="setCosmosFilter('neural', this)">Neural &amp; Bio</button>
+          <button type="button" class="c3d-btn" data-c3d-filter="crypto" onclick="setCosmosFilter('crypto', this)">DeFi &amp; OEV</button>
+          <button type="button" class="c3d-btn" id="c3dAutoBtn" onclick="toggleCosmosAuto()">Pause Orbit</button>
+          <button type="button" class="c3d-btn" onclick="zoomCosmos(1.18)" aria-label="Zoom in">+</button>
+          <button type="button" class="c3d-btn" onclick="zoomCosmos(0.85)" aria-label="Zoom out">&minus;</button>
+          <button type="button" class="c3d-btn" onclick="resetCosmosView()" id="c3dResetBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="cosmos3d-stage" id="cosmos3dStage">
+        <canvas id="cosmos3dCanvas"></canvas>
+        <div class="cosmos3d-legend">
+          <span><i style="background:#a855f7"></i>Lean 4</span>
+          <span><i style="background:#f6b73c"></i>Math &amp; GPU</span>
+          <span><i style="background:#10b981"></i>DeFi &amp; OEV</span>
+          <span><i style="background:#38bdf8"></i>Neural &amp; OED</span>
+          <span><i style="background:#f43f5e"></i>Pedagogy</span>
+        </div>
+      </div>
+
+      <div class="cosmos3d-inspector" id="cosmos3dInspector">
+        <div class="c3d-info">
+          <div class="c3d-info-title" id="c3dSelTitle">Fractal Neural Synthesis: 21-Work Orbital Constellation</div>
+          <div class="c3d-info-meta" id="c3dSelMeta">Drag to orbit &middot; Hover or tap any star to inspect its theorem/DOI lineage</div>
+        </div>
+        <div class="c3d-actions" id="c3dSelActions" style="display:none;">
+          <button type="button" class="btn-action" id="c3dJumpBtn" onclick="jumpToSelectedStar()">Jump to Card &darr;</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-action primary" id="c3dOpenBtn">Open DOI / arXiv ↗</a>
+        </div>
+      </div>
+    </section>
+
     <div class="controls-wrap">
       <div class="search-row">
         <div class="search-box">
@@ -990,7 +1132,7 @@
     </div>
 
     <div class="corpus-grid" id="corpusGrid">
-      <article class="paper-card accent-purple" data-category="crypto formal" data-venues="zenodo lean4" data-date="2026-11-30" data-flagship="1" data-order="0" data-search="formal verification of sequencer validity predicates and transient-storage atomic solvers in multi-path defi liquidation bekirhan dağlı , volkan dağlı , dr. zerrin dağlı , dağhan dağlı (itouch systems · anadolu univ. · mersin univ. · toros univ.) zenodo: 10.5281/zenodo.24668311 november 30, 2026 · v1.0.0 crypto formal zenodo lean4">
+      <article id="card-dagli2026orakexec" class="paper-card accent-purple" data-category="crypto formal" data-venues="zenodo lean4" data-date="2026-11-30" data-flagship="1" data-order="0" data-search="formal verification of sequencer validity predicates and transient-storage atomic solvers in multi-path defi liquidation bekirhan dağlı , volkan dağlı , dr. zerrin dağlı , dağhan dağlı (itouch systems · anadolu univ. · mersin univ. · toros univ.) zenodo: 10.5281/zenodo.24668311 november 30, 2026 · v1.0.0 crypto formal zenodo lean4">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge formal">Lean 4 · 22 Theorems (0 Sorry)</div>
@@ -1010,7 +1152,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-emerald" data-category="crypto formal" data-venues="zenodo arxiv ssrn lean4" data-date="2026-11-29" data-flagship="1" data-order="1" data-search="formal runtime verification of cross-chain liquidation monitors and oracle-auction ordering logic volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) zenodo: 10.5281/zenodo.24665254 november 29, 2026 · v3.0.0 crypto formal zenodo arxiv ssrn lean4">
+      <article id="card-dagli2026oev" class="paper-card accent-emerald" data-category="crypto formal" data-venues="zenodo arxiv ssrn lean4" data-date="2026-11-29" data-flagship="1" data-order="1" data-search="formal runtime verification of cross-chain liquidation monitors and oracle-auction ordering logic volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) zenodo: 10.5281/zenodo.24665254 november 29, 2026 · v3.0.0 crypto formal zenodo arxiv ssrn lean4">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge crypto">DeFi OEV · Lean 4 RV</div>
@@ -1031,7 +1173,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-cyan" data-category="decision formal neural" data-venues="zenodo arxiv lean4" data-date="2026-11-29" data-flagship="1" data-order="2" data-search="universal procedural boundary decision map: constant-storage real-time edge triage across heterogeneous domains (version 3.0) volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) zenodo: 10.5281/zenodo.24664572 · arxiv:2609.25498 november 29, 2026 · v3.0 decision formal neural zenodo arxiv lean4">
+      <article id="card-dagli2026werr" class="paper-card accent-cyan" data-category="decision formal neural" data-venues="zenodo arxiv lean4" data-date="2026-11-29" data-flagship="1" data-order="2" data-search="universal procedural boundary decision map: constant-storage real-time edge triage across heterogeneous domains (version 3.0) volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) zenodo: 10.5281/zenodo.24664572 · arxiv:2609.25498 november 29, 2026 · v3.0 decision formal neural zenodo arxiv lean4">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge">Edge Triage · WERR Map v3.0</div>
@@ -1053,7 +1195,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-purple" data-category="math formal" data-venues="zenodo lean4" data-date="2026-11-29" data-flagship="1" data-order="3" data-search="machine-checked formalization and bidirectional specification equivalence of residue-conditioned natural density in lean 4 volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) zenodo: 10.5281/zenodo.24663045 november 29, 2026 · v3.1.0 math formal zenodo lean4">
+      <article id="card-dagli2026gdt" class="paper-card accent-purple" data-category="math formal" data-venues="zenodo lean4" data-date="2026-11-29" data-flagship="1" data-order="3" data-search="machine-checked formalization and bidirectional specification equivalence of residue-conditioned natural density in lean 4 volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) zenodo: 10.5281/zenodo.24663045 november 29, 2026 · v3.1.0 math formal zenodo lean4">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge formal">Lean 4 · 60 Theorems (0 Sorry)</div>
@@ -1073,7 +1215,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-gold" data-category="math" data-venues="zenodo" data-date="2026-11-29" data-flagship="1" data-order="4" data-search="shared-basis 128-bit fixed-point gpu extraction of six fundamental logarithms at the 6-trillionth bit on a single consumer laptop dağhan dağlı , volkan dağlı , dr. zerrin dağlı (toros univ. · anadolu univ. · mersin univ.) zenodo: 10.5281/zenodo.24655507 november 29, 2026 · v1.0.1 math zenodo">
+      <article id="card-dagli2026werrlog6" class="paper-card accent-gold" data-category="math" data-venues="zenodo" data-date="2026-11-29" data-flagship="1" data-order="4" data-search="shared-basis 128-bit fixed-point gpu extraction of six fundamental logarithms at the 6-trillionth bit on a single consumer laptop dağhan dağlı , volkan dağlı , dr. zerrin dağlı (toros univ. · anadolu univ. · mersin univ.) zenodo: 10.5281/zenodo.24655507 november 29, 2026 · v1.0.1 math zenodo">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge math">CUDA · 6-Trillionth Bit</div>
@@ -1093,7 +1235,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-cyan" data-category="decision neural" data-venues="zenodo arxiv" data-date="2026-11-29" data-flagship="1" data-order="5" data-search="orbital error dynamics: self-organized boundary surfing, heavy-tailed stochastic escape, and adaptive gradient gating in zero-storage procedural neural synthesis (version 4.0) volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) zenodo: 10.5281/zenodo.24642180 · arxiv:2609.30115 november 29, 2026 · v4.0.0 decision neural zenodo arxiv">
+      <article id="card-dagli2026oed" class="paper-card accent-cyan" data-category="decision neural" data-venues="zenodo arxiv" data-date="2026-11-29" data-flagship="1" data-order="5" data-search="orbital error dynamics: self-organized boundary surfing, heavy-tailed stochastic escape, and adaptive gradient gating in zero-storage procedural neural synthesis (version 4.0) volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) zenodo: 10.5281/zenodo.24642180 · arxiv:2609.30115 november 29, 2026 · v4.0.0 decision neural zenodo arxiv">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge">Orbital Dynamics · v4.0.0</div>
@@ -1115,7 +1257,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-cyan" data-category="neural decision" data-venues="zenodo arxiv ssrn" data-date="2026-11-24" data-flagship="1" data-order="6" data-search="fractal neural synthesis: constant-storage procedural weight derivation via complex quadratic boundary dynamics volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) arxiv:2611.32393 · zenodo: 24495977 · ssrn: 7659198 november 24, 2026 · v4.0 neural decision zenodo arxiv ssrn">
+      <article id="card-dagli2026fns" class="paper-card accent-cyan" data-category="neural decision" data-venues="zenodo arxiv ssrn" data-date="2026-11-24" data-flagship="1" data-order="6" data-search="fractal neural synthesis: constant-storage procedural weight derivation via complex quadratic boundary dynamics volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) arxiv:2611.32393 · zenodo: 24495977 · ssrn: 7659198 november 24, 2026 · v4.0 neural decision zenodo arxiv ssrn">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge">Flagship · arXiv:2611.32393</div>
@@ -1137,7 +1279,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-purple" data-category="math formal" data-venues="zenodo arxiv lean4" data-date="2026-11-22" data-flagship="0" data-order="7" data-search="formal lean 4 models and proofs of permutation group orders and orbit-stabilizer algorithms for gap (phase 3, release v0.3.0) dağhan dağlı , volkan dağlı , dr. zerrin dağlı (toros univ. · anadolu univ. · mersin univ.) zenodo: 10.5281/zenodo.24448459 november 22, 2026 · phase 3 v0.3.0 math formal zenodo arxiv lean4">
+      <article id="card-dagli2026gap3" class="paper-card accent-purple" data-category="math formal" data-venues="zenodo arxiv lean4" data-date="2026-11-22" data-flagship="0" data-order="7" data-search="formal lean 4 models and proofs of permutation group orders and orbit-stabilizer algorithms for gap (phase 3, release v0.3.0) dağhan dağlı , volkan dağlı , dr. zerrin dağlı (toros univ. · anadolu univ. · mersin univ.) zenodo: 10.5281/zenodo.24448459 november 22, 2026 · phase 3 v0.3.0 math formal zenodo arxiv lean4">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge formal">Lean 4 · 30 Theorems (0 Sorry)</div>
@@ -1158,7 +1300,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-purple" data-category="math formal" data-venues="zenodo arxiv lean4" data-date="2026-11-08" data-flagship="0" data-order="8" data-search="spectral stability, fatou basin contraction, and machine-checked multipliers in holomorphic extensions of generalized collatz / syracuse dynamics volkan dağlı , dr. zerrin dağlı , dağhan dağlı et al. (anadolu univ. · itouch systems · mersin univ. · toros univ.) arxiv:2611.11641 · zenodo: 24060394 november 8, 2026 · v1 math formal zenodo arxiv lean4">
+      <article id="card-dagli2026collatz" class="paper-card accent-purple" data-category="math formal" data-venues="zenodo arxiv lean4" data-date="2026-11-08" data-flagship="0" data-order="8" data-search="spectral stability, fatou basin contraction, and machine-checked multipliers in holomorphic extensions of generalized collatz / syracuse dynamics volkan dağlı , dr. zerrin dağlı , dağhan dağlı et al. (anadolu univ. · itouch systems · mersin univ. · toros univ.) arxiv:2611.11641 · zenodo: 24060394 november 8, 2026 · v1 math formal zenodo arxiv lean4">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge formal">Lean 4 · 20 Theorems (0 Sorry)</div>
@@ -1178,7 +1320,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-gold" data-category="math" data-venues="zenodo" data-date="2026-10-17" data-flagship="1" data-order="9" data-search="werr multi-layer algebraic sieve &amp; vélu isogeny engine: 100% conductor certification (log n) and high-rank elliptic curve records on the nsf icarm leaderboard volkan dağlı , dr. zerrin dağlı , dağhan dağlı (nsf icarm contributor: user/114) zenodo: 10.5281/zenodo.23436283 october 17, 2026 · v1 math zenodo">
+      <article id="card-dagli2026sieve" class="paper-card accent-gold" data-category="math" data-venues="zenodo" data-date="2026-10-17" data-flagship="1" data-order="9" data-search="werr multi-layer algebraic sieve &amp; vélu isogeny engine: 100% conductor certification (log n) and high-rank elliptic curve records on the nsf icarm leaderboard volkan dağlı , dr. zerrin dağlı , dağhan dağlı (nsf icarm contributor: user/114) zenodo: 10.5281/zenodo.23436283 october 17, 2026 · v1 math zenodo">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge math">NSF ICARM · 30 #1 Records</div>
@@ -1197,7 +1339,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-purple" data-category="math formal" data-venues="zenodo lean4" data-date="2026-10-12" data-flagship="0" data-order="10" data-search="machine-certified formalization of the 24-dimensional niemeier lattice a₈³, k3 hodge duality and umbral moonshine volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) zenodo: 10.5281/zenodo.23324067 october 12, 2026 · v1 math formal zenodo lean4">
+      <article id="card-dagli2026niemeier" class="paper-card accent-purple" data-category="math formal" data-venues="zenodo lean4" data-date="2026-10-12" data-flagship="0" data-order="10" data-search="machine-certified formalization of the 24-dimensional niemeier lattice a₈³, k3 hodge duality and umbral moonshine volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) zenodo: 10.5281/zenodo.23324067 october 12, 2026 · v1 math formal zenodo lean4">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge formal">Moonshine · Lean 4 Certified</div>
@@ -1216,7 +1358,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-purple" data-category="formal decision neural" data-venues="zenodo lean4" data-date="2026-10-10" data-flagship="0" data-order="11" data-search="güneş dili: deterministic morpho-semantic tokenization, machine-checked lean 4 verification, and bio-synthetic neural resonance in the werr corpus volkan dağlı , bekirhan dağlı , dağhan dağlı , semih salar , dr. zerrin dağlı zenodo: 10.5281/zenodo.23273006 october 10, 2026 · v1 formal decision neural zenodo lean4">
+      <article id="card-dagli2026gunes" class="paper-card accent-purple" data-category="formal decision neural" data-venues="zenodo lean4" data-date="2026-10-10" data-flagship="0" data-order="11" data-search="güneş dili: deterministic morpho-semantic tokenization, machine-checked lean 4 verification, and bio-synthetic neural resonance in the werr corpus volkan dağlı , bekirhan dağlı , dağhan dağlı , semih salar , dr. zerrin dağlı zenodo: 10.5281/zenodo.23273006 october 10, 2026 · v1 formal decision neural zenodo lean4">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge formal">Morpho-Semantics · Lean 4</div>
@@ -1237,7 +1379,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-gold" data-category="math formal" data-venues="zenodo arxiv lean4" data-date="2026-10-09" data-flagship="1" data-order="12" data-search="bipartite carrier compression and machine-certified bounds in schönhage trilinear multiplication tensors volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) arxiv:2610.14263 · zenodo: 23268580 october 9, 2026 · v1 math formal zenodo arxiv lean4">
+      <article id="card-dagli2026schonhage" class="paper-card accent-gold" data-category="math formal" data-venues="zenodo arxiv lean4" data-date="2026-10-09" data-flagship="1" data-order="12" data-search="bipartite carrier compression and machine-certified bounds in schönhage trilinear multiplication tensors volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) arxiv:2610.14263 · zenodo: 23268580 october 9, 2026 · v1 math formal zenodo arxiv lean4">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge math">World Record · CrocSwap PR #226</div>
@@ -1259,7 +1401,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-gold" data-category="math neural aerospace" data-venues="iac" data-date="2026-10-09" data-flagship="0" data-order="13" data-search="a design-driven systems engineering approach for the structural optimization of a hybrid aa7075-carbon composite cubesat with ceramic-infused resin integration volkan dağlı , bekirhan dağlı , burak salar , i̇nan ünlü , dağhan dağlı iac-26,c2,ipb,29,x116258 october 9, 2026 · iac 2026 (c2) math neural aerospace iac">
+      <article id="card-dagli2026iac" class="paper-card accent-gold" data-category="math neural aerospace" data-venues="iac" data-date="2026-10-09" data-flagship="0" data-order="13" data-search="a design-driven systems engineering approach for the structural optimization of a hybrid aa7075-carbon composite cubesat with ceramic-infused resin integration volkan dağlı , bekirhan dağlı , burak salar , i̇nan ünlü , dağhan dağlı iac-26,c2,ipb,29,x116258 october 9, 2026 · iac 2026 (c2) math neural aerospace iac">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge math">Aerospace · IAC 2026</div>
@@ -1279,7 +1421,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-rose" data-category="edu formal decision" data-venues="zenodo ssrn lean4" data-date="2026-10-03" data-flagship="0" data-order="14" data-search="procedural fractal pedagogy: resolving the saturn school disequilibrium paradox in self-directed ai education via zero-storage mandelbrot boundary reflexes dr. zerrin dağlı , volkan dağlı , dağhan dağlı (mersin univ. · anadolu univ. · toros univ.) zenodo: 10.5281/zenodo.23128224 · ssrn: 7641538 october 3, 2026 · v4 edu formal decision zenodo ssrn lean4">
+      <article id="card-dagli2026werredur" class="paper-card accent-rose" data-category="edu formal decision" data-venues="zenodo ssrn lean4" data-date="2026-10-03" data-flagship="0" data-order="14" data-search="procedural fractal pedagogy: resolving the saturn school disequilibrium paradox in self-directed ai education via zero-storage mandelbrot boundary reflexes dr. zerrin dağlı , volkan dağlı , dağhan dağlı (mersin univ. · anadolu univ. · toros univ.) zenodo: 10.5281/zenodo.23128224 · ssrn: 7641538 october 3, 2026 · v4 edu formal decision zenodo ssrn lean4">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge edu">Pedagogy · WerreduR v4</div>
@@ -1300,7 +1442,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-cyan" data-category="neural" data-venues="zenodo" data-date="2026-10-01" data-flagship="1" data-order="15" data-search="bio-synthetic neuromorphic interfacing: integration of a zero-memory fractal decision engine with the whole-brain drosophila melanogaster connectome dağhan dağlı , volkan dağlı , dr. zerrin dağlı (toros univ. · anadolu univ. · mersin univ.) zenodo: 10.5281/zenodo.23072929 october 1, 2026 · v2 neural zenodo">
+      <article id="card-dagli2026werrsoma" class="paper-card accent-cyan" data-category="neural" data-venues="zenodo" data-date="2026-10-01" data-flagship="1" data-order="15" data-search="bio-synthetic neuromorphic interfacing: integration of a zero-memory fractal decision engine with the whole-brain drosophila melanogaster connectome dağhan dağlı , volkan dağlı , dr. zerrin dağlı (toros univ. · anadolu univ. · mersin univ.) zenodo: 10.5281/zenodo.23072929 october 1, 2026 · v2 neural zenodo">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge">Connectomics · 158K Neurons</div>
@@ -1321,7 +1463,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-purple" data-category="math formal" data-venues="zenodo lean4" data-date="2026-09-30" data-flagship="0" data-order="16" data-search="unitary black hole page curve reconstruction via dynamical horizon orbifolds, gkp modular stabilizers, and lean 4 formal verification: the canonical cumulative synthesis volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) zenodo: 10.5281/zenodo.23072120 september 30, 2026 · v5 math formal zenodo lean4">
+      <article id="card-dagli2026pagecurve" class="paper-card accent-purple" data-category="math formal" data-venues="zenodo lean4" data-date="2026-09-30" data-flagship="0" data-order="16" data-search="unitary black hole page curve reconstruction via dynamical horizon orbifolds, gkp modular stabilizers, and lean 4 formal verification: the canonical cumulative synthesis volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) zenodo: 10.5281/zenodo.23072120 september 30, 2026 · v5 math formal zenodo lean4">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge formal">Quantum Gravity · Lean 4</div>
@@ -1340,7 +1482,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-purple" data-category="math formal" data-venues="zenodo arxiv lean4" data-date="2026-09-29" data-flagship="0" data-order="17" data-search="machine-checked computational group theory in lean 4: operational schreier-sims stabilizer chains, bsgs sifting, and backtrack ordered partitions volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) arxiv:2609.38492 · zenodo: 23045504 september 29, 2026 · v0.2.0 math formal zenodo arxiv lean4">
+      <article id="card-dagli2026gap" class="paper-card accent-purple" data-category="math formal" data-venues="zenodo arxiv lean4" data-date="2026-09-29" data-flagship="0" data-order="17" data-search="machine-checked computational group theory in lean 4: operational schreier-sims stabilizer chains, bsgs sifting, and backtrack ordered partitions volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) arxiv:2609.38492 · zenodo: 23045504 september 29, 2026 · v0.2.0 math formal zenodo arxiv lean4">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge formal">Lean 4 · 35 Theorems (0 Sorry)</div>
@@ -1362,7 +1504,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-purple" data-category="formal decision" data-venues="zenodo arxiv lean4" data-date="2026-09-26" data-flagship="0" data-order="18" data-search="zero-storage procedural neural synthesis via boundary dynamics: formal verification in lean 4 and bare-metal gauntlet validation volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) arxiv:2609.33066 · zenodo: 22983889 september 26, 2026 · v2 formal decision zenodo arxiv lean4">
+      <article id="card-dagli2026paper5" class="paper-card accent-purple" data-category="formal decision" data-venues="zenodo arxiv lean4" data-date="2026-09-26" data-flagship="0" data-order="18" data-search="zero-storage procedural neural synthesis via boundary dynamics: formal verification in lean 4 and bare-metal gauntlet validation volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) arxiv:2609.33066 · zenodo: 22983889 september 26, 2026 · v2 formal decision zenodo arxiv lean4">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge formal">Lean 4 · 10 Theorems (0 Sorry)</div>
@@ -1384,7 +1526,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-emerald" data-category="crypto decision" data-venues="zenodo arxiv ssrn" data-date="2026-09-24" data-flagship="0" data-order="19" data-search="werracle: sub-cent intra-block ai reflex oracles and flash-loan circuit breakers for evm smart contracts volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) arxiv:2609.30719 · zenodo: 22942599 · ssrn: 7626279 september 24, 2026 · v1 crypto decision zenodo arxiv ssrn">
+      <article id="card-dagli2026werracle" class="paper-card accent-emerald" data-category="crypto decision" data-venues="zenodo arxiv ssrn" data-date="2026-09-24" data-flagship="0" data-order="19" data-search="werracle: sub-cent intra-block ai reflex oracles and flash-loan circuit breakers for evm smart contracts volkan dağlı , dr. zerrin dağlı , dağhan dağlı (anadolu univ. · itouch systems · mersin univ. · toros univ.) arxiv:2609.30719 · zenodo: 22942599 · ssrn: 7626279 september 24, 2026 · v1 crypto decision zenodo arxiv ssrn">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge crypto">On-Chain EVM AI · Werracle</div>
@@ -1406,7 +1548,7 @@
         </div>
       </article>
 
-      <article class="paper-card accent-cyan" data-category="neural formal" data-venues="kaggle lean4" data-date="2026-09-20" data-flagship="0" data-order="20" data-search="dual-process swe agent: gemma 4 with zero-tensor reflex &amp; formal verification volkan dağlı , dr. zerrin dağlı , dağhan dağlı (werr research lab · itouch systems) doi: 10.34740/kaggle/w/125932 2026 · kaggle official paper neural formal kaggle lean4">
+      <article id="card-dagli2026gemma4" class="paper-card accent-cyan" data-category="neural formal" data-venues="kaggle lean4" data-date="2026-09-20" data-flagship="0" data-order="20" data-search="dual-process swe agent: gemma 4 with zero-tensor reflex &amp; formal verification volkan dağlı , dr. zerrin dağlı , dağhan dağlı (werr research lab · itouch systems) doi: 10.34740/kaggle/w/125932 2026 · kaggle official paper neural formal kaggle lean4">
         <div class="card-top">
           <div class="badges-group">
             <div class="paper-cat-badge">AI Agents &amp; Formal SWE</div>
@@ -1674,6 +1816,11 @@
         document.getElementById('btnModalCopy').innerText = 'BibTeX Kopyala';
         document.getElementById('btnModalClose').innerText = 'Kapat';
         document.getElementById('govTitle').innerText = 'Kurumsal Yönetişim, Patent Mülkiyeti & Münhasır Lisanslama Katmanı';
+        document.getElementById('c3dEyebrow').innerText = 'ETKİLEŞİMLİ 3B BİLGİ TOPOLOJİSİ';
+        document.getElementById('c3dTitle').innerText = '21 Eserlik İspat & Atıf Evreni';
+        document.getElementById('c3dResetBtn').innerText = 'Sıfırla';
+        document.getElementById('c3dJumpBtn').innerText = 'Karta Git ↓';
+        document.getElementById('c3dOpenBtn').innerText = 'DOI / arXiv Aç ↗';
         document.getElementById('siteFooterInst').innerHTML = '&copy; 2026 <strong>Fractal Neural Synthesis (FNS)</strong>. Volkan Dağlı &middot; ITouch Bilişim Sistemleri &middot; Çukurova Üniversitesi Teknokent.';
       } else {
         document.getElementById('instBadge').innerHTML = '🏛️ Cukurova University Technopark &middot; ITOUCH SYSTEMS &middot; CENTRAL ACADEMIC PORTAL';
@@ -1693,6 +1840,11 @@
         document.getElementById('btnModalCopy').innerText = 'Copy BibTeX';
         document.getElementById('btnModalClose').innerText = 'Close';
         document.getElementById('govTitle').innerText = 'Corporate Governance, Patent Ownership & Exclusive IP Licensing';
+        document.getElementById('c3dEyebrow').innerText = 'INTERACTIVE 3D KNOWLEDGE TOPOLOGY';
+        document.getElementById('c3dTitle').innerText = 'The 21-Work Proof & Citation Cosmos';
+        document.getElementById('c3dResetBtn').innerText = 'Reset';
+        document.getElementById('c3dJumpBtn').innerText = 'Jump to Card ↓';
+        document.getElementById('c3dOpenBtn').innerText = 'Open DOI / arXiv ↗';
         document.getElementById('siteFooterInst').innerHTML = '&copy; 2026 <strong>Fractal Neural Synthesis (FNS)</strong>. Volkan Dağlı &middot; ITouch Systems &middot; Cukurova University Technopark.';
       }
       document.querySelectorAll('[data-en][data-tr]').forEach(el => {
@@ -1846,8 +1998,348 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       runOrbitCanvas();
+      runCosmos3D();
       filterCorpus();
     });
+
+    const COSMOS_NODES = [{"id": "dagli2026orakexec", "title": "Formal Verification of Sequencer Validity Predicates and Transient-Storage Atomic Solvers in Multi-Path DeFi Liquidation", "badge": "Lean 4 · 22 Theorems (0 Sorry)", "idLabel": "Zenodo: 10.5281/zenodo.24668311", "accent": "purple", "cats": ["crypto", "formal"], "flagship": true, "url": "https://doi.org/10.5281/zenodo.24668311"}, {"id": "dagli2026oev", "title": "Formal Runtime Verification of Cross-Chain Liquidation Monitors and Oracle-Auction Ordering Logic", "badge": "DeFi OEV · Lean 4 RV", "idLabel": "Zenodo: 10.5281/zenodo.24665254", "accent": "emerald", "cats": ["crypto", "formal"], "flagship": true, "url": "https://doi.org/10.5281/zenodo.24665254"}, {"id": "dagli2026werr", "title": "Universal Procedural Boundary Decision Map: Constant-Storage Real-Time Edge Triage Across Heterogeneous Domains (Version 3.0)", "badge": "Edge Triage · WERR Map v3.0", "idLabel": "Zenodo: 10.5281/zenodo.24664572 · arXiv:2609.25498", "accent": "cyan", "cats": ["decision", "formal", "neural"], "flagship": true, "url": "https://doi.org/10.5281/zenodo.24664572"}, {"id": "dagli2026gdt", "title": "Machine-Checked Formalization and Bidirectional Specification Equivalence of Residue-Conditioned Natural Density in Lean 4", "badge": "Lean 4 · 60 Theorems (0 Sorry)", "idLabel": "Zenodo: 10.5281/zenodo.24663045", "accent": "purple", "cats": ["math", "formal"], "flagship": true, "url": "https://doi.org/10.5281/zenodo.24663045"}, {"id": "dagli2026werrlog6", "title": "Shared-Basis 128-Bit Fixed-Point GPU Extraction of Six Fundamental Logarithms at the 6-Trillionth Bit on a Single Consumer Laptop", "badge": "CUDA · 6-Trillionth Bit", "idLabel": "Zenodo: 10.5281/zenodo.24655507", "accent": "gold", "cats": ["math"], "flagship": true, "url": "https://doi.org/10.5281/zenodo.24655507"}, {"id": "dagli2026oed", "title": "Orbital Error Dynamics: Self-Organized Boundary Surfing, Heavy-Tailed Stochastic Escape, and Adaptive Gradient Gating in Zero-Storage Procedural Neural Synthesis (Version 4.0)", "badge": "Orbital Dynamics · v4.0.0", "idLabel": "Zenodo: 10.5281/zenodo.24642180 · arXiv:2609.30115", "accent": "cyan", "cats": ["decision", "neural"], "flagship": true, "url": "https://doi.org/10.5281/zenodo.24642180"}, {"id": "dagli2026fns", "title": "Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation via Complex Quadratic Boundary Dynamics", "badge": "Flagship · arXiv:2611.32393", "idLabel": "arXiv:2611.32393 · Zenodo: 24495977 · SSRN: 7659198", "accent": "cyan", "cats": ["neural", "decision"], "flagship": true, "url": "https://arxiv.org/abs/2611.32393"}, {"id": "dagli2026gap3", "title": "Formal Lean 4 Models and Proofs of Permutation Group Orders and Orbit-Stabilizer Algorithms for GAP (Phase 3, Release v0.3.0)", "badge": "Lean 4 · 30 Theorems (0 Sorry)", "idLabel": "Zenodo: 10.5281/zenodo.24448459", "accent": "purple", "cats": ["math", "formal"], "flagship": false, "url": "https://doi.org/10.5281/zenodo.24448459"}, {"id": "dagli2026collatz", "title": "Spectral Stability, Fatou Basin Contraction, and Machine-Checked Multipliers in Holomorphic Extensions of Generalized Collatz / Syracuse Dynamics", "badge": "Lean 4 · 20 Theorems (0 Sorry)", "idLabel": "arXiv:2611.11641 · Zenodo: 24060394", "accent": "purple", "cats": ["math", "formal"], "flagship": false, "url": "https://arxiv.org/abs/2611.11641"}, {"id": "dagli2026sieve", "title": "Werr Multi-Layer Algebraic Sieve & Vélu Isogeny Engine: 100% Conductor Certification (log N) and High-Rank Elliptic Curve Records on the NSF ICARM Leaderboard", "badge": "NSF ICARM · 30 #1 Records", "idLabel": "Zenodo: 10.5281/zenodo.23436283", "accent": "gold", "cats": ["math"], "flagship": true, "url": "https://doi.org/10.5281/zenodo.23436283"}, {"id": "dagli2026niemeier", "title": "Machine-Certified Formalization of the 24-Dimensional Niemeier Lattice A₈³, K3 Hodge Duality and Umbral Moonshine", "badge": "Moonshine · Lean 4 Certified", "idLabel": "Zenodo: 10.5281/zenodo.23324067", "accent": "purple", "cats": ["math", "formal"], "flagship": false, "url": "https://doi.org/10.5281/zenodo.23324067"}, {"id": "dagli2026gunes", "title": "Güneş Dili: Deterministic Morpho-Semantic Tokenization, Machine-Checked Lean 4 Verification, and Bio-Synthetic Neural Resonance in the WERR Corpus", "badge": "Morpho-Semantics · Lean 4", "idLabel": "Zenodo: 10.5281/zenodo.23273006", "accent": "purple", "cats": ["formal", "decision", "neural"], "flagship": false, "url": "https://doi.org/10.5281/zenodo.23273006"}, {"id": "dagli2026schonhage", "title": "Bipartite Carrier Compression and Machine-Certified Bounds in Schönhage Trilinear Multiplication Tensors", "badge": "World Record · CrocSwap PR #226", "idLabel": "arXiv:2610.14263 · Zenodo: 23268580", "accent": "gold", "cats": ["math", "formal"], "flagship": true, "url": "https://arxiv.org/abs/2610.14263"}, {"id": "dagli2026iac", "title": "A Design-Driven Systems Engineering Approach for the Structural Optimization of a Hybrid AA7075-Carbon Composite CubeSat with Ceramic-Infused Resin Integration", "badge": "Aerospace · IAC 2026", "idLabel": "IAC-26,C2,IPB,29,x116258", "accent": "gold", "cats": ["math", "neural", "aerospace"], "flagship": false, "url": "https://iafastro.directory/iac/paper/id/116258/summary/"}, {"id": "dagli2026werredur", "title": "Procedural Fractal Pedagogy: Resolving the Saturn School Disequilibrium Paradox in Self-Directed AI Education via Zero-Storage Mandelbrot Boundary Reflexes", "badge": "Pedagogy · WerreduR v4", "idLabel": "Zenodo: 10.5281/zenodo.23128224 · SSRN: 7641538", "accent": "rose", "cats": ["edu", "formal", "decision"], "flagship": false, "url": "https://doi.org/10.5281/zenodo.23128224"}, {"id": "dagli2026werrsoma", "title": "Bio-Synthetic Neuromorphic Interfacing: Integration of a Zero-Memory Fractal Decision Engine with the Whole-Brain Drosophila Melanogaster Connectome", "badge": "Connectomics · 158K Neurons", "idLabel": "Zenodo: 10.5281/zenodo.23072929", "accent": "cyan", "cats": ["neural"], "flagship": true, "url": "https://doi.org/10.5281/zenodo.23072929"}, {"id": "dagli2026pagecurve", "title": "Unitary Black Hole Page Curve Reconstruction via Dynamical Horizon Orbifolds, GKP Modular Stabilizers, and Lean 4 Formal Verification: The Canonical Cumulative Synthesis", "badge": "Quantum Gravity · Lean 4", "idLabel": "Zenodo: 10.5281/zenodo.23072120", "accent": "purple", "cats": ["math", "formal"], "flagship": false, "url": "https://doi.org/10.5281/zenodo.23072120"}, {"id": "dagli2026gap", "title": "Machine-Checked Computational Group Theory in Lean 4: Operational Schreier-Sims Stabilizer Chains, BSGS Sifting, and Backtrack Ordered Partitions", "badge": "Lean 4 · 35 Theorems (0 Sorry)", "idLabel": "arXiv:2609.38492 · Zenodo: 23045504", "accent": "purple", "cats": ["math", "formal"], "flagship": false, "url": "https://arxiv.org/abs/2609.38492"}, {"id": "dagli2026paper5", "title": "Zero-Storage Procedural Neural Synthesis via Boundary Dynamics: Formal Verification in Lean 4 and Bare-Metal Gauntlet Validation", "badge": "Lean 4 · 10 Theorems (0 Sorry)", "idLabel": "arXiv:2609.33066 · Zenodo: 22983889", "accent": "purple", "cats": ["formal", "decision"], "flagship": false, "url": "https://arxiv.org/abs/2609.33066"}, {"id": "dagli2026werracle", "title": "Werracle: Sub-Cent Intra-Block AI Reflex Oracles and Flash-Loan Circuit Breakers for EVM Smart Contracts", "badge": "On-Chain EVM AI · Werracle", "idLabel": "arXiv:2609.30719 · Zenodo: 22942599 · SSRN: 7626279", "accent": "emerald", "cats": ["crypto", "decision"], "flagship": false, "url": "https://arxiv.org/abs/2609.30719"}, {"id": "dagli2026gemma4", "title": "Dual-Process SWE Agent: Gemma 4 with Zero-Tensor Reflex & Formal Verification", "badge": "AI Agents & Formal SWE", "idLabel": "DOI: 10.34740/kaggle/w/125932", "accent": "cyan", "cats": ["neural", "formal"], "flagship": false, "url": "https://doi.org/10.34740/kaggle/w/125932"}];
+    let c3dFilter = 'all', c3dAuto = true, c3dTargetZoom = 1.0, c3dTargetYaw = 0.45, c3dTargetPitch = 0.24;
+    let c3dSelected = null;
+
+    function setCosmosFilter(cat, btn) {
+      c3dFilter = cat;
+      document.querySelectorAll('[data-c3d-filter]').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+    function toggleCosmosAuto() {
+      c3dAuto = !c3dAuto;
+      const b = document.getElementById('c3dAutoBtn');
+      if (b) b.innerText = c3dAuto ? (currentLang === 'tr' ? 'Duraklat' : 'Pause Orbit') : (currentLang === 'tr' ? 'Devam Et' : 'Resume Orbit');
+    }
+    function zoomCosmos(factor) {
+      c3dTargetZoom = Math.max(0.7, Math.min(1.85, c3dTargetZoom * factor));
+    }
+    function resetCosmosView() {
+      c3dTargetYaw = 0.45; c3dTargetPitch = 0.24; c3dTargetZoom = 1.0; c3dAuto = true;
+      const b = document.getElementById('c3dAutoBtn');
+      if (b) b.innerText = currentLang === 'tr' ? 'Duraklat' : 'Pause Orbit';
+    }
+    function selectCosmosStar(node) {
+      c3dSelected = node;
+      document.getElementById('c3dSelTitle').innerText = node.title;
+      document.getElementById('c3dSelMeta').innerText = `${node.badge} · ${node.idLabel}`;
+      document.getElementById('c3dOpenBtn').href = node.url;
+      document.getElementById('c3dSelActions').style.display = 'flex';
+    }
+    function jumpToSelectedStar() {
+      if (!c3dSelected) return;
+      resetAllFilters();
+      const card = document.getElementById('card-' + c3dSelected.id);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('pulse-focus');
+        setTimeout(() => card.classList.remove('pulse-focus'), 2200);
+      }
+    }
+
+    function runCosmos3D() {
+      const stage = document.getElementById('cosmos3dStage');
+      const canvas = document.getElementById('cosmos3dCanvas');
+      if (!stage || !canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const ACCENT = {
+        purple: '#a855f7', gold: '#f6b73c', emerald: '#10b981', cyan: '#38bdf8', rose: '#f43f5e'
+      };
+      const LINKS = [
+        ['dagli2026orakexec', 'dagli2026oev'], ['dagli2026oev', 'dagli2026werracle'],
+        ['dagli2026fns', 'dagli2026oed'], ['dagli2026fns', 'dagli2026werr'], ['dagli2026fns', 'dagli2026paper5'],
+        ['dagli2026gdt', 'dagli2026gap3'], ['dagli2026gap3', 'dagli2026gap'],
+        ['dagli2026werrlog6', 'dagli2026schonhage'], ['dagli2026schonhage', 'dagli2026sieve'],
+        ['dagli2026gunes', 'dagli2026werrsoma'], ['dagli2026werr', 'dagli2026gemma4'],
+        ['dagli2026collatz', 'dagli2026niemeier'], ['dagli2026pagecurve', 'dagli2026werredur']
+      ];
+      const idxById = {};
+      const nodes = COSMOS_NODES.map((n, i) => {
+        idxById[n.id] = i;
+        const golden = i * 2.399963229728653;
+        const ring = 1.65 + (i % 3) * 0.68 + (n.flagship ? -0.15 : 0.15);
+        const y = ((i / (COSMOS_NODES.length - 1)) - 0.5) * 2.45;
+        return {
+          ...n,
+          color: ACCENT[n.accent] || '#38bdf8',
+          x: Math.cos(golden) * ring,
+          y,
+          z: Math.sin(golden) * ring,
+          baseR: n.flagship ? 8.2 : 5.8,
+          sx: 0, sy: 0, sr: 0, depth: 0, visible: true
+        };
+      });
+      const edges = LINKS.map(([a, b], idx) => ({
+        a: nodes[idxById[a]], b: nodes[idxById[b]], phase: (idx * 0.17) % 1
+      })).filter(e => e.a && e.b);
+
+      const bgStars = Array.from({ length: 160 }, () => {
+        const r = 4.5 + Math.random() * 6.5;
+        const th = Math.random() * Math.PI * 2;
+        const ph = Math.acos(2 * Math.random() - 1);
+        return {
+          x: r * Math.sin(ph) * Math.cos(th),
+          y: r * Math.cos(ph),
+          z: r * Math.sin(ph) * Math.sin(th),
+          s: 0.6 + Math.random() * 1.4,
+          a: 0.25 + Math.random() * 0.55
+        };
+      });
+
+      let w = 0, h = 0, dpr = 1;
+      function resize() {
+        const rect = stage.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = Math.max(300, rect.width);
+        h = Math.max(320, rect.height);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      resize();
+      new ResizeObserver(resize).observe(stage);
+
+      let yaw = c3dTargetYaw, pitch = c3dTargetPitch, zoom = c3dTargetZoom;
+      let velX = 0, velY = 0, drag = false, activeId = null;
+      let px = 0, py = 0, startX = 0, startY = 0, moved = 0, lastT = 0, hovered = null, idleTimer = null;
+
+      function hitTest(cx, cy) {
+        let best = null, bestD = 26;
+        for (let i = nodes.length - 1; i >= 0; i--) {
+          const n = nodes[i];
+          if (!n.visible) continue;
+          const d = Math.hypot(n.sx - cx, n.sy - cy);
+          if (d < bestD) { bestD = d; best = n; }
+        }
+        return best;
+      }
+
+      function endDrag() {
+        if (!drag) return;
+        drag = false;
+        stage.classList.remove('dragging');
+        if (activeId !== null && stage.hasPointerCapture && stage.hasPointerCapture(activeId)) {
+          try { stage.releasePointerCapture(activeId); } catch (_) {}
+        }
+        activeId = null;
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => { c3dAuto = true; const b = document.getElementById('c3dAutoBtn'); if (b) b.innerText = currentLang === 'tr' ? 'Duraklat' : 'Pause Orbit'; }, 4000);
+      }
+
+      stage.addEventListener('pointerdown', e => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        drag = true; activeId = e.pointerId;
+        px = startX = e.clientX; py = startY = e.clientY;
+        moved = 0; velX = 0; velY = 0; lastT = performance.now();
+        stage.classList.add('dragging');
+        if (e.pointerType !== 'touch' && stage.setPointerCapture) {
+          try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+      stage.addEventListener('pointermove', e => {
+        const rect = canvas.getBoundingClientRect();
+        const lx = e.clientX - rect.left, ly = e.clientY - rect.top;
+        if (!drag) {
+          const hNode = hitTest(lx, ly);
+          if (hNode !== hovered) {
+            hovered = hNode;
+            stage.style.cursor = hovered ? 'pointer' : 'grab';
+            if (hovered) selectCosmosStar(hovered);
+          }
+          return;
+        }
+        if (activeId !== null && e.pointerId !== activeId) return;
+        const dx = e.clientX - px, dy = e.clientY - py;
+        moved += Math.hypot(dx, dy);
+        if (e.pointerType === 'touch' && moved < 14 && Math.abs(e.clientY - startY) > Math.abs(e.clientX - startX) * 1.4) {
+          endDrag();
+          return;
+        }
+        c3dAuto = false;
+        const now = performance.now();
+        const dt = Math.max(8, now - lastT);
+        const s = e.pointerType === 'touch' ? 0.0085 : 0.0068;
+        const dY = dx * s, dP = dy * (s * 0.78);
+        c3dTargetYaw += dY;
+        c3dTargetPitch = Math.max(-0.85, Math.min(0.85, c3dTargetPitch + dP));
+        velX = (dY / dt) * 16; velY = (dP / dt) * 16;
+        px = e.clientX; py = e.clientY; lastT = now;
+      });
+      stage.addEventListener('pointerup', e => {
+        if (moved < 6) {
+          const rect = canvas.getBoundingClientRect();
+          const hit = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+          if (hit) {
+            hovered = hit;
+            selectCosmosStar(hit);
+          }
+        }
+        endDrag();
+      });
+      stage.addEventListener('pointercancel', endDrag);
+      stage.addEventListener('lostpointercapture', endDrag);
+      window.addEventListener('pointerup', endDrag);
+      stage.addEventListener('wheel', e => {
+        if (!e.ctrlKey && Math.abs(e.deltaY) > 0) {
+          e.preventDefault();
+          zoomCosmos(e.deltaY < 0 ? 1.08 : 0.92);
+        }
+      }, { passive: false });
+
+      function project(x, y, z, cy, sy, cp, sp, fov) {
+        const x1 = x * cy - z * sy;
+        const z1 = x * sy + z * cy;
+        const y2 = y * cp - z1 * sp;
+        const z2 = y * sp + z1 * cp;
+        const camZ = 6.2 / zoom;
+        const dist = camZ + z2;
+        if (dist <= 0.6) return null;
+        const scale = fov / dist;
+        return { sx: w * 0.5 + x1 * scale, sy: h * 0.5 + y2 * scale, scale, z: z2 };
+      }
+
+      let vis = true;
+      new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(stage);
+
+      function frame(now) {
+        if (vis && !document.hidden) {
+          if (!drag) {
+            if (Math.abs(velX) > 0.0002 || Math.abs(velY) > 0.0002) {
+              c3dTargetYaw += velX;
+              c3dTargetPitch = Math.max(-0.85, Math.min(0.85, c3dTargetPitch + velY));
+              velX *= 0.93; velY *= 0.90;
+            } else if (c3dAuto) {
+              c3dTargetYaw += 0.0022;
+            }
+          }
+          yaw += (c3dTargetYaw - yaw) * 0.14;
+          pitch += (c3dTargetPitch - pitch) * 0.14;
+          zoom += (c3dTargetZoom - zoom) * 0.14;
+
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+
+          const cy = Math.cos(yaw), sy = Math.sin(yaw);
+          const cp = Math.cos(pitch), sp = Math.sin(pitch);
+          const fov = Math.min(w, h) * 0.85;
+
+          // Background stars
+          for (let i = 0; i < bgStars.length; i++) {
+            const s = bgStars[i];
+            const p = project(s.x, s.y, s.z, cy, sy, cp, sp, fov);
+            if (!p) continue;
+            ctx.fillStyle = `rgba(186, 230, 253, ${s.a})`;
+            ctx.beginPath();
+            ctx.arc(p.sx, p.sy, s.s, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Orbital rings
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
+          ctx.lineWidth = 1;
+          [1.8, 2.5].forEach(rad => {
+            ctx.beginPath();
+            for (let a = 0; a <= 64; a++) {
+              const th = (a / 64) * Math.PI * 2;
+              const p = project(Math.cos(th) * rad, 0, Math.sin(th) * rad, cy, sy, cp, sp, fov);
+              if (!p) continue;
+              if (a === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+            }
+            ctx.stroke();
+          });
+
+          // Project nodes
+          nodes.forEach(n => {
+            const match = (c3dFilter === 'all') || n.cats.includes(c3dFilter);
+            n.visible = true;
+            n.matched = match;
+            const p = project(n.x, n.y, n.z, cy, sy, cp, sp, fov);
+            if (!p) { n.visible = false; return; }
+            n.sx = p.sx; n.sy = p.sy; n.depth = p.z;
+            n.sr = Math.max(3.2, n.baseR * (p.scale / (fov / 6.2)));
+          });
+
+          // Geodesic filaments & photon pulses
+          edges.forEach(e => {
+            if (!e.a.visible || !e.b.visible) return;
+            const active = e.a.matched && e.b.matched;
+            const highlight = (hovered && (hovered === e.a || hovered === e.b)) || (c3dSelected && (c3dSelected === e.a || c3dSelected === e.b));
+            ctx.strokeStyle = highlight ? 'rgba(56, 189, 248, 0.68)' : (active ? 'rgba(148, 163, 184, 0.22)' : 'rgba(148, 163, 184, 0.05)');
+            ctx.lineWidth = highlight ? 1.8 : 1;
+            const mx = (e.a.sx + e.b.sx) * 0.5, my = (e.a.sy + e.b.sy) * 0.5 - 16;
+            ctx.beginPath();
+            ctx.moveTo(e.a.sx, e.a.sy);
+            ctx.quadraticCurveTo(mx, my, e.b.sx, e.b.sy);
+            ctx.stroke();
+            if (active) {
+              const t = ((now * 0.00035) + e.phase) % 1;
+              const u = 1 - t;
+              const px2 = u * u * e.a.sx + 2 * u * t * mx + t * t * e.b.sx;
+              const py2 = u * u * e.a.sy + 2 * u * t * my + t * t * e.b.sy;
+              ctx.fillStyle = highlight ? '#fff' : '#38bdf8';
+              ctx.beginPath();
+              ctx.arc(px2, py2, highlight ? 2.6 : 1.7, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+
+          // Central 24-Byte Seed Core
+          const cp3 = project(0, 0, 0, cy, sy, cp, sp, fov);
+          if (cp3) {
+            const g = ctx.createRadialGradient(cp3.sx, cp3.sy, 2, cp3.sx, cp3.sy, 44);
+            g.addColorStop(0, 'rgba(56, 189, 248, 0.9)');
+            g.addColorStop(0.4, 'rgba(168, 85, 247, 0.35)');
+            g.addColorStop(1, 'rgba(56, 189, 248, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(cp3.sx, cp3.sy, 44, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.font = '700 12px "IBM Plex Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('Θ (24B)', cp3.sx, cp3.sy + 4);
+          }
+
+          // Depth-sort & draw stars
+          const sorted = nodes.filter(n => n.visible).sort((a, b) => b.depth - a.depth);
+          sorted.forEach(n => {
+            const isSel = (n === hovered || n === c3dSelected);
+            const alpha = n.matched ? (n.depth < 0.8 ? 1 : 0.62) : 0.16;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            const glowR = n.sr * (isSel ? 3.4 : 2.3);
+            const rg = ctx.createRadialGradient(n.sx, n.sy, 1, n.sx, n.sy, glowR);
+            rg.addColorStop(0, n.color);
+            rg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = rg;
+            ctx.beginPath();
+            ctx.arc(n.sx, n.sy, glowR, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = isSel ? '#ffffff' : n.color;
+            ctx.beginPath();
+            ctx.arc(n.sx, n.sy, n.sr * (isSel ? 1.25 : 1), 0, Math.PI * 2);
+            ctx.fill();
+
+            if ((n.flagship || isSel) && n.matched && w >= 520 && n.depth < 0.7) {
+              ctx.fillStyle = isSel ? '#ffffff' : '#dbe9fb';
+              ctx.font = (isSel ? '700 ' : '600 ') + '11px Inter, sans-serif';
+              ctx.textAlign = 'center';
+              const shortT = n.title.length > 34 ? n.title.slice(0, 32) + '…' : n.title;
+              ctx.fillText(shortT, n.sx, n.sy - n.sr - 8);
+            }
+            ctx.restore();
+          });
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
 
     window.addEventListener('scroll', () => {
       document.getElementById('backTopBtn').classList.toggle('visible', window.scrollY > 420);
