@@ -407,11 +407,17 @@
   <!-- Hero Header -->
   <div class="hero-banner">
     <div class="hero-top-row">
-      <span class="badge-hero">HERKES İÇİN BİLİM REHBERİ</span>
-      <button id="themeToggleBtn" class="theme-btn" title="Açık / Koyu Tema Değiştir">
-        <span id="themeIcon">🌙</span>
-        <span id="themeLabel">Koyu Mod</span>
-      </button>
+      <span class="badge-hero" id="heroBadge">HERKES İÇİN BİLİM REHBERİ</span>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button id="langToggleBtn" class="theme-btn" title="Switch Language / Dili Değiştir">
+          <span>🌐</span>
+          <span id="langLabel">English</span>
+        </button>
+        <button id="themeToggleBtn" class="theme-btn" title="Açık / Koyu Tema Değiştir">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Koyu Mod</span>
+        </button>
+      </div>
     </div>
     <h1 class="hero-title">Sonsuz Desenden Doğan Zeka: Fraktal Nöron Kılavuzu</h1>
     <p class="hero-subtitle">Milyarlarca baytlık hafıza kartlarını yakmak yerine; doğanın sonsuz Mandelbrot fraktalından sadece 24 baytla sıfır maliyetli zihin nasıl türetilir?</p>
@@ -422,6 +428,7 @@
     </div>
   </div>
 
+  <div id="guide-tr">
   <!-- Giriş -->
   <div class="callout-box">
     <strong>🌟 Merhaba Meraklı Zihin!</strong> Bu kılavuz, yapay zekanın geleceğini merak eden herkes için yazıldı. Mühendis veya matematikçi olmanıza gerek yok. Doğa ile matematiğin buluştuğu o büyüleyici noktada, yapay zekanın neden devasa hafıza çiplerine mahkum olmadığını birlikte keşfedeceğiz.
@@ -473,7 +480,7 @@
     </div>
   </div>
 
-  <p>Nöronumuz bu koordinata bakar ($128 	imes 128$ piksellik bir pencere açar). Pencereyi 4 eşit çeyreğe böler. Çeyreklerdeki siyah piksellerin oranını sayar ve bu oranlar anında sinir hücresinin karar ağırlıklarına ($w_1, w_2, w_3, b$) dönüşür! Bellekte hiçbir tensör matrisi saklanmaz: <strong>Kalıcı ağırlık boyutu tam 0 BAYT'tır!</strong></p>
+  <p>Nöronumuz bu koordinata bakar (128 &times; 128 piksellik bir pencere açar). Pencereyi 4 eşit çeyreğe böler. Çeyreklerdeki siyah piksellerin oranını sayar ve bu oranlar anında sinir hücresinin karar ağırlıklarına (w<sub>1</sub>, w<sub>2</sub>, w<sub>3</sub>, b) dönüşür! Bellekte hiçbir tensör matrisi saklanmaz: <strong>Kalıcı ağırlık boyutu tam 0 BAYT'tır!</strong></p>
 
   <!-- Karşılaştırma Tablosu -->
   <div class="table-wrapper">
@@ -632,6 +639,110 @@
   <p>Yapay zeka dünyası son yıllarda sürekli devasa sunucular, daha çok elektrik ve daha büyük belleklerin peşinde koşuyordu. Biz bu araştırmayla doğanın kadim bilgeliğine geri dönülebileceğini gösterdik.</p>
   <p>Evrenin tek satırlık formülünde saklı olan fraktal zarafet, milyarlarca dolarlık bellek çiplerinin yapamadığı hafifliği bize sunmaktadır. Merak etmekten ve doğanın matematiğini dinlemekten asla vazgeçmeyin!</p>
 
+  </div>
+
+  <div id="guide-en" style="display:none;">
+    <div class="callout-box">
+      <strong>🌟 Welcome, Curious Mind!</strong> This plain-language guide is written for anyone curious about the future of AI. No engineering or math degree required. Together we will explore why intelligence does not have to live inside giant, power-hungry memory chips.
+    </div>
+
+    <h2><span>🛑</span> Chapter 1: The Quiet Crisis in Modern AI — The "Memory Wall"</h2>
+    <p>When people think of AI today, they picture massive data centers and multi-gigabyte neural models. Behind the scenes sits a stubborn bottleneck:</p>
+    <ul>
+      <li><strong>Memorizing Billions of Numbers:</strong> A 70-billion-parameter model stores over <strong>140 GB of static weights</strong> in RAM/VRAM just to exist.</li>
+      <li><strong>Town-Scale Energy Consumption:</strong> Every generated token shuttles billions of weights back and forth between memory and compute, burning megawatts of electricity.</li>
+      <li><strong>Locked Out of Tiny Devices:</strong> Smartwatches, pacemakers, micro-drones, and CubeSats simply cannot carry gigabytes of VRAM, forcing constant cloud dependence.</li>
+    </ul>
+
+    <h2><span>🌿</span> Chapter 2: Nature's Secret — "Plant a Seed, Don't Memorize the Forest"</h2>
+    <p>Your brain holds roughly <strong>100 trillion synaptic connections</strong> and your body contains <strong>37 trillion cells</strong>. Yet the entire human DNA blueprint fits in <strong>~750 Megabytes</strong>!</p>
+    <div class="callout-box">
+      <strong>What is Nature's secret?</strong> Nature does not memorize every leaf or neuron. It stores compact <strong>recursive growth rules</strong> (fractal geometry). From a single tiny seed, an entire forest unfolds.
+    </div>
+
+    <h2><span>🌀</span> Chapter 3: The Complex Quadratic Boundary — Mathematics' Infinite Canvas</h2>
+    <p>A single one-line recurrence, <code>z &larr; z&sup2; + c</code>, generates an infinite, infinitely detailed landscape. Some coordinates stay bounded (dark interior); others escape to infinity (bright exterior). Between them lies a razor-sharp curved boundary.</p>
+    <div class="fig-box">
+      <img class="en-clone-img" data-src-idx="0" alt="Complex Boundary Windows">
+      <div class="fig-caption">Figure 1: Distinct decision masks sampled directly from different windows of the complex quadratic boundary.</div>
+    </div>
+
+    <h2><span>💡</span> Chapter 4: What We Built — "A 24-Byte Magic Telescope"</h2>
+    <p>Instead of carrying a 1,000-volume encyclopedia of static weights, a <strong>Procedural Fractal Neuron</strong> carries just <strong>three numbers (24 bytes)</strong>:</p>
+    <div class="metaphor-grid">
+      <div class="metaphor-card">
+        <div class="mc-icon">📍</div>
+        <div class="mc-title">Numbers 1 &amp; 2: Coordinates (c<sub>x</sub>, c<sub>y</sub>)</div>
+        <div class="mc-text">Where the telescope points on the complex boundary (8 + 8 = 16 bytes).</div>
+      </div>
+      <div class="metaphor-card">
+        <div class="mc-icon">🔍</div>
+        <div class="mc-title">Number 3: Magnification (Zoom)</div>
+        <div class="mc-text">How deeply the telescope zooms into that neighborhood (8 bytes). Total: <strong>24 Bytes!</strong></div>
+      </div>
+    </div>
+    <p>The neuron opens a 128 &times; 128 window at that coordinate, slices it into 4 quadrants, and derives its synaptic weights (w<sub>1</sub>, w<sub>2</sub>, w<sub>3</sub>, b) on the fly. <strong>Stored hidden weight matrices: 0 Bytes!</strong></p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Property</th><th>Conventional Stored AI</th><th>Fractal Neural Synthesis (FNS)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Memory Model</strong></td><td>Billions of floats stored on disk/RAM</td><td>Synthesized on the fly from compact geometry</td></tr>
+          <tr><td><strong>Core Footprint</strong></td><td>Megabytes to Gigabytes</td><td><span class="badge-green">ONLY 24 BYTES (cx, cy, zoom)</span></td></tr>
+          <tr><td><strong>Hidden Weight Matrices</strong></td><td>Dense persistent tensors</td><td><span class="badge-green">0 BYTES (Zero Stored Matrices)</span></td></tr>
+          <tr><td><strong>Target Devices</strong></td><td>Power-hungry GPUs &amp; cloud servers</td><td>Offline MCUs, edge sensors, drones &amp; CubeSats</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2><span>🔨</span> Chapter 5: How Humans Learn — "The Hammer and the Error Boundary"</h2>
+    <ul>
+      <li><strong>Slow Averaging:</strong> Conventional training takes thousands of cautious steps to inch toward zero loss.</li>
+      <li><strong>Boundary Learning:</strong> Hit your thumb once with a hammer and your brain locks onto the exact <strong>Error Boundary</strong> immediately. Operating right along the complex boundary gives sharp, non-linear separation without bloated weight tables.</li>
+    </ul>
+    <div class="fig-box">
+      <img class="en-clone-img" data-src-idx="1" alt="4-Quadrant Decomposition">
+      <div class="fig-caption">Figure 2: Slicing a 128 &times; 128 procedural window into 4 quadrants (Q1–Q4) to derive live weights and decision thresholds.</div>
+    </div>
+
+    <h2><span>🎮</span> Chapter 6: Your Turn! Test All 4 Logic Gates Live in Your Browser</h2>
+    <p>Every ML textbook since 1969 teaches that a single linear neuron cannot solve XOR. That is 100% true for straight lines — now watch what happens when the boundary curves:</p>
+    <div class="scenario-grid">
+      <div class="sc-card"><div class="sc-header"><strong>🚪 Smart Door</strong><span class="sc-badge sc-or">OR Gate</span></div><p style="font-size:12.5px;color:var(--text-muted);margin:0;">Opens when either Keycard OR Face ID matches. Stays locked when both are off.</p></div>
+      <div class="sc-card"><div class="sc-header"><strong>🏦 Bank Vault</strong><span class="sc-badge sc-and">AND Gate</span></div><p style="font-size:12.5px;color:var(--text-muted);margin:0;">Requires BOTH Manager PIN AND Biometric scan simultaneously.</p></div>
+      <div class="sc-card"><div class="sc-header"><strong>🚨 Fire Alarm</strong><span class="sc-badge sc-nand">NAND Gate</span></div><p style="font-size:12.5px;color:var(--text-muted);margin:0;">Safe during normal conditions; triggers emergency only when Smoke AND Extreme Heat coincide.</p></div>
+      <div class="sc-card"><div class="sc-header"><strong>💡 Staircase Light</strong><span class="sc-badge sc-xor">XOR Gate</span></div><p style="font-size:12.5px;color:var(--text-muted);margin:0;">Turns on when upstairs and downstairs switches differ — solving the classic 1969 Minsky–Papert XOR barrier!</p></div>
+    </div>
+    <div class="fig-box">
+      <img class="en-clone-img" data-src-idx="2" alt="Non-Linear XOR Decision Surface">
+      <div class="fig-caption">Figure 3: Exact 4/4 (100%) separation of the classic 1969 XOR problem using procedural curved boundary geometry.</div>
+    </div>
+
+    <div class="action-box">
+      <h3 style="margin-top:0;color:var(--text-main);">Open the Live Browser Labs (Zero Install)</h3>
+      <p style="font-size:13.5px;color:var(--text-muted);">Drag the coordinate sliders yourself and watch the decision boundary respond in real time:</p>
+      <a href="https://pcworm.github.io/fractal-neural-synthesis/demos/interactive_lab.html?lang=en" target="_blank" class="btn-action" rel="noopener noreferrer"><span>🚪</span> Interactive XOR &amp; Gates Lab</a>
+      <a href="https://pcworm.github.io/fractal-neural-synthesis/demos/quadrant_visualizer.html?lang=en" target="_blank" class="btn-action" style="background:#059669;" rel="noopener noreferrer"><span>🔬</span> 128&times;128 4-Quadrant Visualizer</a>
+    </div>
+
+    <h2><span>🚀</span> Chapter 7: Where Can This Take Science &amp; Engineering?</h2>
+    <ul>
+      <li>🔋 <strong>Ultra-Low-Power Edge &amp; Medical AI:</strong> Offline reflex intelligence on tiny microcontrollers, wearables, and deep-space CubeSats.</li>
+      <li>🛡️ <strong>Hardware-Friendly &amp; Verifiable:</strong> Compact deterministic coordinates paired with Lean 4 formal verification.</li>
+      <li>⚡ <strong>Acoustic &amp; Photonic Horizons:</strong> Mapping deterministic boundary waves into 53-TET microtonal acoustics and optical/Li-Fi photonic channels.</li>
+    </ul>
+
+    <h2><span>❓</span> Chapter 8: 5 Honest Frequently Asked Questions</h2>
+    <div class="faq-item"><div class="faq-q"><span>❓</span> Does this replace large LLMs like ChatGPT?</div><div class="faq-a">No. Large LLMs excel at broad language reasoning (System-2). FNS targets ultra-compact, deterministic, zero-VRAM edge reflexes (System-1) where gigabytes of RAM simply do not exist.</div></div>
+    <div class="faq-item"><div class="faq-q"><span>❓</span> Is 24 bytes really enough?</div><div class="faq-a">Yes for the hidden-layer coordinate seed: three float64 numbers (cx, cy, zoom = 24 bytes). All hidden weights unfold deterministically from that seed on demand.</div></div>
+    <div class="faq-item"><div class="faq-q"><span>❓</span> Where are the formal preprints and open benchmarks?</div><div class="faq-a">All 21 verified works (including FNS v4.0 <code>arXiv:2611.32393</code>, OED v4.0 <code>arXiv:2609.30115</code>, and WERR Map v3.0 <code>arXiv:2609.25498</code>) are open in our <a href="https://pcworm.github.io/fractal-neural-synthesis/corpus.html">Grand Research Corpus</a>.</div></div>
+
+    <h2><span>📜</span> Chapter 9: Closing Thought</h2>
+    <p>While modern AI raced toward ever-larger data centers, nature quietly showed us another path: compact geometry, bounded dynamics, and open verification. Stay curious, test everything yourself, and let mathematics speak.</p>
+  </div>
+
   <footer>
     <p><strong>Fraktal Nöron Araştırma Ekibi</strong></p>
     <p>Volkan Dağlı &bull; Zerrin Dağlı &bull; Dağhan Dağlı</p>
@@ -681,6 +792,42 @@
   } else {
     applyTheme(false);
   }
+
+  // Smart Bilingual Switcher (EN / TR) + Image src clone
+  const srcImgs = Array.from(document.querySelectorAll('#guide-tr .fig-box img'));
+  document.querySelectorAll('#guide-en .en-clone-img').forEach(img => {
+    const idx = parseInt(img.getAttribute('data-src-idx') || '0', 10);
+    if (srcImgs[idx]) img.src = srcImgs[idx].src;
+  });
+
+  let currentLang = new URLSearchParams(window.location.search).get('lang')
+    || localStorage.getItem('public_handbook_lang')
+    || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en');
+
+  function applyLang(lang) {
+    currentLang = lang === 'tr' ? 'tr' : 'en';
+    document.documentElement.lang = currentLang;
+    localStorage.setItem('public_handbook_lang', currentLang);
+    const isTr = currentLang === 'tr';
+    document.getElementById('guide-tr').style.display = isTr ? 'block' : 'none';
+    document.getElementById('guide-en').style.display = isTr ? 'none' : 'block';
+    document.getElementById('langLabel').innerText = isTr ? 'English' : 'Türkçe';
+    document.getElementById('heroBadge').innerText = isTr ? 'HERKES İÇİN BİLİM REHBERİ' : 'PLAIN-LANGUAGE OPEN SCIENCE GUIDE';
+    document.querySelector('.hero-title').innerText = isTr
+      ? 'Sonsuz Desenden Doğan Zeka: Fraktal Nöron Kılavuzu'
+      : 'Intelligence From Infinite Geometry: Plain-Language Fractal Neuron Guide';
+    document.querySelector('.hero-subtitle').innerText = isTr
+      ? 'Milyarlarca baytlık hafıza kartlarını yakmak yerine; doğanın sonsuz Mandelbrot fraktalından sadece 24 baytla sıfır maliyetli zihin nasıl türetilir?'
+      : 'How a single 24-byte coordinate seed derives non-linear neural weights on the fly with zero stored weight matrices.';
+    const isDark = document.documentElement.classList.contains('dark');
+    themeLabel.innerText = isDark ? (isTr ? 'Açık Mod' : 'Light Mode') : (isTr ? 'Koyu Mod' : 'Dark Mode');
+  }
+
+  document.getElementById('langToggleBtn').addEventListener('click', () => {
+    applyLang(currentLang === 'tr' ? 'en' : 'tr');
+  });
+  applyLang(currentLang);
+
 </script>
 </body>
 </html>
