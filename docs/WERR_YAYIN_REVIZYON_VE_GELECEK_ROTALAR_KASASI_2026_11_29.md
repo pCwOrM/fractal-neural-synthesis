@@ -54,8 +54,8 @@
 - `arXiv:submit/8161759` — **Paper 8: WerrSoma** (Volkan Dağlı, 30 Eylül 2026) → Portal 2 durum takibi.
 - `arXiv:submit/8248674` — **Paper 11: Güneş Dili** (Dağhan Dağlı, 18 Ekim 2026) → Portal 2 durum takibi.
 - `arXiv:submit/8416655` — **GAP Phase 3 (`v0.3.0`):** *Formal Lean 4 Models and Proofs of Permutation Group Orders and Orbit-Stabilizer Algorithms for GAP* (`on hold` — moderasyon kuyruğunda).
-- `arXiv:submit/8443161` — **Paper 2: OED v4.0 (`2609.30115v2`):** (`submitted` — 29 Kasım 2026; Zenodo v4.0: `10.5281/zenodo.24642180`).
-- `arXiv:submit/8446034` — **Paper 3: WERR Map v3.0 (`Replacement of 2609.25498`):** (`submitted` — 30 Kasım 2026; Zenodo v3.0: `10.5281/zenodo.24664572` [Concept `22867425`]; duyuru sonrası SSRN gönderimi hazır: `paper3_v3/release/SSRN_PAPER3_V3_SUBMISSION_GUIDE.md`).
+- `arXiv:submit/8443161` — **Paper 2: OED v4.0 (`2609.30115`):** **LIVE on arXiv** ([`https://arxiv.org/abs/2609.30115`](https://arxiv.org/abs/2609.30115) · Zenodo v4.0: `10.5281/zenodo.24642180`).
+- `arXiv:submit/8446034` — **Paper 3: WERR Map v3.0 (`2609.25498`):** **LIVE on arXiv** ([`https://arxiv.org/abs/2609.25498`](https://arxiv.org/abs/2609.25498) · Zenodo v3.0: `10.5281/zenodo.24664572` [Concept `22867425`]; şimdi SSRN gönderimi hazır: `paper3_v3/release/SSRN_PAPER3_V3_SUBMISSION_GUIDE.md`).
 - `arXiv:submit/8446203` — **Paper 15: Werracle Radar v3 (`cs.LO`, Zerrin Dağlı hesabı):** *Formal Runtime Verification of Cross-Chain Liquidation Monitors and Oracle-Auction Ordering Logic* (`on hold` — 30 Kasım 2026, moderasyon kuyruğunda; Zenodo v3.0.0: `10.5281/zenodo.24665254` [Concept `23623588`]; duyuru sonrası Faz-3 SSRN yeni Working Paper başvurusu planlandı: `arxiv_radar_cslo_package/ARXIV_CSLO_SUBMISSION_GUIDE.md`).
 
 ### 4.2 Disiplinlerarası Yayın Paketi (`SSRN 7741559` — Gönderildi, `PRELIMINARY_UPLOAD`)

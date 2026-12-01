@@ -126,3 +126,26 @@ scripts/deploy_*.py
 scripts/apply_binance_creds.py
 scripts/check_actions_status.py
 scripts/test_mechsrv_binance.py
+
+# Local standalone WERR-Pi release staging for Lexovian/werrpi
+werrpi_lexovian_release/
+
+# Security, Reserves, Staging & Internal Ops (Protected from Public Push)
+cookies.txt
+SEALED_*/
+*VAULT*/
+v5_research_reserve/
+v6_isolated_reserve/
+turkpatent_*/
+werr_trader_*/
+werracle-liquidator/
+ops/
+email_previews/
+backup_pre_*/
+cell_injection_staging/
+hf_dataset_staging/
+gdt_open_science_staging/
+WERR_WERRio_US_Investor_Pack_2026/
+answerr_us_investor_pack_2026/
+docs/LEXOVIAN_PHASE3_SECTION2_TALIMATNAME.md
+docs/WERRACLE_ORAK_V330_COMMERCIALIZATION_PLAN_BDAGLI.md
