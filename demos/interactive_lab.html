@@ -989,7 +989,7 @@
       alarm: { cx: -0.740191, cy: 0.174654, logZ: 3.533 }
     };
 
-    let currentLang = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('widget_lang') || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en');
+    let currentLang = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('widget_lang') || 'en';
     let currentScenarioKey = 'door';
     let input1 = 0;
     let input2 = 0;

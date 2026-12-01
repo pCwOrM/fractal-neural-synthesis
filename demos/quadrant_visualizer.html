@@ -801,7 +801,7 @@
     }
   };
 
-  let currentLang = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('widget_lang') || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en');
+  let currentLang = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('widget_lang') || 'en';
 
   function applyLanguage(lang) {
     currentLang = lang;

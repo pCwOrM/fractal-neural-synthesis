@@ -801,14 +801,17 @@
   });
 
   let currentLang = new URLSearchParams(window.location.search).get('lang')
-    || localStorage.getItem('public_handbook_lang')
-    || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en');
+    || localStorage.getItem('public_handbook_lang_v2')
+    || 'en';
 
   function applyLang(lang) {
     currentLang = lang === 'tr' ? 'tr' : 'en';
     document.documentElement.lang = currentLang;
-    localStorage.setItem('public_handbook_lang', currentLang);
+    localStorage.setItem('public_handbook_lang_v2', currentLang);
     const isTr = currentLang === 'tr';
+    document.title = isTr
+      ? 'Sonsuz Desenden Doğan Zeka · FNS — Herkes İçin Fraktal Nöron Bilim Rehberi'
+      : 'Intelligence From Infinite Geometry · FNS — Plain-Language Fractal Neuron Guide';
     document.getElementById('guide-tr').style.display = isTr ? 'block' : 'none';
     document.getElementById('guide-en').style.display = isTr ? 'none' : 'block';
     document.getElementById('langLabel').innerText = isTr ? 'English' : 'Türkçe';
