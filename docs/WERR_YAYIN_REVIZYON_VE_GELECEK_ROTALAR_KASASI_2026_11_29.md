@@ -101,3 +101,7 @@
    - **Kurumsal Web3 Güvenliği:** `OrakExecRV` + `Radar v3.0.0` + `EIP-1153 TSTORE` ile resmi doğrulanmış çoklu-zincir OEV & tasfiye altyapısı.
 3. **Uzun Vade (1–3 Yıl) — 24-Byte Silikon Ortak İşlemci & Sertifikalı Kenar Yapay Zekâ:**
    - `TR 2026/016285` ve `TR 2026/016633` patent ailesi temelinde **0-VRAM prosedürel ASIC/FPGA ortak işlemci** tasarımı ve **Lean 4 sertifikalı System-1 + System-2** hibrit otonomi standardı.
+
+
+### 5.4 arXiv Revizyon Onayları (`1 Aralık 2026`)
+- `arXiv:2609.25498` (**WERR Map v3.0** — *Universal Procedural Boundary Decision Map*) ve `arXiv:2609.30115` (**OED v4.0** — *Orbital Error Dynamics*, `submit/8443161`) revizyonları **arXiv'de canlıya çıktı**. `corpus.html`, `werr.io/#corpus` ve `@pCwOrM` profil `README.md` birincil arXiv linklerine geçirildi.
