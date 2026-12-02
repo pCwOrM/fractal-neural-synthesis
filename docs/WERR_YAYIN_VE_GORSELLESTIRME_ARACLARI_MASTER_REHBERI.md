@@ -152,6 +152,8 @@ flowchart LR
   * [`GLips/Figma-Context-MCP`](https://github.com/GLips/Figma-Context-MCP) — Figma dosyasını doğrudan ajana vererek ekran görüntüsü yapıştırmadan tek seferde temiz kod üretir.
   * [`penpot/penpot`](https://github.com/penpot/penpot) — Ücretsiz, açık kaynaklı Figma alternatifi; yerleşik MCP sunucusuyla ajan tasarımları okuyup düzenleyebilir.
   * [`DavidHDev/react-bits`](https://github.com/DavidHDev/react-bits) — Ücretsiz, yüksek kaliteli animasyonlu React/Next.js bileşen kütüphanesi (shader arka planlar, mikro etkileşimler, modern kartlar).
+* **Tasarım Kalitesi & Son Rötuş (Anti-AI-Slop):**
+  * [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) — Arayüz, kart ve sahne kareleri üzerinde görsel kalite/tasarım denetimi ve son rötuş (*polish*) katmanı (`werr.io`, `corpus.html`, `answerr.me` ve video kareleri için).
 * **WERR İçin Kullanımı:** `werr.io`, `werracle.io`, `radar.werracle.com` ve makale web portallarının tasarım kalitesini ("AI slop" görüntüsünden kurtarıp üst düzey ajans kalitesine) çıkarmak.
 
 ### 4.6. Kodlanabilir Matematiksel Animasyon & Ajan Video Motorları (`Manim`, `Remotion Skills`, `Motion Canvas`, `gifenc`)
@@ -167,6 +169,8 @@ flowchart LR
 ### 4.7. İnteraktif 2D/3D Web, Shader, Fizik & Motion Studio Yığını (21 Araçlı Tam Harita)
 * **3D WebGL/WebGPU, Shader & Görsel Keyframing:**
   * [`mrdoob/three.js`](https://github.com/mrdoob/three.js) *(119.7K ⭐ · MIT · birincil 3D motorumuz)* — *WerrSoma* 158K konnektom ve *AegisSat* yörünge sahneleri.
+  * [`pmndrs/react-three-fiber`](https://github.com/pmndrs/react-three-fiber) *(MIT)* — React bileşenleriyle deklaratif `Three.js` 3D sahneleri (`postprocessing`, `react-spring` ve `use-gesture` ile doğrudan bütünleşik).
+  * [`Alchemist0823/three.quarks`](https://github.com/Alchemist0823/three.quarks) *(MIT)* — `Three.js` için GPU hızlandırmalı parçacık/VFX motoru (*WerrSoma* ateşlenen nöron kıvılcımları, *OED* Cauchy sıçramaları, *AegisSat* itki izleri).
   * [`pmndrs/postprocessing`](https://github.com/pmndrs/postprocessing) *(3.0K ⭐ · Zlib)* — `Three.js` üzerine yüksek performanslı bloom, alan derinliği ve ışık efektleri (*WerrSoma* ateşlenen nöronlar, *AegisSat* uydu parlaması).
   * [`stegu/webgl-noise`](https://github.com/stegu/webgl-noise) *(605 ⭐ · MIT)* — Saf GLSL prosedürel Simplex/Perlin gürültü shader'ları (*werr.io* ve `HF Spaces` için sıfır-ağırlıklı prosedürel doku/alan üretimi).
   * [`theatre-js/theatre`](https://github.com/theatre-js/theatre) *(13.2K ⭐ · Apache-2.0)* — `Three.js` ve DOM sahneleri için görsel zaman çizelgesi (*keyframe*) ve kamera uçuşu editörü.
@@ -185,8 +189,10 @@ flowchart LR
   * [`pmndrs/react-spring`](https://github.com/pmndrs/react-spring) *(29.4K ⭐ · MIT)* & [`pmndrs/use-gesture`](https://github.com/pmndrs/use-gesture) *(9.6K ⭐ · MIT)* — React portallarında (`answerr.me`, `werracle.io`, `HF Space`) yay fiziği ve sürükle/yakınlaştır (*drag/pinch*) etkileşimleri.
   * [`formkit/auto-animate`](https://github.com/formkit/auto-animate) *(14.0K ⭐ · MIT)* — Sıfır konfigürasyonlu otomatik liste/tablo/kart geçiş animasyonları (`radar.werracle.com`).
   * **AI Düşünme & Yükleme Göstergeleri:** [`GriffinJohnston/ldrs`](https://github.com/GriffinJohnston/ldrs) *(2.2K ⭐ · MIT)*, [`n3r4zzurr0/svg-spinners`](https://github.com/n3r4zzurr0/svg-spinners) *(7.0K ⭐ · MIT)* ve [`Schoolees/thinking-orbs`](https://github.com/Schoolees/thinking-orbs) *(20 ⭐ · MIT — deneysel/opsiyonel referans)* (`answerr.me` System-1/System-2 düşünme & Lean 4 doğrulama bekleme durumları).
-* **Yerel Video Kodlama & Döngü Hattı (`FFmpeg`):**
+* **Yerel Video Kodlama, Kurgu & Döngü Hattı (`FFmpeg` + `OpenCut`):**
   * [`FFmpeg/FFmpeg`](https://github.com/FFmpeg/FFmpeg) *(68.4K ⭐ · **YEREL KURULU:** `ffmpeg.exe`)* — `Manim`, `HyperFrames`, `Motion Canvas`, `Remotion` ve `p5.js` çıktılarını X/LinkedIn uyumlu `1080p60` / `H.264 yuv420p` MP4 döngülerine ve yüksek kaliteli paletli GIF'lere (`palettegen`) dönüştüren temel motor.
+  * [`OpenCut-app/OpenCut`](https://github.com/OpenCut-app/OpenCut) *(Açık kaynak video editörü)* — Kod tabanlı `FFmpeg`/`HyperFrames` çıktılarında hızlı kesme, altyazı ve ses senkronu gerektiğinde kullanılacak ücretsiz tarayıcı/yerel kurgu aracı.
+  * *Not (Üretken AI Video Modelleri):* `Lightricks/LTX-Video`, `Wan-Video/Wan2.1` ve `alchaincyf/huashu-art-motion` gibi modeller yüksek VRAM ister ve deterministik değildir; **bilimsel/matematiksel ispat videolarında kullanılmaz** (yalnızca opsiyonel sanatsal konsept/B-roll için).
 
 ---
 
