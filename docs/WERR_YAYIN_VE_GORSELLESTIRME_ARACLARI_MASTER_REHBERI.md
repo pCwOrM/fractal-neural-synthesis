@@ -261,5 +261,6 @@ Bir işleyiciye (agent) yeni bir yayın yazma veya mevcut bir WERR makalesini re
 * **Tanıtım / matematik / özet videosu veya GIF gerekiyorsa:** `ManimCommunity/manim` (teorem/matematik animasyonu), `remotion-dev/skills` / `motion-canvas` / `heygen-com/hyperframes` (kod tabanlı MP4), `FFmpeg` (yerel MP4/GIF kodlama), `mattdesl/gifenc` (hafif GIF) veya `alphaXiv / GLM-5.4` seç.
 
 ### Adım 4 — Gönderim Öncesi Hakem ve Güvenlik Kapısı
-* Dergiye veya Zenodo/arXiv/SSRN'e göndermeden önce **Dr. Hites Kriterleri** (Başlık + Özet ilk 3 cümle netliği, figür altyazısı bağımsızlığı, kapak mektubu), **`K-Dense-AI` `peer-review` / `scholar-evaluation`**, **`PaperOrchestra` autoraters (`agent_review`, `citation_f1`)** ve **ScientistTwo Simulated Rebuttal** (acımasız hakem simülasyonu) çalıştır.
-* Yıkıcı komutlara karşı `jev-guard` veya WERR System-1 doğrulama kapısını aktif tut.
+* Dergiye veya Zenodo/arXiv/SSRN'e göndermeden önce **Dr. Hites Kriterleri** (Başlık + Özet ilk 3 cümle netliği, figür altyazısı bağımsızlığı, kapak mektubu), **`K-Dense-AI` `peer-review` / `scholar-evaluation`**, **`PaperOrchestra` autoraters (`agent_review`, `citation_f1`)**, **`citation-checker`** ve **ScientistTwo Simulated Rebuttal** (acımasız hakem simülasyonu) çalıştır.
+* **Elsevier Editorial Manager / MaRS Kaynakça Kuralı (Mühürlü):** Çok satırlı ham `.bib` dosyaları MaRS tarafından satır satır bölündüğü için `Not Validated` görünür. Tüm yeni Q1/Elsevier gönderimlerinde ve revizyonlarda **derlenmiş `.bbl` içeriğini doğrudan ana `.tex` içine göm** (veya `.bib` kayıtlarını tek satıra indir) — ayrıntı: `v6_isolated_reserve/WERR_ELSEVIER_MARS_REFERENCE_SEAL_2026_12_02.md`.
+* Yıkıcı komutlara karşı `werr-pi-guard` / `jev-guard` veya WERR System-1 doğrulama kapısını aktif tut.
