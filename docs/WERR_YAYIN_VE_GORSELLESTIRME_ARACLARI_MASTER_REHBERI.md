@@ -197,6 +197,14 @@ flowchart LR
   * [`OpenCut-app/OpenCut`](https://github.com/OpenCut-app/OpenCut) *(Açık kaynak video editörü)* — Kod tabanlı `FFmpeg`/`HyperFrames` çıktılarında hızlı kesme, altyazı ve ses senkronu gerektiğinde kullanılacak ücretsiz tarayıcı/yerel kurgu aracı.
   * *Not (Üretken AI Video Modelleri):* `Lightricks/LTX-Video`, `Wan-Video/Wan2.1` ve `alchaincyf/huashu-art-motion` gibi modeller yüksek VRAM ister ve deterministik değildir; **bilimsel/matematiksel ispat videolarında kullanılmaz** (yalnızca opsiyonel sanatsal konsept/B-roll için).
 
+### 4.8. Tek-Tip Video Tuzağından Kaçış: Görsel Dil & Metafor Seçim İlkesi *(İlham Rehberi)*
+* **Temel İlke:** Sabit *"koyu arka plan + 2D grafik + metin kutusu"* şablonu gibi **tek bir 3D şablona da kilitlenilmez**. Her yayının bilimsel doğasına göre farklı bir görsel metafor seçilir; amaç ilk **3 saniyede** izleyiciyi metinle değil **hareket, derinlik ve fiziksel/geometrik sezgiyle** durdurmaktır:
+  * **Canlı Işıldayan Çekirdek & Sinyal Akışı** *(örn. FNS, OED, WerrSoma)*: Ortada nefes alan 3D cam/organik çekirdek (`Three.js` + `Bloom`), soldan gelen ışıklı Bezier veri hatları, sağda canlı ısı haritası/telemetri.
+  * **Fiziksel / Mekanik Diorama & Kamera Geçişi** *(örn. 1969 XOR, MCU, AegisSat, Werracle)*: Somut mekanik/optik metafor (düz mekanizmanın takılması → eğri merceğin ışığı kırması veya modüller arası hızlı `GSAP` *whip-pan* kamera geçişleri).
+  * **Akışkan / Dalga-Alanı Shader Kancası** *(örn. WERR, WerrAileronControls, Collatz)*: `WebGL-Fluid-Simulation` veya `webgl-noise` üzerinde akan dalga/enerji alanı + kinetik tipografi.
+  * **Saf Matematik & İspat Dönüşümü** *(örn. GDT, GAP Lean 4, Schönhage, Niemeier)*: `Manim` / `Motion Canvas` ile denklemlerin ve kafeslerin adım adım geometrik dönüşümü.
+* **Uygulama İpucu:** Yukarıdaki yaklaşımlar kural değil **ilham paletidir**; `Playwright (Chromium WebGL) + FFmpeg (+ 53-TET ses)` hattıyla ek ağır kurulum gerekmeden yerel ortamda deterministik olarak üretilebilir.
+
 ---
 
 ## 🧠 5. Kategori IV: Bilgi Grafiği (Knowledge Graph) & Graph RAG Motorları
