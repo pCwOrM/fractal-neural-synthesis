@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>OED v4.0 — Viral Crash Test & Cauchy Escape Film</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #f6f5f0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const W = 1920, H = 1080;
+
+let oedData = null;
+
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x,0,1), 3); }
+function easeInOutCubic(x) { x = clamp(x,0,1); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2; }
+function roundRect(x, y, w, h, r) {
+  r = Math.min(r, w * 0.5, h * 0.5);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+// Deterministic seeded PRNG for shattering debris & Gaussian swarm
+let _s = 987654321;
+function rand() { _s = (_s * 1664525 + 1013904223) >>> 0; return _s / 4294967296; }
+
+// Pre-generate 48 red fracture shards for Beat 1 impact (t = 2.0s)
+const SHARDS = [];
+for (let i = 0; i < 48; i++) {
+  const ang = (rand() - 0.5) * Math.PI * 1.4 + Math.PI * 0.35;
+  const spd = 280 + rand() * 880;
+  SHARDS.push({
+    vx: Math.cos(ang) * spd,
+    vy: Math.sin(ang) * spd - 180,
+    rot: rand() * Math.PI * 2,
+    vrot: (rand() - 0.5) * 14,
+    sz: 8 + rand() * 20,
+    ox: 920 + (rand() - 0.5) * 180,
+    oy: 470 + (rand() - 0.5) * 60,
+  });
+}
+
+// Pre-generate 30 Gaussian trapped random-walk trails inside Left basin (Beat 2)
+const GAUSS_AGENTS = [];
+for (let a = 0; a < 30; a++) {
+  const pts = [{ x: 0, y: 0 }];
+  let x = (rand() - 0.5) * 60, y = (rand() - 0.5) * 60;
+  for (let s = 0; s < 140; s++) {
+    x += (rand() - 0.5) * 44;
+    y += (rand() - 0.5) * 44;
+    // Trap most inside flat basin radius 165 (43.3% eventually stray near rim)
+    const r = Math.hypot(x, y);
+    const maxR = (a < 17) ? 145 : 225;
+    if (r > maxR) { x *= maxR / r; y *= maxR / r; }
+    pts.push({ x, y });
+  }
+  GAUSS_AGENTS.push({ pts, escaped: a >= 17 });
+}
+
+// Pre-generate 12 OED Cauchy Leap agents (Right basin -> surgical golden arc to boundary corridor!)
+const CAUCHY_AGENTS = [];
+for (let a = 0; a < 12; a++) {
+  const ang = (a / 12) * Math.PI * 2 + 0.35;
+  const landR = 232 + (rand() - 0.5) * 16;
+  CAUCHY_AGENTS.push({
+    sx: (rand() - 0.5) * 42,
+    sy: (rand() - 0.5) * 42,
+    ang,
+    landR,
+    tLeap: a < 6 ? (6.15 + a * 0.08) : (8.35 + (a - 6) * 0.08),
+    surfDir: (a % 2 === 0 ? 1 : -1) * (0.45 + rand() * 0.35),
+  });
+}
+
+// ============================================================================
+// BEAT 1 (0.0 - 4.4s): SWISS ARCHITECTURAL IVORY CRASH TEST + VIOLENT IMPACT
+// ============================================================================
+function drawBeat1(t) {
+  // Physical camera shake right at t = 2.0s!
+  let sx = 0, sy = 0;
+  if (t >= 2.0 && t < 2.85) {
+    const d = t - 2.0;
+    const amp = 28 * Math.exp(-d * 6.5);
+    sx = Math.sin(d * 85) * amp;
+    sy = Math.cos(d * 98) * amp * 0.8;
+  }
+
+  ctx.save();
+  ctx.translate(sx, sy);
+
+  // Crisp Swiss architectural off-white paper
+  ctx.fillStyle = '#f6f5f0';
+  ctx.fillRect(-40, -40, W + 80, H + 80);
+
+  // Subtle architectural grid
+  ctx.strokeStyle = 'rgba(15, 22, 40, 0.055)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 64) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y <= H; y += 64) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  // Crimson shock flash wash right at t = 2.0s
+  if (t >= 2.0 && t < 2.55) {
+    const fl = Math.exp(-(t - 2.0) * 8.0) * 0.32;
+    ctx.fillStyle = `rgba(235, 28, 56, ${fl})`;
+    ctx.fillRect(-40, -40, W + 80, H + 80);
+  }
+
+  // Top Swiss header bar
+  ctx.fillStyle = '#0e1320';
+  ctx.font = '800 16px "Segoe UI", system-ui';
+  ctx.fillText('OED v4.0  ·  LIVE STREAMING IMPULSE SHOCK TEST  ·  arXiv:2609.30115', 86, 74);
+  ctx.fillStyle = t >= 2.0 ? '#d91636' : '#007a5a';
+  ctx.fillRect(86, 92, 1748, 3);
+
+  // Giant bold Swiss kinetic headline
+  ctx.fillStyle = '#0c101b';
+  ctx.font = '900 76px "Segoe UI", system-ui';
+  if (t < 2.0) {
+    ctx.fillText('HIT A LIVE MODEL WITH A SHOCK.', 86, 194);
+    ctx.font = '500 28px "Segoe UI", system-ui';
+    ctx.fillStyle = '#475066';
+    ctx.fillText('Both models cruise calmly at 88% accuracy on streaming data...', 88, 244);
+  } else {
+    ctx.fillStyle = '#d91636';
+    ctx.fillText('ONE SHATTERS. ONE SURFS.', 86, 194);
+    ctx.font = '600 28px "Segoe UI", system-ui';
+    ctx.fillStyle = '#1b2234';
+    ctx.fillText('Exact same impulse shock: Ungated SGD collapses -73.4 pp. OED v4.0 drops just -0.73 pp.', 88, 244);
+  }
+
+  // Main Crash-Test Arena Plot (x: 86..1834, y: 310..910)
+  const px = 86, py = 310, pw = 1748, ph = 590;
+  roundRect(px, py, pw, ph, 18);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(15, 22, 40, 0.12)';
+  ctx.stroke();
+
+  // Horizontal accuracy guide lines (100%, 88%, 50%, 15%)
+  const yOf = (acc) => py + ph - 55 - ((acc - 5) / 100) * (ph - 105);
+  for (const lvl of [20, 50, 88, 100]) {
+    const yy = yOf(lvl);
+    ctx.beginPath(); ctx.moveTo(px + 72, yy); ctx.lineTo(px + pw - 36, yy);
+    ctx.strokeStyle = lvl === 88 ? 'rgba(0, 122, 90, 0.22)' : 'rgba(15, 22, 40, 0.08)';
+    ctx.setLineDash(lvl === 88 ? [8, 6] : []);
+    ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.font = '700 15px "Segoe UI", system-ui';
+    ctx.fillStyle = '#68738a';
+    ctx.fillText(`${lvl}%`, px + 20, yy + 5);
+  }
+
+  // Shock vertical wall at x_shock = 48% of plot (t = 2.0s!)
+  const shockX = px + 72 + (pw - 108) * 0.45;
+  if (t >= 1.98) {
+    const sw = clamp((t - 1.98) / 0.25, 0, 1);
+    ctx.fillStyle = `rgba(217, 22, 54, ${0.11 * sw})`;
+    ctx.fillRect(shockX, py + 2, 160, ph - 4);
+    ctx.beginPath(); ctx.moveTo(shockX, py); ctx.lineTo(shockX, py + ph);
+    ctx.strokeStyle = '#d91636'; ctx.lineWidth = 4; ctx.stroke();
+    // Red Stamp Tag
+    roundRect(shockX - 115, py - 24, 230, 44, 8);
+    ctx.fillStyle = '#d91636'; ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 18px "Segoe UI", system-ui';
+    ctx.textAlign = 'center';
+    ctx.fillText('⚡ DATA SHOCK', shockX, py + 4);
+    ctx.textAlign = 'left';
+  }
+
+  // Animate live accuracy curves using real oed_data.moons!
+  const prog = clamp(t / 4.1, 0.04, 1.0);
+  const maxIdx = Math.floor(prog * 62);
+  const xOf = (idx) => px + 72 + (idx / 62) * (pw - 108);
+
+  function drawLine(arr, color, width, label, dropText, isOed) {
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i <= maxIdx; i++) {
+      // Shift real epoch 35 shock to align with x_shock (idx 28 -> epoch 35)
+      const dataIdx = clamp(i + 7, 0, arr.length - 1);
+      const x = xOf(i), y = yOf(arr[dataIdx]);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.stroke();
+
+    // Glowing head dot + live readout badge
+    const lastI = clamp(maxIdx + 7, 0, arr.length - 1);
+    const lx = xOf(maxIdx), ly = yOf(arr[lastI]);
+    ctx.beginPath(); ctx.arc(lx, ly, 10, 0, Math.PI * 2);
+    ctx.fillStyle = color; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+
+    // Floating value pill
+    const pillY = isOed ? ly - 58 : Math.min(py + ph - 66, ly + 22);
+    const pillX = Math.min(px + pw - 330, lx + 18);
+    roundRect(pillX, pillY, 310, 46, 10);
+    ctx.fillStyle = color; ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 18px "Segoe UI", system-ui';
+    ctx.fillText(`${label}: ${arr[lastI].toFixed(1)}%`, pillX + 16, pillY + 29);
+    ctx.restore();
+  }
+
+  drawLine(oedData.moons.ungated, '#d91636', 6, 'UNGATED SGD', '-73.4 pp', false);
+  drawLine(oedData.moons.oed, '#00875a', 7, 'OED v4.0 (24B)', '-0.73 pp', true);
+
+  // Shattering red debris shards right after t = 2.0s!
+  if (t >= 2.0 && t < 3.6) {
+    const dt = t - 2.0;
+    const al = clamp(1 - dt / 1.5, 0, 1);
+    for (const sh of SHARDS) {
+      const x = sh.ox + sh.vx * dt;
+      const y = sh.oy + sh.vy * dt + 680 * dt * dt;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(sh.rot + sh.vrot * dt);
+      ctx.fillStyle = `rgba(217, 22, 54, ${al * 0.85})`;
+      ctx.beginPath();
+      ctx.moveTo(-sh.sz, -sh.sz * 0.4);
+      ctx.lineTo(sh.sz, 0);
+      ctx.lineTo(-sh.sz * 0.3, sh.sz * 0.7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // Huge KPI stamps along bottom strip after t = 2.4s
+  if (t >= 2.35) {
+    const kOp = easeOutCubic((t - 2.35) / 0.4);
+    ctx.save(); ctx.globalAlpha = kOp;
+    ctx.font = '900 38px "Segoe UI", system-ui';
+    ctx.fillStyle = '#d91636';
+    ctx.fillText('SGD COLLAPSE: -73.4 pp', 86, 988);
+    ctx.fillStyle = '#00875a';
+    ctx.fillText('OED v4.0 DROP: -0.73 pp', 680, 988);
+    ctx.fillStyle = '#0e1320';
+    ctx.fillText('UP TO 223× LESS COLLAPSE', 1275, 988);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+// ============================================================================
+// BEAT 2 (4.4 - 11.4s): OBSIDIAN & LIQUID GOLD — FLAT TRAP VS. CAUCHY LEAP!
+// ============================================================================
+function drawBeat2(t) {
+  const lt = t - 4.4; // 0..7.0s
+  ctx.fillStyle = '#0b0d13';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle gold hairline header
+  ctx.fillStyle = '#f2b84b';
+  ctx.font = '800 15px "Segoe UI", system-ui';
+  ctx.fillText('EXPERIMENT 2 (30 SEEDS · DEAD FLAT INTERIOR TRAP · ∇L = 0)  ·  OED v4.0', 84, 68);
+  ctx.fillStyle = 'rgba(242, 184, 75, 0.35)';
+  ctx.fillRect(84, 84, 1752, 2);
+
+  ctx.fillStyle = '#f8f6ef';
+  ctx.font = '900 58px "Segoe UI", system-ui';
+  ctx.fillText('HOW DO YOU ESCAPE A ZERO-GRADIENT TRAP?', 84, 162);
+
+  // Split screen centers: Left (Gaussian) vs Right (OED Cauchy Leap)
+  const lcX = 500, rcX = 1420, cY = 548;
+
+  // Vertical divider
+  ctx.strokeStyle = 'rgba(242, 184, 75, 0.22)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(W/2, 210); ctx.lineTo(W/2, 910); ctx.stroke();
+
+  // Draw topographic canyon contours on both sides
+  function drawBasin(cx, cy, isGold) {
+    for (let r = 290; r >= 55; r -= 38) {
+      ctx.beginPath();
+      for (let a = 0; a <= 90; a++) {
+        const th = (a / 90) * Math.PI * 2;
+        const wobble = Math.sin(th * 3 + r * 0.02) * 14 + Math.cos(th * 5) * 7;
+        const px = cx + Math.cos(th) * (r + wobble);
+        const py = cy + Math.sin(th) * (r + wobble);
+        if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      const isCorridor = Math.abs(r - 232) < 22;
+      if (isGold && isCorridor) {
+        ctx.strokeStyle = 'rgba(242, 184, 75, 0.85)';
+        ctx.lineWidth = 4.5;
+        ctx.shadowColor = '#f2b84b'; ctx.shadowBlur = 22;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      } else {
+        ctx.strokeStyle = isGold ? 'rgba(242, 184, 75, 0.14)' : 'rgba(255, 95, 115, 0.13)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+    }
+    // Dead interior label
+    ctx.fillStyle = 'rgba(255,255,255,0.28)';
+    ctx.font = '700 13px "Segoe UI", system-ui';
+    ctx.textAlign = 'center';
+    ctx.fillText('DEAD FLAT BASIN (∇L = 0)', cx, cy + 5);
+    ctx.textAlign = 'left';
+  }
+
+  drawBasin(lcX, cY, false);
+  drawBasin(rcX, cY, true);
+
+  // LEFT SIDE: GAUSSIAN RANDOM WALK (1,799 frantic blind hops!)
+  const stepN = Math.min(139, Math.floor(lt * 22));
+  for (const ag of GAUSS_AGENTS) {
+    ctx.beginPath();
+    const sStart = Math.max(0, stepN - 14);
+    for (let s = sStart; s <= stepN; s++) {
+      const p = ag.pts[s];
+      if (s === sStart) ctx.moveTo(lcX + p.x, cY + p.y);
+      else ctx.lineTo(lcX + p.x, cY + p.y);
+    }
+    ctx.strokeStyle = ag.escaped ? 'rgba(255, 180, 120, 0.35)' : 'rgba(235, 65, 95, 0.45)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    const cur = ag.pts[stepN];
+    ctx.beginPath(); ctx.arc(lcX + cur.x, cY + cur.y, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = ag.escaped ? '#ffb870' : '#ff4d6d';
+    ctx.fill();
+  }
+
+  // RIGHT SIDE: OED HEAVY-TAILED CAUCHY LEAPS -> BOUNDARY SURFING!
+  for (const ca of CAUCHY_AGENTS) {
+    if (t < ca.tLeap) {
+      // Calmly waiting inside basin
+      ctx.beginPath();
+      ctx.arc(rcX + ca.sx, cY + ca.sy, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(242, 184, 75, 0.7)';
+      ctx.fill();
+    } else {
+      const lp = clamp((t - ca.tLeap) / 0.65, 0, 1);
+      const elp = easeOutCubic(lp);
+      const ex = Math.cos(ca.ang) * ca.landR;
+      const ey = Math.sin(ca.ang) * ca.landR;
+      // Draw soaring golden parabolic Cauchy arc!
+      const ctrlX = (ca.sx + ex) * 0.5 - ey * 0.28;
+      const ctrlY = (ca.sy + ey) * 0.5 + ex * 0.28;
+      ctx.save();
+      ctx.beginPath();
+      for (let u = 0; u <= elp; u += 0.05) {
+        const m = 1 - u;
+        const ax = m*m*ca.sx + 2*m*u*ctrlX + u*u*ex;
+        const ay = m*m*ca.sy + 2*m*u*ctrlY + u*u*ey;
+        if (u === 0) ctx.moveTo(rcX + ax, cY + ay);
+        else ctx.lineTo(rcX + ax, cY + ay);
+      }
+      ctx.strokeStyle = `rgba(255, 212, 102, ${0.88 - 0.35 * clamp((t - ca.tLeap - 0.8)/2.5, 0, 1)})`;
+      ctx.lineWidth = 3.2;
+      ctx.shadowColor = '#f2b84b'; ctx.shadowBlur = 16;
+      ctx.stroke();
+
+      // Once landed, smoothly SURF along the glowing golden boundary corridor!
+      const surfT = Math.max(0, t - (ca.tLeap + 0.65));
+      const curAng = ca.ang + surfT * ca.surfDir;
+      const curX = lp < 1
+        ? ((1-elp)*(1-elp)*ca.sx + 2*(1-elp)*elp*ctrlX + elp*elp*ex)
+        : Math.cos(curAng) * ca.landR;
+      const curY = lp < 1
+        ? ((1-elp)*(1-elp)*ca.sy + 2*(1-elp)*elp*ctrlY + elp*elp*ey)
+        : Math.sin(curAng) * ca.landR;
+
+      // Glowing surfing wake trail
+      if (surfT > 0.05) {
+        ctx.beginPath();
+        for (let k = 0; k < 16; k++) {
+          const sa = curAng - k * 0.035 * Math.sign(ca.surfDir);
+          const wx = rcX + Math.cos(sa) * ca.landR;
+          const wy = cY + Math.sin(sa) * ca.landR;
+          if (k === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+        }
+        ctx.strokeStyle = 'rgba(72, 245, 190, 0.80)';
+        ctx.lineWidth = 3.5;
+        ctx.shadowColor = '#48f5be'; ctx.shadowBlur = 14;
+        ctx.stroke();
+      }
+
+      ctx.beginPath(); ctx.arc(rcX + curX, cY + curY, 7.5, 0, Math.PI * 2);
+      ctx.fillStyle = surfT > 0 ? '#48f5be' : '#fff3c4';
+      ctx.shadowColor = surfT > 0 ? '#48f5be' : '#f2b84b'; ctx.shadowBlur = 20;
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // Live Odometers (Left vs Right)
+  const gJumps = Math.min(1799, Math.floor(easeOutCubic(lt / 5.8) * 1799));
+  const oJumps = t < 6.15 ? 0 : (t < 8.35 ? 27 : 55);
+
+  ctx.textAlign = 'center';
+  ctx.font = '800 22px "Segoe UI", system-ui';
+  ctx.fillStyle = '#ff6b82';
+  ctx.fillText('GAUSSIAN RANDOM PERTURBATION', lcX, 238);
+  ctx.font = '900 58px "Segoe UI", system-ui';
+  ctx.fillText(`${gJumps.toLocaleString()} JUMPS`, lcX, 905);
+  ctx.font = '600 20px "Segoe UI", system-ui';
+  ctx.fillStyle = 'rgba(255, 175, 190, 0.85)';
+  ctx.fillText('43.3% Escape · Trapped in Local Noise', lcX, 945);
+
+  ctx.font = '800 22px "Segoe UI", system-ui';
+  ctx.fillStyle = '#f2b84b';
+  ctx.fillText('OED v4.0 HEAVY-TAILED CAUCHY LEAP', rcX, 238);
+  ctx.font = '900 58px "Segoe UI", system-ui';
+  ctx.fillStyle = '#48f5be';
+  ctx.fillText(`${oJumps} JUMPS`, rcX, 905);
+  ctx.font = '600 20px "Segoe UI", system-ui';
+  ctx.fillStyle = '#f5e4b8';
+  ctx.fillText('73.3% Boundary Corridor Lock · 1.83 Jumps/Run', rcX, 945);
+
+  // Center Gold Punch Pill
+  if (lt > 2.2) {
+    const pOp = easeOutCubic((lt - 2.2) / 0.5);
+    ctx.save(); ctx.globalAlpha = pOp;
+    roundRect(W/2 - 235, 982, 470, 58, 999);
+    ctx.fillStyle = '#f2b84b'; ctx.fill();
+    ctx.fillStyle = '#0b0d13'; ctx.font = '900 24px "Segoe UI", system-ui';
+    ctx.fillText('33× FEWER PERTURBATIONS', W/2, 1020);
+    ctx.restore();
+  }
+  ctx.textAlign = 'left';
+}
+
+// ============================================================================
+// BEAT 3 (11.4 - 18.4s): REAL 80-EPOCH TRAJECTORY REPLAY + HYDRAULIC VALVE!
+// ============================================================================
+function drawBeat3(t) {
+  const lt = t - 11.4; // 0..7.0s
+  ctx.fillStyle = '#10141f';
+  ctx.fillRect(0, 0, W, H);
+
+  // Header
+  ctx.fillStyle = '#48f5be';
+  ctx.font = '800 15px "Segoe UI", system-ui';
+  ctx.fillText('EXPERIMENT 3 (REAL 80-EPOCH STREAMING DATA · oed_v4_results.json)  ·  30 SEEDS', 84, 66);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 44px "Segoe UI", system-ui';
+  ctx.fillText('ADAPTIVE SIGMOID GATE: SHOCK ABSORBER', 84, 132);
+
+  // Epoch progression: 0 -> 79 across 0.0 -> 5.8s (epoch 35 shock hits at lt = 2.95s -> t = 14.35s!)
+  const epFloat = clamp((lt / 6.2) * 79, 1, 79);
+  const ep = Math.floor(epFloat);
+
+  // Hydraulic Sigmoid Valve Gauge (Top-Right!)
+  // Gate clamps shut (g -> 0.02) during shock epochs 34..46, smoothly reopens after!
+  const inShock = (ep >= 34 && ep <= 46);
+  const gateVal = inShock ? 0.02 : (ep > 46 ? clamp((ep - 46) / 6, 0.02, 1.0) : 1.0);
+  const vx = 1410, vy = 42, vw = 426, vh = 104;
+  roundRect(vx, vy, vw, vh, 14);
+  ctx.fillStyle = inShock ? 'rgba(0, 195, 135, 0.16)' : 'rgba(255,255,255,0.05)';
+  ctx.fill();
+  ctx.strokeStyle = inShock ? '#48f5be' : 'rgba(255,255,255,0.16)';
+  ctx.lineWidth = 2; ctx.stroke();
+
+  ctx.fillStyle = 'rgba(200, 220, 255, 0.8)';
+  ctx.font = '700 13px "Segoe UI", system-ui';
+  ctx.fillText('ADAPTIVE SIGMOID GATE  g(e)', vx + 18, vy + 28);
+  ctx.font = '900 26px "Segoe UI", system-ui';
+  ctx.fillStyle = inShock ? '#48f5be' : '#ffffff';
+  ctx.fillText(inShock ? `CLAMPED · g = 0.02` : `OPEN · g = ${gateVal.toFixed(2)}`, vx + 18, vy + 64);
+
+  // Physical valve bar
+  roundRect(vx + 18, vy + 78, vw - 36, 12, 6);
+  ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fill();
+  roundRect(vx + 18, vy + 78, (vw - 36) * gateVal, 12, 6);
+  ctx.fillStyle = inShock ? '#ff5575' : '#48f5be'; ctx.fill();
+
+  // Two side-by-side real data trajectory cards
+  function drawStreamCard(x, y, w, h, title, sub, ds, sgdDrop, oedDrop) {
+    roundRect(x, y, w, h, 18);
+    ctx.fillStyle = '#161c2c'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 24px "Segoe UI", system-ui';
+    ctx.fillText(title, x + 28, y + 44);
+    ctx.fillStyle = 'rgba(180, 200, 235, 0.72)'; ctx.font = '500 15px "Segoe UI", system-ui';
+    ctx.fillText(sub, x + 28, y + 70);
+
+    const gx = x + 62, gy = y + 104, gw = w - 92, gh = h - 186;
+    const xOf = (i) => gx + (i / 79) * gw;
+    const yOf = (acc) => gy + gh - (acc / 105) * gh;
+
+    // Grid lines
+    for (const lv of [20, 50, 80, 100]) {
+      const yy = yOf(lv);
+      ctx.beginPath(); ctx.moveTo(gx, yy); ctx.lineTo(gx + gw, yy);
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = 'rgba(175, 195, 225, 0.6)'; ctx.font = '600 13px "Segoe UI", system-ui';
+      ctx.fillText(`${lv}%`, x + 16, yy + 4);
+    }
+
+    // Shock window band (epochs 35..45)
+    const sx0 = xOf(35), sx1 = xOf(45);
+    ctx.fillStyle = 'rgba(255, 58, 92, 0.14)';
+    ctx.fillRect(sx0, gy, sx1 - sx0, gh);
+    ctx.strokeStyle = 'rgba(255, 85, 115, 0.65)'; ctx.setLineDash([5,5]);
+    ctx.beginPath(); ctx.moveTo(sx0, gy); ctx.lineTo(sx0, gy + gh); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#ff7b93'; ctx.font = '800 12px "Segoe UI", system-ui';
+    ctx.fillText('SHOCK (Ep 35)', sx0 + 6, gy + 18);
+
+    const series = [
+      { arr: ds.slowlr, col: 'rgba(165, 180, 210, 0.45)', w: 2.2 },
+      { arr: ds.normclip, col: 'rgba(242, 184, 75, 0.72)', w: 2.8 },
+      { arr: ds.ungated, col: '#ff3b5c', w: 4.5 },
+      { arr: ds.oed, col: '#38f5b8', w: 5.5 },
+    ];
+    for (const s of series) {
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i <= ep; i++) {
+        const px = xOf(i), py = yOf(s.arr[i]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = s.col; ctx.lineWidth = s.w; ctx.lineJoin = 'round';
+      if (s.w >= 4.5) { ctx.shadowColor = s.col; ctx.shadowBlur = 14; }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Bottom live summary strip inside card
+    const by = y + h - 56;
+    ctx.font = '800 20px "Segoe UI", system-ui';
+    ctx.fillStyle = '#ff4d6d';
+    ctx.fillText(`Ungated SGD: ${sgdDrop}`, x + 28, by + 26);
+    ctx.fillStyle = '#38f5b8';
+    ctx.fillText(`OED v4.0: ${oedDrop}`, x + w - 290, by + 26);
+  }
+
+  drawStreamCard(84, 186, 854, 730, 'TWO-MOONS STREAM', 'Real 80-Epoch Trajectory · 30 Seeds', oedData.moons, '-73.4 pp', '-0.73 pp');
+  drawStreamCard(982, 186, 854, 730, 'UCI BREAST CANCER (30D)', 'Real 80-Epoch Trajectory · 30 Seeds', oedData.cancer, '-78.2 pp', '-0.35 pp');
+
+  // Legend bar at bottom
+  ctx.font = '700 17px "Segoe UI", system-ui';
+  const items = [
+    ['■ OED v4.0 Adaptive Gate', '#38f5b8', 84],
+    ['■ Ungated SGD', '#ff3b5c', 420],
+    ['■ NormClip SGD', '#f2b84b', 650],
+    ['■ SlowLR SGD', 'rgba(180,195,225,0.7)', 890],
+    [`EPOCH ${ep + 1} / 80`, '#ffffff', 1660],
+  ];
+  for (const [txt, col, xx] of items) {
+    ctx.fillStyle = col; ctx.fillText(txt, xx, 990);
+  }
+}
+
+// ============================================================================
+// BEAT 4 (18.4 - 24.0s): 15,872 B -> 24 B SNAP COMPRESSION + SWISS FINALE!
+// ============================================================================
+function drawBeat4(t) {
+  const lt = t - 18.4; // 0..5.6s
+  ctx.fillStyle = '#f6f5f0';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle architectural grid
+  ctx.strokeStyle = 'rgba(15, 22, 40, 0.05)'; ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  if (lt < 2.7) {
+    // KINETIC SCALE COLLAPSE: 15,872 Bytes -> 24 Bytes (661x smaller!)
+    const snap = easeInOutCubic((lt - 0.55) / 0.55);
+    ctx.fillStyle = '#0e1320';
+    ctx.font = '800 16px "Segoe UI", system-ui';
+    ctx.fillText('EXPERIMENT 1 (UCI BREAST CANCER · 30 FEATURES · 10-FOLD CV)', 86, 78);
+    ctx.font = '900 68px "Segoe UI", system-ui';
+    ctx.fillText(snap < 0.5 ? '15,872 BYTES OF HIDDEN WEIGHTS.' : 'REPLACED BY A 24-BYTE SEED.', 86, 174);
+
+    // Top bar: Standard FP32 MLP (15,872 B)
+    const barX = 86, maxW = 1748;
+    roundRect(barX, 290, maxW, 145, 16);
+    ctx.fillStyle = '#171c2b'; ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 32px "Segoe UI", system-ui';
+    ctx.fillText('STANDARD FP32 MLP HIDDEN LAYER   ·   15,872 BYTES   ·   96.31% ACC', barX + 36, 375);
+
+    // Bottom bar: Visually collapses from 1748px -> 36px glowing emerald jewel!
+    const curW = lerp(maxW, 44, snap);
+    roundRect(barX, 495, curW, 145, 16);
+    ctx.fillStyle = '#00875a';
+    ctx.shadowColor = 'rgba(0, 135, 90, 0.45)'; ctx.shadowBlur = snap > 0.7 ? 32 : 0;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = '#00875a'; ctx.font = '900 44px "Segoe UI", system-ui';
+    ctx.fillText(snap > 0.6 ? '24 BYTES (3 × float64)  ·  96.66% ACC' : 'COMPRESSING HIDDEN LAYER...', barX + curW + 32, 584);
+
+    // Giant 661x stamp
+    if (snap > 0.75) {
+      const sOp = easeOutCubic((snap - 0.75) / 0.25);
+      ctx.save(); ctx.globalAlpha = sOp;
+      ctx.fillStyle = '#0c101b'; ctx.font = '900 124px "Segoe UI", system-ui';
+      ctx.fillText('661×', 86, 865);
+      ctx.font = '800 33px "Segoe UI", system-ui';
+      ctx.fillStyle = '#00875a';
+      ctx.fillText('SMALLER HIDDEN LAYER · HIGHER 10-FOLD CV ACCURACY (96.66% vs. 96.31%)', 415, 845);
+      ctx.restore();
+    }
+  } else {
+    // RAZOR-SHARP SWISS EDITORIAL FINALE CARD (21.1s -> 24.0s)
+    const fin = easeOutCubic((lt - 2.7) / 0.55);
+    ctx.save(); ctx.globalAlpha = fin;
+
+    // Top obsidian accent bar
+    ctx.fillStyle = '#0e1320';
+    ctx.fillRect(0, 0, W, 18);
+    ctx.fillStyle = '#00875a';
+    ctx.fillRect(0, 18, W * 0.38, 8);
+    ctx.fillStyle = '#f2b84b';
+    ctx.fillRect(W * 0.38, 18, W * 0.24, 8);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#00875a';
+    ctx.font = '800 22px "Segoe UI", system-ui';
+    ctx.fillText('LIVE ON ARXIV & HUGGING FACE DAILY PAPERS', W/2, 265);
+
+    ctx.fillStyle = '#0c101b';
+    ctx.font = '900 94px "Segoe UI", system-ui';
+    ctx.fillText('ORBITAL ERROR DYNAMICS', W/2, 392);
+
+    ctx.fillStyle = '#475066';
+    ctx.font = '600 32px "Segoe UI", system-ui';
+    ctx.fillText('Boundary Surfing · Heavy-Tailed Cauchy Escape · Adaptive Gradient Gating', W/2, 464);
+
+    // 3 Giant Swiss Metric Tiles
+    const tiles = [
+      ['24 BYTES', '661× Smaller Hidden Layer', '#00875a'],
+      ['33× FEWER', 'Cauchy vs. Gaussian Jumps', '#c9880c'],
+      ['-0.35 pp', 'vs. -78.2 pp Shock Collapse', '#d91636'],
+    ];
+    for (let i = 0; i < 3; i++) {
+      const tx = 180 + i * 540, ty = 555, tw = 480, th = 210;
+      roundRect(tx, ty, tw, th, 20);
+      ctx.fillStyle = '#ffffff'; ctx.fill();
+      ctx.strokeStyle = 'rgba(15, 22, 40, 0.12)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = tiles[i][2]; ctx.fillRect(tx + 36, ty + 28, 72, 6);
+      ctx.font = '900 64px "Segoe UI", system-ui';
+      ctx.fillText(tiles[i][0], tx + tw/2, ty + 118);
+      ctx.fillStyle = '#333c52'; ctx.font = '600 22px "Segoe UI", system-ui';
+      ctx.fillText(tiles[i][1], tx + tw/2, ty + 168);
+    }
+
+    ctx.fillStyle = '#0c101b';
+    ctx.font = '800 28px "Segoe UI", system-ui';
+    ctx.fillText('arXiv:2609.30115   ·   huggingface.co/papers/2609.30115   ·   WERR Lab', W/2, 918);
+    ctx.fillStyle = '#606b82';
+    ctx.font = '500 20px "Segoe UI", system-ui';
+    ctx.fillText('Open Code · Deterministic 30-Seed Benchmarks · Zero Stored Weight Matrices', W/2, 964);
+    ctx.textAlign = 'left';
+    ctx.restore();
+  }
+}
+
+window.renderAt = function(frameIdx) {
+  const t = frameIdx / 30.0;
+  if (t < 4.4) drawBeat1(t);
+  else if (t < 11.4) drawBeat2(t);
+  else if (t < 18.4) drawBeat3(t);
+  else drawBeat4(t);
+
+  // Subtle crisp horizontal wipe transition bars at exact cut boundaries (4.4s, 11.4s, 18.4s)
+  for (const cutT of [4.4, 11.4, 18.4]) {
+    const dt = Math.abs(t - cutT);
+    if (dt < 0.14) {
+      const w = (1 - dt / 0.14) * W;
+      ctx.fillStyle = cutT === 4.4 ? '#0b0d13' : (cutT === 11.4 ? '#10141f' : '#f6f5f0');
+      ctx.fillRect(0, 0, w * 0.25, H);
+    }
+  }
+};
+
+fetch('./oed_data.json').then(r => r.json()).then(d => {
+  oedData = d;
+  window.__READY__ = true;
+  window.renderAt(0);
+});
+</script>
+</body>
+</html>

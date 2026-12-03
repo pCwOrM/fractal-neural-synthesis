@@ -57,6 +57,11 @@ Girdi: (0, 0) -> Hedef: 0 | Tahmin: 0 [BAŞARILI]
 > Explore the full AST dependency graph and call-flow architecture on a dedicated page (kept off the main README for fast scrolling):  
 > **[`docs/ARCHITECTURE_GRAPH.md`](docs/ARCHITECTURE_GRAPH.md)** · Interactive Graph: [`docs/architecture/graph.html`](docs/architecture/graph.html) · Call-Flow Explorer: [`docs/architecture/callflow.html`](docs/architecture/callflow.html)
 
+## 🎬 Media Showcase, Video Generators & Social Archive
+
+> All FNS & OED demo videos, Python/WebGL generator scripts, X threads/articles, LinkedIn posts, and Hugging Face Space/Paper links are indexed in a dedicated directory (keeping the main README clean):  
+> **[`showcase/README.md`](showcase/README.md)** · [`showcase/videos/`](showcase/videos/) · [`showcase/scripts/`](showcase/scripts/)
+
 ---
 
 ## 🏛️ Executive Summary: The Non-Tensor Paradigm

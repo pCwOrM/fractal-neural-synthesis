@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>24B FNS — Living Single-Neuron XOR (CellGemma Style)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #080b18; color: #eef4ff;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const W = 1920, H = 1080;
+
+// Gunes Dili (Sun Language) authentic 53-comma -> wavelength (nm) & THz
+// From pCwOrM/gunes-dili: 380-750 nm visible spectrum, c = 299792.458 nm*THz
+function commaToNm(k) {
+  return 750.0 - (Math.max(0, Math.min(53, k)) / 53.0) * 370.0;
+}
+function nmToTHz(nm) {
+  return 299792.458 / nm;
+}
+function nmToRGB(nm) {
+  let r = 0, g = 0, b = 0;
+  if (nm < 440) { r = -(nm - 440) / 60; g = 0.15; b = 1.0; }
+  else if (nm < 490) { r = 0.10; g = (nm - 440) / 50; b = 1.0; }
+  else if (nm < 510) { r = 0.08; g = 1.0; b = -(nm - 510) / 20; }
+  else if (nm < 580) { r = (nm - 510) / 70; g = 1.0; b = 0.12; }
+  else if (nm < 645) { r = 1.0; g = -(nm - 645) / 65; b = 0.12; }
+  else { r = 1.0; g = 0.16; b = 0.24; }
+  return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+}
+function rgba(rgb, a) { return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`; }
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function cubicPoint(p0, p1, p2, p3, u) {
+  const m = 1 - u;
+  return {
+    x: m*m*m*p0.x + 3*m*m*u*p1.x + 3*m*u*u*p2.x + u*u*u*p3.x,
+    y: m*m*m*p0.y + 3*m*m*u*p1.y + 3*m*u*u*p2.y + u*u*u*p3.y
+  };
+}
+
+// Precompute subtle complex quadratic escape-time field for the Top-Right XOR panel (120x120)
+// Using a clean smooth curved XOR separator: f(x,y) = (x-0.5)*(y-0.5) modulated by z->z^2+c escape shimmer!
+const FIELD_N = 96;
+const fieldVals = new Float32Array(FIELD_N * FIELD_N);
+for (let j = 0; j < FIELD_N; j++) {
+  for (let i = 0; i < FIELD_N; i++) {
+    const x = (i / (FIELD_N - 1)) * 2.0 - 1.0; // -1..1
+    const y = (j / (FIELD_N - 1)) * 2.0 - 1.0; // -1..1
+    // Real complex quadratic iteration z -> z^2 + c around a curved saddle boundary
+    let zr = x * 0.62, zi = y * 0.62;
+    const cr = -0.745 + x * y * 0.19;
+    const ci =  0.113 + (x * x - y * y) * 0.06;
+    let iter = 0;
+    const MAX_IT = 28;
+    while (zr*zr + zi*zi < 4.0 && iter < MAX_IT) {
+      const nr = zr*zr - zi*zi + cr;
+      zi = 2*zr*zi + ci;
+      zr = nr;
+      iter++;
+    }
+    // Smooth sign aligned with XOR diagonals: (0,0), (1,1) -> class 0 (blue); (0,1), (1,0) -> class 1 (amber)
+    const saddle = -x * y; // + on (-1,1) & (1,-1), - on (-1,-1) & (1,1)
+    const complexRipple = (iter / MAX_IT - 0.5) * 0.28;
+    fieldVals[j * FIELD_N + i] = saddle + complexRipple;
+  }
+}
+
+const LEFT_CARDS = [
+  { label: 'XOR INPUT (0, 0)', sub: 'Diagonal A · Target = 0', badge: '00', rgb: [72, 188, 255] },
+  { label: 'XOR INPUT (0, 1)', sub: 'Diagonal B · Target = 1', badge: '01', rgb: [255, 178, 72] },
+  { label: 'XOR INPUT (1, 0)', sub: 'Diagonal B · Target = 1', badge: '10', rgb: [255, 178, 72] },
+  { label: 'XOR INPUT (1, 1)', sub: 'Diagonal A · Target = 0', badge: '11', rgb: [72, 188, 255] },
+  { label: 'SEED Θ = (cₓ, cᵧ, z)', sub: '24 Bytes · 3 × float64', badge: 'Θ', rgb: [132, 148, 255] },
+  { label: 'WEIGHT MATRICES', sub: '0 Bytes Stored · 0 VRAM', badge: '0B', rgb: [72, 245, 190] },
+];
+
+// Layout geometry (exact CellGemma proportions on 1920x1080!)
+const LX = 68, LW = 340, LH = 82, LGAP = 22;
+const LSTART_Y = 235;
+const CX = 940, CY = 515;
+const RX = 1440, RW = 412;
+
+window.renderAt = function(frameIdx) {
+  const t = frameIdx / 30.0;
+  // Transition parameter: 0 during 1969 Linear Wall (0..5.2s), smoothly snaps to 1 at 5.2..6.6s!
+  const tr = Math.max(0, Math.min(1, (t - 5.1) / 1.15));
+  const easeTr = tr * tr * (3 - 2 * tr);
+
+  // Active XOR input index (0..3) or 4 (all 4 locked!)
+  let activeGate = -1;
+  if (t < 5.1) activeGate = Math.floor(t / 1.25) % 4;
+  else if (t >= 7.0 && t < 9.5) activeGate = 0;
+  else if (t >= 9.5 && t < 12.0) activeGate = 1;
+  else if (t >= 12.0 && t < 14.5) activeGate = 2;
+  else if (t >= 14.5 && t < 16.8) activeGate = 3;
+  else if (t >= 16.8) activeGate = 4; // ALL 4 LOCKED!
+
+  // Authentic Gunes Dili 53-comma state
+  let comma = 30.0;
+  let makamName = '53-TET DIK HICAZ';
+  if (t < 5.1) {
+    comma = 30.0 - 12.0 * Math.abs(Math.sin(t * 1.4)); // tense crimson/amber
+    makamName = '53-TET DIK HICAZ';
+  } else {
+    const targets = [24, 34, 38, 41, 41];
+    comma = activeGate >= 0 ? targets[activeGate] : 31;
+    makamName = activeGate === 3 || activeGate === 4 ? '53-TET HUSEYNI / RAST' : '53-TET RAST';
+  }
+  const wlNm = commaToNm(comma);
+  const thz = nmToTHz(wlNm);
+  const photoRGB = nmToRGB(wlNm);
+
+  // 1. DEEP VELVET MIDNIGHT BACKGROUND
+  ctx.fillStyle = '#080b18';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle ambient halo behind center cell
+  const bgGlow = ctx.createRadialGradient(CX, CY, 20, CX, CY, 540);
+  const coreRGB = easeTr < 0.5 ? [255, 84, 118] : [86, 148, 255];
+  bgGlow.addColorStop(0, rgba(coreRGB, 0.22 + 0.08 * Math.sin(t * 2.5)));
+  bgGlow.addColorStop(0.55, rgba([55, 85, 210], 0.07));
+  bgGlow.addColorStop(1, 'rgba(8, 11, 24, 0)');
+  ctx.fillStyle = bgGlow;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle top-left editorial section header (ultra-clean CellGemma style)
+  ctx.save();
+  ctx.font = '700 13px "Segoe UI", system-ui';
+  ctx.fillStyle = 'rgba(150, 180, 235, 0.65)';
+  ctx.letterSpacing = '2.5px';
+  ctx.fillText('LOGIC INPUTS & 24-BYTE SEED', LX, 185);
+  ctx.fillText('FRACTAL NEURAL SYNTHESIS · 1969 XOR BARRIER', LX, 62);
+  ctx.font = '700 30px "Segoe UI", system-ui';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(easeTr < 0.5 ? '1969: A Single Linear Neuron Cannot Solve XOR' : '2026: A Single 24-Byte Curved Neuron Solves XOR (4/4)', LX, 104);
+  ctx.restore();
+
+  // 2. LUMINOUS BEZIER SIGNAL FILAMENTS (Left Cards -> Center Living Cell)
+  const cellR = 152;
+  for (let i = 0; i < LEFT_CARDS.length; i++) {
+    const cy = LSTART_Y + i * (LH + LGAP) + LH * 0.5;
+    const isAct = (activeGate === i) || (activeGate === 4 && i < 4) || (easeTr > 0.3 && i >= 4);
+    const p0 = { x: LX + LW, y: cy };
+    const p1 = { x: LX + LW + 190, y: cy };
+    const p2 = { x: CX - cellR - 170, y: CY + (i - 2.5) * 18 };
+    const p3 = { x: CX - cellR + 12, y: CY + (i - 2.5) * 14 };
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(p0.x, p0.y);
+    ctx.bezierCurveTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y);
+    ctx.strokeStyle = isAct ? rgba(LEFT_CARDS[i].rgb, 0.72) : 'rgba(120, 155, 225, 0.16)';
+    ctx.lineWidth = isAct ? 2.4 : 1.2;
+    if (isAct) { ctx.shadowColor = rgba(LEFT_CARDS[i].rgb, 0.9); ctx.shadowBlur = 14; }
+    ctx.stroke();
+
+    // Traveling luminous photonic droplets along active filaments!
+    if (isAct) {
+      for (let d = 0; d < 2; d++) {
+        const u = (t * 0.85 + i * 0.17 + d * 0.5) % 1.0;
+        const pt = cubicPoint(p0, p1, p2, p3, u);
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = rgba(LEFT_CARDS[i].rgb, 1.0);
+        ctx.shadowBlur = 16;
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  // Outgoing Bezier Filaments (Center Living Cell -> 3 Right Panels)
+  const rightAnchorsY = [260, 555, 845];
+  for (let rIdx = 0; rIdx < 3; rIdx++) {
+    const p0 = { x: CX + cellR - 12, y: CY + (rIdx - 1) * 28 };
+    const p1 = { x: CX + cellR + 145, y: CY + (rIdx - 1) * 45 };
+    const p2 = { x: RX - 155, y: rightAnchorsY[rIdx] };
+    const p3 = { x: RX, y: rightAnchorsY[rIdx] };
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(p0.x, p0.y);
+    ctx.bezierCurveTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y);
+    const outCol = easeTr < 0.5 ? [255, 110, 130] : photoRGB;
+    ctx.strokeStyle = rgba(outCol, 0.58);
+    ctx.lineWidth = 2.0;
+    ctx.shadowColor = rgba(outCol, 0.8);
+    ctx.shadowBlur = 12;
+    ctx.stroke();
+
+    for (let d = 0; d < 2; d++) {
+      const u = (t * 0.78 + rIdx * 0.28 + d * 0.5) % 1.0;
+      const pt = cubicPoint(p0, p1, p2, p3, u);
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 3.8, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = rgba(outCol, 1.0);
+      ctx.shadowBlur = 14;
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // 3. LEFT COLUMN GLASS INPUT CARDS
+  for (let i = 0; i < LEFT_CARDS.length; i++) {
+    const c = LEFT_CARDS[i];
+    const y = LSTART_Y + i * (LH + LGAP);
+    const isAct = (activeGate === i) || (activeGate === 4 && i < 4) || (easeTr > 0.3 && i >= 4);
+
+    ctx.save();
+    roundRect(LX, y, LW, LH, 14);
+    ctx.fillStyle = isAct ? rgba(c.rgb, 0.13) : 'rgba(18, 24, 48, 0.58)';
+    ctx.fill();
+    ctx.lineWidth = isAct ? 1.8 : 1.0;
+    ctx.strokeStyle = isAct ? rgba(c.rgb, 0.85) : 'rgba(130, 165, 235, 0.18)';
+    if (isAct) { ctx.shadowColor = rgba(c.rgb, 0.45); ctx.shadowBlur = 18; }
+    ctx.stroke();
+    ctx.restore();
+
+    // Circular icon badge
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(LX + 34, y + LH / 2, 18, 0, Math.PI * 2);
+    ctx.fillStyle = isAct ? rgba(c.rgb, 0.28) : 'rgba(255,255,255,0.06)';
+    ctx.fill();
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = rgba(c.rgb, isAct ? 0.95 : 0.45);
+    ctx.stroke();
+    ctx.font = '700 13px "Segoe UI", system-ui';
+    ctx.fillStyle = isAct ? '#ffffff' : rgba(c.rgb, 0.85);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(c.badge, LX + 34, y + LH / 2 + 1);
+    ctx.restore();
+
+    // Card text
+    ctx.font = '700 16px "Segoe UI", system-ui';
+    ctx.fillStyle = isAct ? '#ffffff' : 'rgba(220, 232, 255, 0.78)';
+    ctx.fillText(c.label, LX + 66, y + 34);
+    ctx.font = '400 13px "Segoe UI", system-ui';
+    ctx.fillStyle = isAct ? rgba(c.rgb, 0.95) : 'rgba(155, 180, 225, 0.55)';
+    ctx.fillText(c.sub, LX + 66, y + 57);
+  }
+
+  // 4. CENTERPIECE: LIVING ORGANIC MORPHING CELL (CellGemma Signature!)
+  // Breakthrough shockwave ring at t = 5.1..6.6s
+  if (t > 5.05 && t < 6.9) {
+    const sp = (t - 5.05) / 1.85;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(CX, CY, cellR + sp * 340, 0, Math.PI * 2);
+    ctx.strokeStyle = rgba([110, 220, 255], (1 - sp) * 0.85);
+    ctx.lineWidth = 5 * (1 - sp);
+    ctx.shadowColor = '#66e0ff'; ctx.shadowBlur = 24;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Draw organic breathing membrane spline
+  ctx.save();
+  const N_PTS = 120;
+  ctx.beginPath();
+  for (let i = 0; i <= N_PTS; i++) {
+    const a = (i / N_PTS) * Math.PI * 2;
+    const wobble =
+      Math.sin(a * 3 + t * 1.9) * (9 + 6 * easeTr) +
+      Math.cos(a * 5 - t * 2.4) * (5 + 4 * easeTr) +
+      Math.sin(a * 2 + t * 1.1) * 7;
+    const r = cellR + wobble + (easeTr < 0.5 ? Math.sin(t * 14) * 2.5 : Math.sin(t * 3.1) * 4.5);
+    const px = CX + Math.cos(a) * r;
+    const py = CY + Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+
+  // 3D Glassmorphic Inner Plasma Fill (exact CellGemma luminous blue/violet orb!)
+  const cellGrad = ctx.createRadialGradient(CX - 48, CY - 54, 18, CX, CY, cellR + 32);
+  if (easeTr < 0.5) {
+    cellGrad.addColorStop(0.0, 'rgba(255, 195, 210, 0.92)');
+    cellGrad.addColorStop(0.38, 'rgba(215, 65, 105, 0.78)');
+    cellGrad.addColorStop(0.82, 'rgba(95, 24, 68, 0.86)');
+    cellGrad.addColorStop(1.0, 'rgba(255, 110, 145, 0.95)');
+  } else {
+    cellGrad.addColorStop(0.0, 'rgba(210, 232, 255, 0.95)');
+    cellGrad.addColorStop(0.32, 'rgba(116, 152, 255, 0.84)');
+    cellGrad.addColorStop(0.76, 'rgba(42, 68, 175, 0.88)');
+    cellGrad.addColorStop(1.0, 'rgba(128, 228, 255, 0.98)');
+  }
+  ctx.shadowColor = easeTr < 0.5 ? 'rgba(255, 75, 115, 0.85)' : 'rgba(95, 170, 255, 0.92)';
+  ctx.shadowBlur = 46;
+  ctx.fillStyle = cellGrad;
+  ctx.fill();
+
+  // Luminous crisp membrane rim
+  ctx.lineWidth = 3.2;
+  ctx.strokeStyle = easeTr < 0.5 ? 'rgba(255, 180, 195, 0.85)' : 'rgba(190, 235, 255, 0.92)';
+  ctx.stroke();
+
+  // Subtle internal glowing curved wave / straight-line fail inside the cell
+  ctx.clip();
+  if (easeTr < 0.5) {
+    // Rotating flat 1969 line inside the tense cell
+    ctx.save();
+    ctx.translate(CX, CY);
+    ctx.rotate(t * 0.9);
+    ctx.beginPath();
+    ctx.moveTo(-140, 0); ctx.lineTo(140, 0);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([8, 6]);
+    ctx.stroke();
+    ctx.restore();
+  } else {
+    // Gentle organic curved contour rings inside the living 24B FNS cell
+    for (let ring = 0; ring < 3; ring++) {
+      ctx.beginPath();
+      for (let a = 0; a <= 60; a++) {
+        const th = (a / 60) * Math.PI * 2;
+        const rr = 42 + ring * 34 + Math.sin(th * 2 + t * 2.2 + ring) * 14;
+        const x = CX + Math.cos(th) * rr;
+        const y = CY + Math.sin(th) * rr;
+        if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = rgba(photoRGB, 0.25 + ring * 0.08);
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+
+  // Center Cell Label ("1969 Linear" -> "24B FNS")
+  ctx.save();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '800 36px "Segoe UI", system-ui';
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = 'rgba(5, 10, 30, 0.85)'; ctx.shadowBlur = 16;
+  ctx.fillText(easeTr < 0.5 ? '1969 Linear' : '24B FNS', CX, CY - 4);
+  ctx.font = '600 14px "Segoe UI", system-ui';
+  ctx.fillStyle = 'rgba(225, 240, 255, 0.90)';
+  ctx.fillText(easeTr < 0.5 ? 'FLAT HYPERPLANE · 3/4 FAIL' : 'CURVED COMPLEX UNIT · 0 B VRAM', CX, CY + 28);
+  ctx.restore();
+
+  // Clean Caption & Live Gunes Dili / 53-TET Readout Directly Below Center Cell
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.font = '700 20px "Segoe UI", system-ui';
+  ctx.fillStyle = easeTr < 0.5 ? '#ff9db0' : '#7ef5d8';
+  ctx.fillText(
+    easeTr < 0.5
+      ? 'Minsky–Papert Barrier: Straight Line Cannot Separate XOR'
+      : 'Single 24-Byte Procedural Neuron · XOR Solved 4/4 (100%)',
+    CX, CY + cellR + 62
+  );
+  ctx.font = '600 15px "Segoe UI", system-ui';
+  ctx.fillStyle = rgba(photoRGB, 0.95);
+  ctx.fillText(
+    `${makamName} (${Math.round(comma)}/53)  ·  Gunes Dili: ${wlNm.toFixed(1)} nm (${thz.toFixed(1)} THz)`,
+    CX, CY + cellR + 94
+  );
+  ctx.font = '400 13px "Segoe UI", system-ui';
+  ctx.fillStyle = 'rgba(165, 192, 235, 0.65)';
+  ctx.fillText('WERR Lab · Zero Stored Weight Matrices · arXiv:2611.32393', CX, H - 46);
+  ctx.restore();
+
+  // =========================================================================
+  // 5. RIGHT COLUMN: 3 CRISP CELLGEMMA-STYLE SCIENTIFIC PANELS
+  // =========================================================================
+
+  // --- PANEL 1 (Top-Right): LIVE XOR DECISION BOUNDARY (75% -> 100%) ---
+  const p1y = 128, p1h = 264;
+  ctx.save();
+  roundRect(RX, p1y, RW, p1h, 16);
+  ctx.fillStyle = 'rgba(14, 20, 42, 0.72)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(130, 175, 245, 0.22)'; ctx.lineWidth = 1.2; ctx.stroke();
+
+  ctx.font = '700 13px "Segoe UI", system-ui';
+  ctx.fillStyle = 'rgba(180, 208, 250, 0.85)';
+  ctx.fillText('XOR DECISION BOUNDARY', RX + 20, p1y + 28);
+  ctx.textAlign = 'right';
+  ctx.font = '800 16px "Segoe UI", system-ui';
+  ctx.fillStyle = easeTr < 0.5 ? '#ff708c' : '#48f5c4';
+  ctx.fillText(easeTr < 0.5 ? '3/4 (75% FAIL)' : '4/4 (100% PASS)', RX + RW - 20, p1y + 29);
+  ctx.textAlign = 'left';
+
+  // Draw live 2D XOR field inside plot box
+  const bx = RX + 26, by = p1y + 44, bw = RW - 52, bh = 200;
+  ctx.save();
+  roundRect(bx, by, bw, bh, 10);
+  ctx.clip();
+  ctx.fillStyle = '#070a16'; ctx.fillRect(bx, by, bw, bh);
+
+  if (easeTr > 0.05) {
+    // Draw curved complex boundary decision surface
+    const cw = bw / FIELD_N, ch = bh / FIELD_N;
+    for (let j = 0; j < FIELD_N; j += 2) {
+      for (let i = 0; i < FIELD_N; i += 2) {
+        const v = fieldVals[j * FIELD_N + i];
+        const isPos = v > 0;
+        const edge = Math.exp(-Math.abs(v) * 14.0);
+        if (isPos) {
+          ctx.fillStyle = `rgba(255, 175, 65, ${(0.20 + edge * 0.45) * easeTr})`;
+        } else {
+          ctx.fillStyle = `rgba(72, 170, 255, ${(0.20 + edge * 0.45) * easeTr})`;
+        }
+        ctx.fillRect(bx + i * cw, by + j * ch, cw * 2.1, ch * 2.1);
+      }
+    }
+  }
+  if (easeTr < 0.95) {
+    // Rotating failing 1969 straight line!
+    ctx.save();
+    ctx.translate(bx + bw / 2, by + bh / 2);
+    ctx.rotate(t * 0.75);
+    ctx.beginPath(); ctx.moveTo(-220, 0); ctx.lineTo(220, 0);
+    ctx.strokeStyle = `rgba(255, 95, 125, ${(1 - easeTr) * 0.95})`;
+    ctx.lineWidth = 3.0;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Draw the 4 XOR corners
+  const corners = [
+    { nx: 0.22, ny: 0.78, cls: 0, lbl: '(0,0)' },
+    { nx: 0.22, ny: 0.22, cls: 1, lbl: '(0,1)' },
+    { nx: 0.78, ny: 0.78, cls: 1, lbl: '(1,0)' },
+    { nx: 0.78, ny: 0.22, cls: 0, lbl: '(1,1)' },
+  ];
+  for (let k = 0; k < 4; k++) {
+    const pt = corners[k];
+    const px = bx + pt.nx * bw, py = by + pt.ny * bh;
+    const isAct = activeGate === k || activeGate === 4;
+    const col = pt.cls === 1 ? '#ffb248' : '#48bcff';
+    ctx.beginPath();
+    ctx.arc(px, py, isAct ? 12 : 9.5, 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.shadowColor = col; ctx.shadowBlur = isAct ? 22 : 10;
+    ctx.fill();
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = (easeTr < 0.5 && k === 3) ? '#ff3b5c' : '#ffffff';
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.font = '700 12px "Segoe UI", system-ui';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(pt.lbl, px + 14, py + 4);
+  }
+  ctx.restore();
+  ctx.restore();
+
+  // --- PANEL 2 (Mid-Right): 24B SYNTHESIZED WEIGHT FIELD HEATMAP (CellGemma Heatmap!) ---
+  const p2y = 420, p2h = 264;
+  ctx.save();
+  roundRect(RX, p2y, RW, p2h, 16);
+  ctx.fillStyle = 'rgba(14, 20, 42, 0.72)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(130, 175, 245, 0.22)'; ctx.lineWidth = 1.2; ctx.stroke();
+
+  ctx.font = '700 13px "Segoe UI", system-ui';
+  ctx.fillStyle = 'rgba(180, 208, 250, 0.85)';
+  ctx.fillText('24B PROCEDURAL WEIGHT FIELD', RX + 20, p2y + 28);
+  ctx.textAlign = 'right';
+  ctx.font = '600 12px "Segoe UI", system-ui';
+  ctx.fillStyle = rgba(photoRGB, 0.95);
+  ctx.fillText(`${wlNm.toFixed(0)} nm · 0 B STORED`, RX + RW - 20, p2y + 28);
+  ctx.textAlign = 'left';
+
+  const cols = 10, rows = 6;
+  const gx = RX + 24, gy = p2y + 44, gw = RW - 48, gh = 200;
+  const tw = (gw - (cols - 1) * 5) / cols;
+  const th = (gh - (rows - 1) * 5) / rows;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      // Smooth dynamic complex-quadratic shimmer shifting through Gunes Dili spectrum
+      const ph = Math.sin(c * 0.55 + t * (1.2 + easeTr * 0.8)) * Math.cos(r * 0.7 - t * 0.9 + (activeGate + 1) * 0.6);
+      const tileNm = Math.max(390, Math.min(735, wlNm + ph * 110));
+      const trgb = nmToRGB(tileNm);
+      const alpha = 0.24 + 0.62 * (0.5 + 0.5 * ph);
+      roundRect(gx + c * (tw + 5), gy + r * (th + 5), tw, th, 4);
+      ctx.fillStyle = rgba(trgb, alpha);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+
+  // --- PANEL 3 (Bottom-Right): TRUE VS. PRED SCATTER (CellGemma r=0.88 -> r=1.00!) ---
+  const p3y = 712, p3h = 264;
+  ctx.save();
+  roundRect(RX, p3y, RW, p3h, 16);
+  ctx.fillStyle = 'rgba(14, 20, 42, 0.72)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(130, 175, 245, 0.22)'; ctx.lineWidth = 1.2; ctx.stroke();
+
+  ctx.font = '700 13px "Segoe UI", system-ui';
+  ctx.fillStyle = 'rgba(180, 208, 250, 0.85)';
+  ctx.fillText('XOR CONFIDENCE · TRUE VS. PRED', RX + 20, p3y + 28);
+  ctx.textAlign = 'right';
+  ctx.font = '800 15px "Segoe UI", system-ui';
+  ctx.fillStyle = easeTr < 0.5 ? '#ff708c' : '#48f5c4';
+  const rVal = 0.50 + 0.50 * easeTr;
+  ctx.fillText(`r = ${rVal.toFixed(2)}`, RX + RW - 20, p3y + 28);
+  ctx.textAlign = 'left';
+
+  const sx = RX + 46, sy = p3y + 48, sw = RW - 76, sh = 186;
+  // Axes
+  ctx.strokeStyle = 'rgba(160, 190, 240, 0.25)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy + sh); ctx.lineTo(sx + sw, sy + sh); ctx.stroke();
+  // Diagonal y = x ideal fit
+  ctx.beginPath(); ctx.moveTo(sx, sy + sh); ctx.lineTo(sx + sw, sy);
+  ctx.strokeStyle = 'rgba(130, 205, 255, 0.45)'; ctx.setLineDash([5, 5]); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // 16 sampled XOR test points (4 corners x 4 noisy trials) snapping onto the diagonal!
+  for (let i = 0; i < 16; i++) {
+    const corner = i % 4;
+    const target = (corner === 1 || corner === 2) ? 0.90 : 0.10;
+    const jitter = ((i * 73) % 19 - 9) * 0.006;
+    const tx = Math.max(0.05, Math.min(0.95, target + jitter));
+    // Under 1969 linear failure, corner 3 (target 0.10) is misclassified up near 0.72!
+    const failY = (corner === 3) ? 0.74 : (target + jitter * 1.6);
+    const passY = Math.max(0.05, Math.min(0.95, target + jitter * 0.7));
+    const pyNorm = failY * (1 - easeTr) + passY * easeTr;
+
+    const px = sx + tx * sw;
+    const py = sy + (1 - pyNorm) * sh;
+    ctx.beginPath();
+    ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+    const dotCol = (easeTr < 0.5 && corner === 3) ? '#ff5578' : '#5ef2d0';
+    ctx.fillStyle = dotCol;
+    ctx.shadowColor = dotCol; ctx.shadowBlur = 10;
+    ctx.fill();
+  }
+  ctx.restore();
+};
+
+window.__READY__ = true;
+window.renderAt(0);
+</script>
+</body>
+</html>
