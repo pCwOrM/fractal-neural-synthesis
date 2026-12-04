@@ -53,12 +53,12 @@ README_SYNC_REPOS = [
 CANONICAL_LEAN_BLOCK = """* **📐 764 Machine-Checked Theorems/Lemmas in Lean 4 (`10 Suites · 63 Files · 0 sorry`, plus `659` External MIT Reference Theorems = `1,423` Searchable):**
   * **Schönhage Trilinear Tensor Compression (`integer-mult-bounds`):** 397 theorems/lemmas (`0 sorry`, [`arXiv:2610.14263`](https://arxiv.org/abs/2610.14263) · [`10.5281/zenodo.23232541`](https://doi.org/10.5281/zenodo.23232541)).
   * **Computational Group Theory (`gap-lean4-port` Phases 1–3):** 75 theorems/lemmas in Phase 1–2 (`pCwOrM/gap-lean4-port`, [`arXiv:2609.38492`](https://arxiv.org/abs/2609.38492)) + 115 theorems/lemmas in Phase 3 (`Lexovian/gap-lean4-port`, `arXiv:submit/8416655 [cs.LO]`, [`10.5281/zenodo.24448459`](https://doi.org/10.5281/zenodo.24448459)).
-  * **General Divisor Theorem (`GDT v3.1.0`):** 82 theorems/lemmas (`0 sorry`, `arXiv:submit/8445788 [cs.LO]` · [`10.5281/zenodo.24663045`](https://doi.org/10.5281/zenodo.24663045)).
+  * **General Divisor Theorem (`GDT v3.1.0`):** 82 theorems/lemmas (`0 sorry`, [`10.5281/zenodo.24663045`](https://doi.org/10.5281/zenodo.24663045)).
   * **Werracle Fixed-Point, `ZMod 9` & Page Curve:** 41 theorems/lemmas (`WerracleProof.lean`, `0 sorry`, [`arXiv:2609.33066`](https://arxiv.org/abs/2609.33066)) · **Holomorphic Collatz & 2-Adic Parity:** 20 theorems/lemmas (`0 sorry`, [`arXiv:2611.11641`](https://arxiv.org/abs/2611.11641)).
   * **24D Niemeier Lattice $A_8^3$ (15), Güneş Dili (8, `arXiv:submit/8248674`), WerreduR (7) & `werr-pitch-tracker` (4):** All `0 sorry` · **External MIT Reference (`richardsondx/lean-geometry-pde`, Mathlib v4.36.0):** 659 Sobolev/Lorentzian/Wave-Decay theorems (`0 sorry`) indexed in [`werr.lean_registry`](https://github.com/pCwOrM/werr) & [`hermes-verifiable-math`](https://github.com/pCwOrM/hermes-verifiable-math)."""
 
 STALE_BLOCK_RE = re.compile(
-    r"^\* \*\*📐 170\+ Machine-Checked Theorems in Lean 4.*?(?=\n(?:### |\* \*\*|\Z))",
+    r"^\* \*\*📐 (?:170\+|764) Machine-Checked Theorems(?:/Lemmas)? in Lean 4.*?(?=\n(?:### |\* \*\*|\Z))",
     re.M | re.S,
 )
 

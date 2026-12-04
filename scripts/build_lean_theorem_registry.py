@@ -60,7 +60,7 @@ SUITES = [
         "title": "General Divisor Theorem (GDT v3.1.0) & Bidirectional Equivalence",
         "repo": "https://github.com/pCwOrM/general-divisor-theorem",
         "doi": "10.5281/zenodo.24663045",
-        "arxiv": "arXiv:submit/8445788 [cs.LO]",
+        "arxiv": "Zenodo Preprint (v3.1.0)",
         "root": BASE / "general-divisor-theorem",
         "glob": "*.lean",
     },
