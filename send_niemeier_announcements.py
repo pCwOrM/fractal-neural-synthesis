@@ -56,7 +56,7 @@ With utmost respect and highest regards,
 
 Volkan Dağlı
 ITouch Systems Research Group & Anadolu University
-ask@answerr.me │ pcworm@gmail.com
+ask@answerr.me
 ORCID: 0009-0000-1587-8703
 """
     },
@@ -86,7 +86,7 @@ With highest regards,
 
 Volkan Dağlı
 ITouch Systems Research Group & Anadolu University
-ask@answerr.me │ pcworm@gmail.com
+ask@answerr.me
 ORCID: 0009-0000-1587-8703
 """
     },
@@ -127,7 +127,7 @@ def dispatch_email(target):
     msg["From"] = SENDER
     msg["To"] = target["recipient"]
     msg["Subject"] = target["subject"]
-    msg["Reply-To"] = "ask@answerr.me, pcworm@gmail.com"
+    msg["Reply-To"] = "ask@answerr.me"
     msg.attach(MIMEText(target["body"], "plain", "utf-8"))
 
     context = ssl.create_default_context()

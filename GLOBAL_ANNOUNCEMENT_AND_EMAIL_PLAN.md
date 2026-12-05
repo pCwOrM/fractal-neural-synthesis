@@ -61,7 +61,7 @@ With utmost respect and highest regards,
 
 Volkan Dağlı
 ITouch Systems Research Group & Anadolu University
-ask@answerr.me │ pcworm@gmail.com
+ask@answerr.me
 ORCID: 0009-0000-1587-8703
 ```
 

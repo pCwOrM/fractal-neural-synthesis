@@ -14,7 +14,7 @@
 [![arXiv: 2609.30115](https://img.shields.io/badge/arXiv-2609.30115%20(OED)-b31b1b.svg)](https://arxiv.org/abs/2609.30115)
 [![arXiv: 2609.25498](https://img.shields.io/badge/arXiv-2609.25498%20(WERR)-b31b1b.svg)](https://arxiv.org/abs/2609.25498)
 [![Paper 4: Kara Delik Page Eğrisi DOI](https://img.shields.io/badge/Paper%204%20DOI-10.5281%2Fzenodo.22961999-024dad.svg)](https://doi.org/10.5281/zenodo.22961999)
-[![Paper 5: Lean 4 Formel Doğrulama DOI](https://img.shields.io/badge/Paper%205%20DOI-10.5281%2Fzenodo.22983889%20(v2)-9333ea.svg)](https://doi.org/10.5281/zenodo.22983889)
+[![Paper 5: Lean 4 Formel Doğrulama DOI](https://img.shields.io/badge/Paper%205%20DOI-10.5281%2Fzenodo.24856848%20(v3)-9333ea.svg)](https://doi.org/10.5281/zenodo.24856848)
 [![arXiv: 2609.33066](https://img.shields.io/badge/arXiv-2609.33066%20(Lean4%20Formel)-b31b1b.svg)](https://arxiv.org/abs/2609.33066)
 [![Paper 6: Drosophila Tüm Beyin Konnektom DOI](https://img.shields.io/badge/Paper%206%20DOI-10.5281%2Fzenodo.22996626-024dad.svg)](https://doi.org/10.5281/zenodo.22996626)
 [![Paper 7: Werracle arXiv 2609.30719](https://img.shields.io/badge/arXiv-2609.30719%20(Werracle)-b31b1b.svg)](https://arxiv.org/abs/2609.30719)
@@ -23,7 +23,7 @@
 [![WerrSoma GitHub](https://img.shields.io/badge/WerrSoma-Tüm%20Beyin%20158K%20Nöron-00f0ff.svg)](https://github.com/Lexovian/WerrSoma)
 [![Patent Başvurusu: TR 2026/016633](https://img.shields.io/badge/Patent%20Başvurusu-TR%202026%2F016633-red.svg)](https://doi.org/10.5281/zenodo.22996626)
 [![Patent Başvurusu: TR 2026/020266](https://img.shields.io/badge/Patent%20Başvurusu-TR%202026%2F020266-red.svg)](https://epats.turkpatent.gov.tr)
-[![Lean 4 Doğrulanmış: 0 Sorry](https://img.shields.io/badge/Formel%20Doğrulama-Lean%204%20(0%20Sorry)-brightgreen.svg)](https://doi.org/10.5281/zenodo.22983889)
+[![Lean 4 Doğrulanmış: 0 Sorry](https://img.shields.io/badge/Formel%20Doğrulama-Lean%204%20(0%20Sorry)-brightgreen.svg)](https://doi.org/10.5281/zenodo.24856848)
 [![GAP - Lean 4 Doğrulanmış Port](https://img.shields.io/badge/GAP'tan%20Lean%204'e-v0.2.0%20(35%20Teorem)-blue.svg?logo=lean)](https://github.com/pCwOrM/gap-lean4-port)
 [![Patent Başvurusu](https://img.shields.io/badge/Patent%20Başvurusu-TR%202026%2F016285-red.svg)](https://epats.turkpatent.gov.tr)
 [![Paper 1: Zenodo Çatı DOI](https://img.shields.io/badge/Paper%201%20DOI-10.5281%2Fzenodo.22774934-024dad.svg)](https://doi.org/10.5281/zenodo.22774934)
@@ -71,7 +71,7 @@ Prosedürel fraktal yapay sinir ağı sentezi paradigmasını doğrudan web tara
 | ⚡ **Paper 7: Werracle On-Chain AI Refleks Oracle'ı** | Kuruş-Altı Blok-İçi EVM Karar Motoru & Flash-Loan Devre Kesici | DeFi Mimarları, Akıllı Kontrat Denetçileri & MEV Araştırmacıları | [**arXiv:2609.30719 [cs.CR, cs.AI, cs.DC]**](https://arxiv.org/abs/2609.30719) &bull; [**SSRN: 7626279**](https://ssrn.com/abstract=7626279) &bull; [**arXiv PDF**](https://arxiv.org/pdf/2609.30719) &bull; [**Zenodo: 10.5281/zenodo.22942598**](https://doi.org/10.5281/zenodo.22942598) &bull; [**Canlı EVM Simülatörü**](https://pcworm.github.io/werracle/) &bull; [**GitHub: pCwOrM/werracle**](https://github.com/pCwOrM/werracle) |
 | 🧬 **Paper 6: Biyo-Sentetik Nöromorfik Arayüz (WerrSoma)** | Tüm Beyin Drosophila Konnektomu (158 Bin Nöron) & Sıfır-Bellek Refleks Yayı | Nörobiyologlar, BCI Mühendisleri & Otonom Sistemler | [**Zenodo: 10.5281/zenodo.23072929 (v1.1)**](https://doi.org/10.5281/zenodo.23072929) (Konsept: [10.5281/zenodo.22996625](https://doi.org/10.5281/zenodo.22996625)) &bull; [**Canlı 3D Portal**](https://werrsoma.answerr.me/) &bull; [**FlyWire Konnektom Laboratuvarı**](https://werrsoma.answerr.me/neuramap_werr_3d.html) &bull; [**3D Uçuş Simülatörü**](https://werrsoma.answerr.me/fly_bioneural_flight_sim.html) &bull; [**GitHub: Lexovian/WerrSoma**](https://github.com/Lexovian/WerrSoma) &bull; **TÜRKPATENT Patent Başvurusu: TR 2026/016633** |
 | 📐 **GAP → Lean 4 Doğrulanmış Port** | Çekirdek Cebir & Hesaplamalı Grup Teorisi | Hesaplamalı Cebirciler & Mantıkçılar | [**arXiv:2609.38492 [cs.LO]**](https://arxiv.org/abs/2609.38492) &bull; [**Zenodo: 10.5281/zenodo.23045504**](https://doi.org/10.5281/zenodo.23045504) &bull; [**GitHub: pCwOrM/gap-lean4-port**](https://github.com/pCwOrM/gap-lean4-port) &bull; [**Sürüm: v0.2.0**](https://github.com/pCwOrM/gap-lean4-port/releases/tag/v0.2.0) &bull; [**Show & Tell: gap#6624**](https://github.com/gap-system/gap/discussions/6624) &bull; [**Tartışma: gap#6613**](https://github.com/gap-system/gap/discussions/6613) &bull; **35 Teorem (0 sorry)** |
-| 📜 **Paper 5: Lean 4 Formel Doğrulama & 40-Çekirdek Gauntlet** | Formel Makine İspatları & Bare-Metal Gauntlet | Mantıkçılar, Web3 Mimarları & Çekirdek AI | [**arXiv:2609.33066 [cs.AI, cs.LO]**](https://arxiv.org/abs/2609.33066) &bull; [**arXiv PDF**](https://arxiv.org/pdf/2609.33066) &bull; [**Zenodo: 10.5281/zenodo.22983889 (v2)**](https://doi.org/10.5281/zenodo.22983889) &bull; [**Replikasyon Paketi**](https://zenodo.org/records/22983889/files/zenodo_bundle_lean4_oed_verification_v2.zip) |
+| 📜 **Paper 5: Lean 4 Formel Doğrulama & 40-Çekirdek Gauntlet (v3)** | Formel Makine İspatları & Bare-Metal Gauntlet | Mantıkçılar, Web3 Mimarları & Çekirdek AI | [**arXiv:2609.33066 [cs.LG]**](https://arxiv.org/abs/2609.33066) &bull; [**arXiv PDF**](https://arxiv.org/pdf/2609.33066) &bull; [**Zenodo: 10.5281/zenodo.24856848 (v3)**](https://doi.org/10.5281/zenodo.24856848) (Konsept: `22974543`) &bull; [**Replikasyon Paketi**](https://zenodo.org/records/24856848/files/zenodo_bundle_lean4_v3.zip) |
 | 🌌 **Paper 4: Kara Delik Page Eğrisi (Kanonik Sentez v5.0)** | Kuantum Kütleçekimi, Orbifoldlar & GKP Stabilizatörleri | Fizikçiler, Matematikçiler & Açık Bilim | [**Zenodo: Kanonik Konsept 10.5281/zenodo.22961999**](https://doi.org/10.5281/zenodo.22961999) &bull; [**v4: 10.5281/zenodo.23049254**](https://doi.org/10.5281/zenodo.23049254) &bull; [**Dokümantasyon**](docs/BLACKHOLE_PAGE_CURVE_WORMHOLE_RESEARCH_TR.md) |
 | 🎓 **Paper 3: Prosedürel Fraktal Pedagoji (WerreduR)** | Sıfır-Bellek Mandelbrot Refleks İskelesi & 1PL Rasch AIED Motoru | Eğitimciler, AIED Araştırmacıları & Bilişsel Bilimciler | [**Zenodo: 10.5281/zenodo.23128224 (v4.0)**](https://doi.org/10.5281/zenodo.23128224) (Konsept: [10.5281/zenodo.22999420](https://doi.org/10.5281/zenodo.22999420)) &bull; [**GitHub: jesmaat/WerreduR**](https://github.com/jesmaat/WerreduR) &bull; *Hedef: Q1 AIED Dergisi (Elsevier CAEAI)* &bull; **TÜRKPATENT Öncelik: TR 2026/016285** |
 | 🏛️ **Paper 2: Yörünge Hata Dinamikleri (OED)** | Resmi Ön Baskı & Patent | Küresel / Yapay Zeka & Fizik | [**arXiv:2609.30115 [cs.NE]**](https://arxiv.org/abs/2609.30115) &bull; [**Zenodo: 10.5281/zenodo.24642180 (v4.0)**](https://doi.org/10.5281/zenodo.22900465) &bull; **Patent No: TR 2026/016285** |
@@ -128,12 +128,12 @@ Bu depo, birbiri üzerine inşa edilen ve kümülatif olarak genişleyen çok a�
 ### ⚡ Öne Çıkan Atılım: Lean 4 Formel Doğrulama & 40-Çekirdek Gauntlet Kıyaslaması
 
 <p align="center">
-  <img src="figures/twitter_lean4_tesla_gauntlet.png" alt="Lean 4 Formel Doğrulama, 40-Çekirdek Gauntlet & Tesla 3-6-9 Harmonikleri" width="100%">
+  <img src="figures/twitter_lean4_tesla_gauntlet.png" alt="Lean 4 Formel Doğrulama, 40-Çekirdek Gauntlet & Z/9Z Modüler Kalan Halkası Harmonikleri" width="100%">
 </p>
 
-* **Lean 4 Makine İspatı:** Mathlib4 kütüphanesinde **sıfır `sorry`** aksiyomu ile %100 formel doğrulandı ([Zenodo: 10.5281/zenodo.22983889 (v2)](https://doi.org/10.5281/zenodo.22983889)).
+* **Lean 4 Makine İspatı:** Sıfır bağımlılıklı **Lean 4.21.0** (`WerracleProofV3.lean`, **20 çekirdek teorem**, **sıfır `sorry`**) ile %100 formel doğrulandı ([Zenodo: 10.5281/zenodo.24856848 (v3)](https://doi.org/10.5281/zenodo.24856848)).
 * **40-Çekirdek Dual Xeon Gauntlet:** **0 Bytes VRAM** tüketimiyle **15.397,4 karar/saniye** işleme kapasitesi (2,337 ms deterministik gecikme).
-* **Tesla 3-6-9 Harmonik Rezonansı ($Z \pmod 9$):** Normal Akış (3), MEV / Türbülans (6) ve Flaş Kredi Saldırısı / Devre Kesici (9) durumlarının doğal modüler ayrışması.
+* **Z/9Z Modüler Kalan Halkası Harmonik Rezonansı ($Z \pmod 9$):** Normal Akış (3), MEV / Türbülans (6) ve Flaş Kredi Saldırısı / Devre Kesici (9) durumlarının doğal modüler ayrışması.
 
 
 ```text
@@ -151,7 +151,7 @@ Bu depo, birbiri üzerine inşa edilen ve kümülatif olarak genişleyen çok a�
 │ • Açık Bilim: Zenodo & SSRN    │ • Jevenator 2 (27.8x Görü)     │ • 5-Tohumlu Split: XOR %99.80, │ • Ateş Duvarı 573x Bastırıldı │ • 15.397,4 karar/s (0 Bayt VM)│
 │ • Zenodo DOI: 22774934         │ • Zenodo DOI: 22867425         │   Two-Moons %99.40, Spirals    │ • Page Eğrisi Uyumu: R^2=0.982│ • %86,9 Cauchy Kaçışı (20us)  │
 │                                │                                │ • PATENT BAŞVURUSU: 2026/016285│ • Konsept DOI: 22961999       │ • 3-Kollu Ablasyon (180 Asal) │
-│                                │                                │ • Zenodo v4.0: 24642180        │ • Zenodo Kaydı: 22978460 (v2) │ • Zenodo Kaydı: 22983889 (v2) │
+│                                │                                │ • Zenodo v4.0: 24642180        │ • Zenodo Kaydı: 22978460 (v2) │ • Zenodo Kaydı: 24856848 (v3) │
 └────────────────────────────────┴────────────────────────────────┴────────────────────────────────┴───────────────────────────────┴───────────────────────────────┘
 ```
 
@@ -227,7 +227,7 @@ Dergi makalesi, temel paradigmayı sürekli manifoldlara ve standart yapay sinir
 
 ## 🌐 Bölüm II: Kardeş Uygulamalı Ekosistem ve Dünya Rekorları (WERR & answerr)
 
-Bu projede temelleri atılan sıfır-bellekli fraktal parametre türetme mimarisi üzerinde yükselen araştırma grubumuz, doğal dil işleme ve yüksek hızlı uç birim triyajı için kardeş bir uygulamalı sistem geliştirmiştir:
+Bu projede temelleri atılan sabit-depolamalı fraktal parametre türetme mimarisi üzerinde yükselen araştırma grubumuz, doğal dil işleme ve yüksek hızlı uç birim triyajı için kardeş bir uygulamalı sistem geliştirmiştir:
 
 > **Universal Fractal Natural Language Decision Map: Real-Time Edge Triage Across Heterogeneous Domains**  
 > *Yazarlar:* Volkan Dağlı, Dr. Zerrin Dağlı, Dağhan Dağlı  
@@ -238,10 +238,10 @@ Bu projede temelleri atılan sıfır-bellekli fraktal parametre türetme mimaris
 ### Temel Sinerjiler ve Alanlar Arası Geçiş
 1. **Geometrik Sınırlardan Doğal Dil Refleks Triyajına:** Bu kuramsal çalışma $128 \times 128$ polinomiyal kaçış yamalarından ve prosedürel sınır sentezinden yapay zeka ağırlıkları türetirken; [werr](https://github.com/pCwOrM/werr) fraktal sınır dinamiklerini ultra-hızlı, tensörsüz semantik triyaja (Sistem-1 refleks arkı) dönüştürür.
 2. **İkili Bilişsel Çalışma Alanı Entegrasyonu:** [answerr](https://github.com/pCwOrM/answerr), mikrosaniyelik `werr` reflekslerini bulut LLM (Google Gemini) müzakeresiyle birleştirerek `api.answerr.me:4431` üzerinde üretim REST API'si ve cam efektli çalışma alanı sunar.
-3. **Ampirik Dünya Rekorları ve Kıyaslama Başarıları:** Bu temel araştırmanın sıfır-depolamalı fraktal türetim teorisi, `werr`'in bağımsız uluslararası kıyaslama paketlerindeki dünya derecelerine güç verir:
+3. **Ampirik Dünya Rekorları ve Kıyaslama Başarıları:** Bu temel araştırmanın sabit-depolamalı fraktal türetim teorisi, `werr`'in bağımsız uluslararası kıyaslama paketlerindeki dünya derecelerine güç verir:
    * **WindTunnel WebMCP:** 8 gerçek dünya web uygulamasında 49 görevin tamamını (%100) 3.35 ms gecikme, 0 Bayt VRAM ve $0.0000 model maliyetiyle çözme başarısı ([nekuda-ai/WindTunnel#25](https://github.com/nekuda-ai/WindTunnel/issues/25)).
    * **JevBench Değerlendirmesi:** Açık test setinde kendi koşumuz (81.65 genel skor, 100/100 hız, 100/100 maliyet, 2.76 ms gecikme; resmî liderlik tablosu incelemesi [fstandhartinger/jevbench#10](https://github.com/fstandhartinger/jevbench/issues/10) altında değerlendirilmektedir).
-   * **Gerçek Zamanlı Refleks Döngüsü (Yılan Yapay Zekası):** Saniyede 273–302 hamlelik sürekli kapalı devre refleks (Apple M3 Max üzerindeki Laya-MLX'ten 3.7 kat hızlı) ve sıfır VRAM ([mizorewww/laya-mlx#3](https://github.com/mizorewww/laya-mlx/issues/3)).
+   * **Gerçek Zamanlı Refleks Döngüsü (Yılan Yapay Zekası):** Saniyede 273–302 hamlelik sürekli kapalı devre refleks (Apple M3 Max üzerindeki Laya-MLX'ten 3.7 kat hızlı) ve Sabit-Depolamalı (O(1)) ([mizorewww/laya-mlx#3](https://github.com/mizorewww/laya-mlx/issues/3)).
    * **Bilgisayarlı Görü ve Nesne Takibi (Jevenator 2):** Maisa djev modeline kıyasla 27.8 kat daha hızlı video kare takibi ve 0 yanlış pozitif ([mmastrac/jevenator2#1](https://github.com/mmastrac/jevenator2/issues/1)).
 4. **Çift Uç Noktalı Üretim API'si:** [answerr](https://github.com/pCwOrM/answerr), `https://api.answerr.me:4431` üzerinden hem standart `/v1/decide` refleks geçidini hem de harici kıyaslama ajanları için JevBench TypeSafe tel formatını (`POST /v1/systemone`) canlı sunar.
 5. **Deterministik Uç Yapay Zeka (Edge AI):** Her iki mimari de devasa gigabaytlık ağırlık matrislerini ortadan kaldırarak; bulut API'lerine veya GPU sunucularına muhtaç kalmaksızın mikrodenetleyiciler ve uç yönlendiriciler üzerinde milisaniye-altı sınıflandırma sağlar.
@@ -257,7 +257,7 @@ Bu projede temelleri atılan sıfır-bellekli fraktal parametre türetme mimaris
 [![Ön Baskı PDF](https://img.shields.io/badge/Ön%20Baskı%20PDF-7%20Sayfa%20(Açık%20Erişim)-10b981.svg)](docs/Orbital_Error_Dynamics_Preprint.pdf)
 
 > **Resmi Araştırma Ön-Baskısı ve Ulusal Patent Başvurusu:**  
-> **Başlık:** *Orbital Error Dynamics: Self-Organized Boundary Surfing, Heavy-Tailed Stochastic Escape, and Adaptive Gradient Gating in Zero-Storage Procedural Neural Synthesis*  
+> **Başlık:** *Orbital Error Dynamics: Self-Organized Boundary Surfing, Heavy-Tailed Stochastic Escape, and Adaptive Gradient Gating in Constant-Storage Procedural Neural Synthesis*  
 > **Yazarlar:** Volkan Dağlı, Dr. Zerrin Dağlı, Dağhan Dağlı  
 > **Kalıcı Zenodo Kaydı:** [https://doi.org/10.5281/zenodo.24642180](https://doi.org/10.5281/zenodo.24642180) &bull; **Çatı DOI:** [10.5281/zenodo.22896855](https://doi.org/10.5281/zenodo.22896855)  
 > **Resmi Ulusal Patent Başvurusu:** Türk Patent ve Marka Kurumu (TÜRKPATENT), Başvuru No: **`TR 2026/016285`**, Rüçhan Tarihi: **22 Eylül 2026 (14:42:15 TSI)**.
@@ -299,7 +299,7 @@ Sürekli ve kıvrımlı veri dağılımları üzerinde 5 bağımsız rastgele ba
 | Mimari / Model | Temiz Test Başarımı (Ortalama $\pm$ Std [%95 CI]) | Dağılım Kayması ($\mathcal{N}(1.2, 0.4)$) | Kalıcı Bellek Ayak İzi | Optimizasyon Dinamiği |
 | :--- | :---: | :---: | :---: | :--- |
 | **Standart Lojistik Regresyon (GLM)** | **%85.67 $\pm$ 5.35** [%79.03, %92.31] | **%80.33 $\pm$ 7.21** [%71.38, %89.28] | 16 Bayt (Float32) / 32 Bayt (Float64) [$O(W)$] | Ağırlık vektörü üzerinde doğrudan gradyan inişi |
-| **OED (Sıfır Depolamalı Sentez)** | %77.67 $\pm$ 5.35 [%71.03, %84.31]<br><sub>Eşleştirilmiş Fark: %8.00 $\pm$ 7.30 [-%1.07, %17.07]</sub> | %71.33 $\pm$ 3.80 [%66.61, %76.05]<br><sub>Eşleştirilmiş Fark: %9.00 $\pm$ 6.52 [%0.91, %17.09]</sub> | **24 Bayt (3 Float64 koordinat, $O(1)$)** | Çinko Kıvılcımı tünellemeli kritik sınır sörfü ($\delta = 0.02$) |
+| **OED (Sabit-Depolamalı Sentez)** | %77.67 $\pm$ 5.35 [%71.03, %84.31]<br><sub>Eşleştirilmiş Fark: %8.00 $\pm$ 7.30 [-%1.07, %17.07]</sub> | %71.33 $\pm$ 3.80 [%66.61, %76.05]<br><sub>Eşleştirilmiş Fark: %9.00 $\pm$ 6.52 [%0.91, %17.09]</sub> | **24 Bayt (3 Float64 koordinat, $O(1)$)** | Çinko Kıvılcımı tünellemeli kritik sınır sörfü ($\delta = 0.02$) |
 
 *İstatiksel & Depolama Notu: Temiz test başarımındaki eşleştirilmiş fark %95 güven aralığı [-%1.07, %17.07] olup 0 değerini içerir; bu da OED'nin $\alpha = 0.05$ düzeyinde istatistiksel olarak anlamlı bir kayıp olmaksızın 8 puanlık bir fark içinde çalıştığını doğrular. Test değerlendirmesi sıfır test zamanı güncellemesi ve sıfır etiket sızıntısı ile tamamen ileri beslemeli olarak yürütülmüştür. Tek bir karar hücresinde Float32 baseline 16 Bayt, OED ise 24 Bayt (3 double float) kullanır; OED'nin kalıcı tensörsüz $O(1)$ depolama üstünlüğü çok katmanlı ve geniş ağlara ekstrapolasyonda ortaya çıkar (Şekil 7c).*
 
@@ -458,7 +458,7 @@ Bu araştırmayı, prosedürel ağırlık üretim yöntemini veya interaktif lab
 
 ```bibtex
 @article{dagli2026orbital,
-  title={Orbital Error Dynamics: Self-Organized Boundary Surfing, Heavy-Tailed Stochastic Escape, and Adaptive Gradient Gating in Zero-Storage Procedural Neural Synthesis},
+  title={Orbital Error Dynamics: Self-Organized Boundary Surfing, Heavy-Tailed Stochastic Escape, and Adaptive Gradient Gating in Constant-Storage Procedural Neural Synthesis},
   author={Da{\u{g}}l{\i}, Volkan and Da{\u{g}}l{\i}, Zerrin and Da{\u{g}}l{\i}, Da{\u{g}}han},
   journal={Zenodo Open Science Archive},
   year={2026},
@@ -468,7 +468,7 @@ Bu araştırmayı, prosedürel ağırlık üretim yöntemini veya interaktif lab
 }
 
 @article{dagli2026mandelbrot,
-  title={Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries},
+  title={Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries},
   author={Da{\u{g}}l{\i}, Volkan and Da{\u{g}}l{\i}, Zerrin and Da{\u{g}}l{\i}, Da{\u{g}}han},
   journal={Zenodo Open Science Archive},
   year={2026},
@@ -489,7 +489,7 @@ Bu araştırmayı, prosedürel ağırlık üretim yöntemini veya interaktif lab
 }
 
 @article{dagli2026orbital,
-  title={Orbital Error Dynamics: Self-Organized Boundary Surfing, Heavy-Tailed Stochastic Escape, and Adaptive Gradient Gating in Zero-Storage Procedural Neural Synthesis},
+  title={Orbital Error Dynamics: Self-Organized Boundary Surfing, Heavy-Tailed Stochastic Escape, and Adaptive Gradient Gating in Constant-Storage Procedural Neural Synthesis},
   author={Da{\u{g}}l{\i}, Volkan and Da{\u{g}}l{\i}, Zerrin and Da{\u{g}}l{\i}, Da{\u{g}}han},
   journal={arXiv preprint arXiv:2609.30115},
   year={2026},
@@ -513,18 +513,18 @@ Bu araştırmayı, prosedürel ağırlık üretim yöntemini veya interaktif lab
 }
 
 @article{dagli2026lean4_oed,
-  title        = {Zero-Storage Procedural Neural Synthesis via Boundary Dynamics: Formal Verification in Lean 4 and Bare-Metal Gauntlet Validation},
+  title        = {Constant-Storage Procedural Neural Synthesis via Complex Quadratic Boundary Dynamics: Formal Verification in Lean 4 and Bare-Metal Gauntlet Validation (Version 3)},
   author       = {Da{\u{g}}l{\i}, Volkan and Da{\u{g}}l{\i}, Zerrin and Da{\u{g}}l{\i}, Da{\u{g}}han},
-  journal      = {arXiv preprint arXiv:2609.33066 [cs.AI, cs.LO]},
+  journal      = {arXiv preprint arXiv:2609.33066 [cs.LG]},
   year         = {2026},
-  month        = {September},
+  month        = {December},
   doi          = {10.48550/arXiv.2609.33066},
   url          = {https://arxiv.org/abs/2609.33066},
-  note         = {Zenodo Kaydı: 10.5281/zenodo.22983889; Formally verified in Lean 4 (Mathlib4, 0 sorry). 40-core bare-metal gauntlet benchmark verified. TÜRKPATENT Priority: TR 2026/016285.}
+  note         = {Zenodo v3: 10.5281/zenodo.24856848 (Concept: 10.5281/zenodo.22974543); Formally verified in Lean 4.21.0 (20 zero-dependency core theorems, 0 sorry). 40-core bare-metal gauntlet benchmark verified. TÜRKPATENT Priority: TR 2026/016285.}
 }
 
 @article{dagli2026werrsoma,
-  title        = {Bio-Synthetic Neuromorphic Interfacing: Integration of a Zero-Memory Fractal Decision Engine with the Whole-Brain Drosophila Melanogaster Connectome},
+  title        = {Bio-Synthetic Neuromorphic Interfacing: Integration of a Constant-Storage Fractal Decision Engine with the Whole-Brain Drosophila Melanogaster Connectome},
   author       = {Da{\u{g}}l{\i}, Da{\u{g}}han and Da{\u{g}}l{\i}, Volkan and Da{\u{g}}l{\i}, Zerrin},
   journal      = {Zenodo Open Science Archive},
   year         = {2026},
@@ -654,7 +654,7 @@ Bu projenin yazılım kodları ve matematiksel algoritmaları **[Business Source
 [![GitHub Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=github&logoColor=white)](https://github.com/sponsors/pCwOrM)
 [![Support on USDT TRC20](https://img.shields.io/badge/Destek-USDT%20TRC20-009393?logo=tether&logoColor=white)](#-sponsorluk-ve-hibe-destekleri)
 
-Sıfır-Bellekli Fraktal Nöron Sentezi ve Yörünge Hata Dinamikleri (OED) araştırmamız, bağımsız ve patent korumalı açık bilimsel bir girişimdir. Topluluk sponsorlukları ve vakıf hibeleri; tarayıcı tabanlı açık bilim laboratuvarlarımızı, akademik kıyaslamalarımızı ve yeni nesil sıfır-VRAM yapay zekâ mimarilerimizin gelişimini doğrudan destekler.
+Sabit-Depolamalı Fraktal Nöron Sentezi ve Yörünge Hata Dinamikleri (OED) araştırmamız, bağımsız ve patent korumalı açık bilimsel bir girişimdir. Topluluk sponsorlukları ve vakıf hibeleri; tarayıcı tabanlı açık bilim laboratuvarlarımızı, akademik kıyaslamalarımızı ve yeni nesil Sabit-Depolamalı (O(1)) yapay zekâ mimarilerimizin gelişimini doğrudan destekler.
 
 ### 💳 Resmi Bağış ve Destek Cüzdanı
 | Kanal / Platform | Ağ (Network) | Alıcı Cüzdan Adresi |

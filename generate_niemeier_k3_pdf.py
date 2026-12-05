@@ -164,7 +164,7 @@ def build_pdf(filename):
         "<sup>1</sup> Anadolu University, Eskişehir & ITouch Systems Research Group, Mersin, Türkiye (ORCID: 0009-0000-1587-8703)<br/>"
         "<sup>2</sup> Mersin University & Yusuf Kalkavan Anatolian High School, Mersin, Türkiye (ORCID: 0000-0001-9490-6425)<br/>"
         "<sup>3</sup> Toros Science High School, MEV (Toros University), Mersin, Türkiye (ORCID: 0009-0003-2492-8313)<br/>"
-        "<i>* Corresponding author: pcworm@gmail.com │ Permanent GitHub: https://github.com/pCwOrM/niemeier-a8-umbral-moonshine</i>"
+        "<i>* Corresponding author: ask@answerr.me │ Permanent GitHub: https://github.com/pCwOrM/niemeier-a8-umbral-moonshine</i>"
     )
     story.append(Paragraph(authors_text, meta_style))
     story.append(Spacer(1, 8))
