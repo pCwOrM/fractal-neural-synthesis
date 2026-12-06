@@ -9,7 +9,7 @@
 [![HF Paper: 2611.32393](https://img.shields.io/badge/HF%20Paper-2611.32393-FFD21E.svg?logo=huggingface&logoColor=black)](https://huggingface.co/papers/2611.32393)
 [![Canlı Web Portalı](https://img.shields.io/badge/Canlı%20Portal-GitHub%20Pages-10b981.svg?logo=github)](https://pcworm.github.io/fractal-neural-synthesis/)
 [![İnteraktif Laboratuvarlar](https://img.shields.io/badge/İnteraktif%20Laboratuvarlar-%25100%20Tarayıcıda%20Çalışır-818cf8.svg)](https://pcworm.github.io/fractal-neural-synthesis/#labsTitle)
-[![Paper 2: OED Zenodo DOI](https://img.shields.io/badge/Paper%202%20DOI-10.5281%2Fzenodo.24642180-024dad.svg)](https://doi.org/10.5281/zenodo.24642180)
+[![Paper 2: OED Zenodo DOI](https://img.shields.io/badge/Paper%202%20DOI-10.5281%2Fzenodo.24899614-024dad.svg)](https://doi.org/10.5281/zenodo.24899614)
 [![arXiv: 2609.38492](https://img.shields.io/badge/arXiv-2609.38492%20(GAP%20Lean4)-b31b1b.svg)](https://arxiv.org/abs/2609.38492)
 [![arXiv: 2609.30115](https://img.shields.io/badge/arXiv-2609.30115%20(OED)-b31b1b.svg)](https://arxiv.org/abs/2609.30115)
 [![arXiv: 2609.25498](https://img.shields.io/badge/arXiv-2609.25498%20(WERR)-b31b1b.svg)](https://arxiv.org/abs/2609.25498)
@@ -74,7 +74,7 @@ Prosedürel fraktal yapay sinir ağı sentezi paradigmasını doğrudan web tara
 | 📜 **Paper 5: Lean 4 Formel Doğrulama & 40-Çekirdek Gauntlet (v3)** | Formel Makine İspatları & Bare-Metal Gauntlet | Mantıkçılar, Web3 Mimarları & Çekirdek AI | [**arXiv:2609.33066 [cs.LG]**](https://arxiv.org/abs/2609.33066) &bull; [**arXiv PDF**](https://arxiv.org/pdf/2609.33066) &bull; [**Zenodo: 10.5281/zenodo.24856848 (v3)**](https://doi.org/10.5281/zenodo.24856848) (Konsept: `22974543`) &bull; [**Replikasyon Paketi**](https://zenodo.org/records/24856848/files/zenodo_bundle_lean4_v3.zip) |
 | 🌌 **Paper 4: Kara Delik Page Eğrisi (Kanonik Sentez v5.0)** | Kuantum Kütleçekimi, Orbifoldlar & GKP Stabilizatörleri | Fizikçiler, Matematikçiler & Açık Bilim | [**Zenodo: Kanonik Konsept 10.5281/zenodo.22961999**](https://doi.org/10.5281/zenodo.22961999) &bull; [**v4: 10.5281/zenodo.23049254**](https://doi.org/10.5281/zenodo.23049254) &bull; [**Dokümantasyon**](docs/BLACKHOLE_PAGE_CURVE_WORMHOLE_RESEARCH_TR.md) |
 | 🎓 **Paper 3: Prosedürel Fraktal Pedagoji (WerreduR)** | Sıfır-Bellek Mandelbrot Refleks İskelesi & 1PL Rasch AIED Motoru | Eğitimciler, AIED Araştırmacıları & Bilişsel Bilimciler | [**Zenodo: 10.5281/zenodo.23128224 (v4.0)**](https://doi.org/10.5281/zenodo.23128224) (Konsept: [10.5281/zenodo.22999420](https://doi.org/10.5281/zenodo.22999420)) &bull; [**GitHub: jesmaat/WerreduR**](https://github.com/jesmaat/WerreduR) &bull; *Hedef: Q1 AIED Dergisi (Elsevier CAEAI)* &bull; **TÜRKPATENT Öncelik: TR 2026/016285** |
-| 🏛️ **Paper 2: Yörünge Hata Dinamikleri (OED)** | Resmi Ön Baskı & Patent | Küresel / Yapay Zeka & Fizik | [**arXiv:2609.30115 [cs.NE]**](https://arxiv.org/abs/2609.30115) &bull; [**Zenodo: 10.5281/zenodo.24642180 (v4.0)**](https://doi.org/10.5281/zenodo.22900465) &bull; **Patent No: TR 2026/016285** |
+| 🏛️ **Paper 2: Yörünge Hata Dinamikleri (OED)** | Resmi Ön Baskı & Patent | Küresel / Yapay Zeka & Fizik | [**arXiv:2609.30115 [cs.NE]**](https://arxiv.org/abs/2609.30115) &bull; [**Zenodo: 10.5281/zenodo.24899614 (v4.0)**](https://doi.org/10.5281/zenodo.22900465) &bull; **Patent No: TR 2026/016285** |
 | ⚔️ **The Zero-VRAM Gauntlet** | Kıyaslama Duvarı & Meydan Okuma | Araştırmacılar, Mühendisler & Meydan Okuyanlar | [**Kıyaslama Duvarını Aç (The Gauntlet)**](https://pcworm.github.io/mandelbrot-fractal-neural-synthesis/benchmarks.html) |
 | 🌐 **Resmi Canlı Web Portalı** | Ana Vitrin & Galeri | Genel / Akademik | [**Portalı Başlat (GitHub Pages)**](https://pcworm.github.io/mandelbrot-fractal-neural-synthesis/) |
 | 🚀 **Halka Açık Deneyim Laboratuvarı** | Canlı Simülasyon | Toplum & Öğrenciler | [**Halk Laboratuvarını Aç**](https://pcworm.github.io/mandelbrot-fractal-neural-synthesis/demos/interactive_lab.html) |
@@ -151,7 +151,7 @@ Bu depo, birbiri üzerine inşa edilen ve kümülatif olarak genişleyen çok a�
 │ • Açık Bilim: Zenodo & SSRN    │ • Jevenator 2 (27.8x Görü)     │ • 5-Tohumlu Split: XOR %99.80, │ • Ateş Duvarı 573x Bastırıldı │ • 15.397,4 karar/s (0 Bayt VM)│
 │ • Zenodo DOI: 22774934         │ • Zenodo DOI: 22867425         │   Two-Moons %99.40, Spirals    │ • Page Eğrisi Uyumu: R^2=0.982│ • %86,9 Cauchy Kaçışı (20us)  │
 │                                │                                │ • PATENT BAŞVURUSU: 2026/016285│ • Konsept DOI: 22961999       │ • 3-Kollu Ablasyon (180 Asal) │
-│                                │                                │ • Zenodo v4.0: 24642180        │ • Zenodo Kaydı: 22978460 (v2) │ • Zenodo Kaydı: 24856848 (v3) │
+│                                │                                │ • Zenodo v4.0: 24899614        │ • Zenodo Kaydı: 22978460 (v2) │ • Zenodo Kaydı: 24856848 (v3) │
 └────────────────────────────────┴────────────────────────────────┴────────────────────────────────┴───────────────────────────────┴───────────────────────────────┘
 ```
 
@@ -251,7 +251,7 @@ Bu projede temelleri atılan sabit-depolamalı fraktal parametre türetme mimari
 
 ## 🌌 Bölüm III: Paradigma Dönüşümü ve Ulusal Patent — Yörünge Hata Dinamikleri (Paper 2 & Patent TR 2026/016285)
 
-[![Paper 2 Zenodo DOI](https://img.shields.io/badge/Paper%202%20DOI-10.5281%2Fzenodo.24642180-024dad.svg)](https://doi.org/10.5281/zenodo.24642180)
+[![Paper 2 Zenodo DOI](https://img.shields.io/badge/Paper%202%20DOI-10.5281%2Fzenodo.24899614-024dad.svg)](https://doi.org/10.5281/zenodo.24899614)
 [![Çatı DOI](https://img.shields.io/badge/Çatı%20DOI-10.5281%2Fzenodo.22896855-blue.svg)](https://doi.org/10.5281/zenodo.22896855)
 [![Patent Başvurusu](https://img.shields.io/badge/Patent%20Başvurusu-TR%202026%2F016285-red.svg)](https://epats.turkpatent.gov.tr)
 [![Ön Baskı PDF](https://img.shields.io/badge/Ön%20Baskı%20PDF-7%20Sayfa%20(Açık%20Erişim)-10b981.svg)](docs/Orbital_Error_Dynamics_Preprint.pdf)
@@ -259,7 +259,7 @@ Bu projede temelleri atılan sabit-depolamalı fraktal parametre türetme mimari
 > **Resmi Araştırma Ön-Baskısı ve Ulusal Patent Başvurusu:**  
 > **Başlık:** *Orbital Error Dynamics: Self-Organized Boundary Surfing, Heavy-Tailed Stochastic Escape, and Adaptive Gradient Gating in Constant-Storage Procedural Neural Synthesis*  
 > **Yazarlar:** Volkan Dağlı, Dr. Zerrin Dağlı, Dağhan Dağlı  
-> **Kalıcı Zenodo Kaydı:** [https://doi.org/10.5281/zenodo.24642180](https://doi.org/10.5281/zenodo.24642180) &bull; **Çatı DOI:** [10.5281/zenodo.22896855](https://doi.org/10.5281/zenodo.22896855)  
+> **Kalıcı Zenodo Kaydı:** [https://doi.org/10.5281/zenodo.24899614](https://doi.org/10.5281/zenodo.24899614) &bull; **Çatı DOI:** [10.5281/zenodo.22896855](https://doi.org/10.5281/zenodo.22896855)  
 > **Resmi Ulusal Patent Başvurusu:** Türk Patent ve Marka Kurumu (TÜRKPATENT), Başvuru No: **`TR 2026/016285`**, Rüçhan Tarihi: **22 Eylül 2026 (14:42:15 TSI)**.
 
 <p align="center">
@@ -462,8 +462,8 @@ Bu araştırmayı, prosedürel ağırlık üretim yöntemini veya interaktif lab
   author={Da{\u{g}}l{\i}, Volkan and Da{\u{g}}l{\i}, Zerrin and Da{\u{g}}l{\i}, Da{\u{g}}han},
   journal={Zenodo Open Science Archive},
   year={2026},
-  doi={10.5281/zenodo.24642180},
-  url={https://doi.org/10.5281/zenodo.24642180},
+  doi={10.5281/zenodo.24899614},
+  url={https://doi.org/10.5281/zenodo.24899614},
   note={Patent Pending: Turkish Patent and Trademark Office TR 2026/016285}
 }
 
@@ -496,7 +496,7 @@ Bu araştırmayı, prosedürel ağırlık üretim yöntemini veya interaktif lab
   eprint={2609.30115},
   archivePrefix={arXiv},
   primaryClass={cs.NE},
-  doi={10.5281/zenodo.24642180},
+  doi={10.5281/zenodo.24899614},
   url={https://arxiv.org/abs/2609.30115},
   note={Patent Pending: Turkish Patent and Trademark Office TR 2026/016285}
 }
