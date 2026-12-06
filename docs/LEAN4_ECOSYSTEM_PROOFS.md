@@ -1,8 +1,8 @@
 # Canonical Lean 4 Verified Theorem Registry (`0 sorry` Ecosystem)
 
-- **Generated (UTC):** `2026-12-04T02:17:57.406432+00:00`
+- **Generated (UTC):** `2026-12-06T11:47:21.404610+00:00`
 - **Dagli Lab Original Suites:** `10` · **Files:** `63` · **Kernel-Checked Theorems/Lemmas:** **`764`** · **Real `sorry` Count:** **`0`**
-- **External MIT Reference Suites (Mathlib v4.36.0):** `1` · **Files:** `37` · **Theorems/Lemmas:** **`659`** · **Total Searchable Index:** **`1423`**
+- **External MIT Reference Suites (Mathlib v4.36.0):** `2` · **Files:** `52` · **Theorems/Lemmas:** **`1203`** · **Total Searchable Index:** **`1967`**
 
 ## Dagli Lab / WERR Original Suites
 
@@ -13,7 +13,7 @@
 | `gap-lean4-phase3` | GAP -> Lean 4 Permutation Group Orders & Orbit-Stabilizer (Phase 3, v0.3.0) | 9 | **115** | [Lexovian/gap-lean4-port](https://github.com/Lexovian/gap-lean4-port) | `10.5281/zenodo.24448459` · `arXiv:submit/8416655 [cs.LO]` |
 | `general-divisor-theorem` | General Divisor Theorem (GDT v3.1.0) & Bidirectional Equivalence | 10 | **82** | [pCwOrM/general-divisor-theorem](https://github.com/pCwOrM/general-divisor-theorem) | `10.5281/zenodo.24663045` · `Zenodo Preprint (v3.1.0)` |
 | `holomorphic-collatz` | Holomorphic Collatz Dynamics & 2-Adic Parity Barrier | 1 | **20** | [pCwOrM/hermes-verifiable-math](https://github.com/pCwOrM/hermes-verifiable-math) | `10.5281/zenodo.24060394` · `arXiv:2611.11641 [cs.LO]` |
-| `werracle-fixedpoint` | Werracle Procedural Boundary, ZMod 9 & Q16.16 Fixed-Point Safety (v3: 20 zero-dep core + extended) | 1 | **41** | [pCwOrM/werracle](https://github.com/pCwOrM/werracle) | `10.5281/zenodo.24856848` (Concept `22974543`) · `arXiv:2609.33066 [cs.LG]` |
+| `werracle-fixedpoint` | Werracle Procedural Boundary, ZMod 9 & Q16.16 Fixed-Point Safety | 1 | **41** | [pCwOrM/werracle](https://github.com/pCwOrM/werracle) | `10.5281/zenodo.22983889` · `arXiv:2609.33066 [cs.AI, cs.LO]` |
 | `niemeier-a8-moonshine` | 24D Niemeier Lattice A8^3, K3 Hodge Duality & Umbral Moonshine | 1 | **15** | [pCwOrM/niemeier-a8-umbral-moonshine](https://github.com/pCwOrM/niemeier-a8-umbral-moonshine) | `10.5281/zenodo.23324067` · `Zenodo Archival` |
 | `gunes-dili` | Gunes Dili Deterministic Morpho-Semantic Tokenization | 1 | **8** | [pCwOrM/gunes-dili](https://github.com/pCwOrM/gunes-dili) | `10.5281/zenodo.23273006` · `arXiv:submit/8248674` |
 | `werredur-horizon` | WerreduR Procedural Fractal Pedagogy & Horizon Complementarity | 1 | **7** | [jesmaat/WerreduR](https://github.com/jesmaat/WerreduR) | `10.5281/zenodo.23128224` · `Preprint` |
@@ -24,3 +24,4 @@
 | Suite | Scope | Files | Theorems | Upstream Repository | License / Toolchain |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | `lean-geometry-pde` | Lorentzian Geometry, Sobolev Spaces (H^1 -> L^6, Poincare, Trace) & Wave Decay (Mathlib v4.36.0) | 37 | **659** | [richardsondx/lean-geometry-pde](https://github.com/richardsondx/lean-geometry-pde) | `MIT` · `leanprover/lean4:v4.36.0` |
+| `deepmind-paperlib-werr-core` | Google DeepMind PaperLib Curated Axiom-Free Core (Complex Quadratic/Fatou-Julia, Niemeier Glue/Alcove, Strassen Bilinear Tensor, Collatz Krasikov, ZMod Congruence, Normalizer Orbit) | 15 | **544** | [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) | `Apache-2.0` · `leanprover/lean4:v4.36.0` |

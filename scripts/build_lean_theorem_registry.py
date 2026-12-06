@@ -130,6 +130,35 @@ EXTERNAL_REFERENCE_SUITES = [
         "root": BASE / "lean-geometry-pde",
         "glob": "**/*.lean",
     },
+    {
+        "id": "deepmind-paperlib-werr-core",
+        "title": "Google DeepMind PaperLib Curated Axiom-Free Core (Complex Quadratic/Fatou-Julia, Niemeier Glue/Alcove, Strassen Bilinear Tensor, Collatz Krasikov, ZMod Congruence, Normalizer Orbit)",
+        "repo": "https://github.com/google-deepmind/formal-papers",
+        "license": "Apache-2.0",
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "github_raw": {
+            "owner": "google-deepmind",
+            "repo": "formal-papers",
+            "branch": "main",
+            "paths": [
+                "PaperLib/Dynamics/Complex/MandelbrotSet.lean",
+                "PaperLib/Dynamics/Complex/BoettcherMandelbrot.lean",
+                "PaperLib/Dynamics/Complex/ParabolicMandelbrot.lean",
+                "PaperLib/Dynamics/Complex/FatouJulia.lean",
+                "PaperLib/Dynamics/Complex/PolynomialFatouJulia.lean",
+                "PaperLib/LinearAlgebra/IntegralLattice/Niemeier/CoxeterGlueClassification.lean",
+                "PaperLib/LinearAlgebra/IntegralLattice/Niemeier/GlueUniquenessComposite.lean",
+                "PaperLib/LinearAlgebra/IntegralLattice/Niemeier/GlueUniquenessGolay.lean",
+                "PaperLib/LinearAlgebra/IntegralLattice/DeepHole/NiemeierAlcove.lean",
+                "PaperLib/LinearAlgebra/Matrix/BilinearTensor/Strassen.lean",
+                "PaperLib/NumberTheory/ArithmeticFunction/Collatz/DifferenceInequalities.lean",
+                "PaperLib/NumberTheory/ArithmeticFunction/Collatz/KrasikovCertificate.lean",
+                "PaperLib/NumberTheory/ArithmeticFunction/Collatz/KrasikovPowerBounds.lean",
+                "PaperLib/Data/ZMod/CongruenceRootBound.lean",
+                "PaperLib/Algebra/Group/GroupAction/NormalizerOrbit.lean",
+            ],
+        },
+    },
 ]
 
 
