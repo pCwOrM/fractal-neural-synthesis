@@ -1,4 +1,4 @@
-# Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries
+# Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries
 
 [![Live Web Portal](https://img.shields.io/badge/Live%20Portal-GitHub%20Pages-10b981.svg?logo=github)](https://pcworm.github.io/mandelbrot-fractal-neural-synthesis/)
 [![Academic: werr.io](https://img.shields.io/badge/Academic%20Portal-werr.io-0284c7.svg?logo=cloudflare&logoColor=white)](https://werr.io/)
@@ -103,7 +103,7 @@ Explore the procedural fractal neural synthesis paradigm directly inside your we
   Mersin University, Mersin, Turkey &bull; ORCID: [0000-0001-9490-6425](https://orcid.org/0000-0001-9490-6425)
 
 * **Dağhan Dağlı**  
-  Toros Science High School, MEV (Toros University), Mersin, Turkey &bull; ORCID: [0009-0003-2492-8313](https://orcid.org/0009-0003-2492-8313) &bull; GitHub: [`@Lexovian`](https://github.com/Lexovian)
+  Toros University, Mersin, Turkey &bull; ORCID: [0009-0003-2492-8313](https://orcid.org/0009-0003-2492-8313) &bull; GitHub: [`@Lexovian`](https://github.com/Lexovian)
 
 *Correspondence:* Volkan Dağlı ([GitHub Repository](https://github.com/pCwOrM/mandelbrot-fractal-neural-synthesis) / [Zenodo Concept](https://doi.org/10.5281/zenodo.22774934)).
 
@@ -116,12 +116,12 @@ This repository represents an evolving, cumulative multi-phase scientific and te
 ### ⚡ Breakthrough Spotlight: Lean 4 Formal Verification & 40-Core Gauntlet Benchmark
 
 <p align="center">
-  <img src="figures/twitter_lean4_tesla_gauntlet.png" alt="Lean 4 Formal Verification, 40-Core Gauntlet & Tesla 3-6-9 Harmonics" width="100%">
+  <img src="figures/twitter_lean4_tesla_gauntlet.png" alt="Lean 4 Formal Verification, 40-Core Gauntlet & Z/9Z Modular Residue Ring Harmonics" width="100%">
 </p>
 
 * **Lean 4 Machine Proof:** 100% formally verified in Mathlib4 with **zero `sorry`** axioms ([Zenodo: 10.5281/zenodo.22983889 (v2)](https://doi.org/10.5281/zenodo.22983889)).
 * **40-Core Dual Xeon Gauntlet:** **15,397.4 decisions/sec** at **0 Bytes VRAM** footprint (2.337 ms deterministic latency).
-* **Tesla 3-6-9 Harmonic Resonance ($Z \pmod 9$):** Intrinsic modular separation of Benign (3), Turbulence/MEV (6), and Flash-Loan/Circuit Breaker (9) execution states.
+* **Z/9Z Modular Residue Ring Harmonic Resonance ($Z \pmod 9$):** Intrinsic modular separation of Benign (3), Turbulence/MEV (6), and Flash-Loan/Circuit Breaker (9) execution states.
 
 
 ```text
@@ -215,7 +215,7 @@ The manuscript expands the foundational paradigm to continuous topological manif
 
 ## 🌐 Part II: The Applied Ecosystem & Global Benchmarks (WERR & answerr)
 
-Building upon the foundational zero-storage fractal parameter synthesis introduced in this project, our research team has engineered an applied companion architecture for high-throughput edge triage and dual-cognition software execution:
+Building upon the foundational constant-storage fractal parameter synthesis introduced in this project, our research team has engineered an applied companion architecture for high-throughput edge triage and dual-cognition software execution:
 
 > **Universal Fractal Natural Language Decision Map: Real-Time Edge Triage Across Heterogeneous Domains**  
 > *Authors:* Volkan Dağlı, Dr. Zerrin Dağlı, Dağhan Dağlı  
@@ -224,9 +224,9 @@ Building upon the foundational zero-storage fractal parameter synthesis introduc
 > *Platform & Workspace:* [github.com/pCwOrM/answerr](https://github.com/pCwOrM/answerr) &bull; *Production Portal:* [answerr.me](https://answerr.me)
 
 ### Key Synergies & Cross-Domain Translation
-1. **From Geometric Boundaries to NLP Reflex Triage:** While this foundational work derives synaptic weights from $128 \times 128$ Mandelbrot escape patches for decision boundaries, [werr](https://github.com/pCwOrM/werr) translates fractal boundary dynamics into ultra-fast, zero-tensor semantic triage (System-1 reflex arcs).
+1. **From Geometric Boundaries to NLP Reflex Triage:** While this foundational work derives synaptic weights from $128 \times 128$ complex quadratic boundary patches for decision boundaries, [werr](https://github.com/pCwOrM/werr) translates fractal boundary dynamics into ultra-fast, zero-tensor semantic triage (System-1 reflex arcs).
 2. **Dual-Cognition Workspace Integration:** [answerr](https://github.com/pCwOrM/answerr) pairs microsecond `werr` reflexes with cloud LLM (Google Gemini) deliberation, providing a production glassmorphic workspace and REST API at `api.answerr.me:4431`.
-3. **Empirical World-Record Benchmarks:** The mathematical zero-storage fractal derivation demonstrated in this project directly powers `werr`'s verified international achievements:
+3. **Empirical World-Record Benchmarks:** The mathematical constant-storage fractal derivation demonstrated in this project directly powers `werr`'s verified international achievements:
    * **WindTunnel WebMCP:** 100% success rate (49/49 tasks solved) across 8 production web applications with 3.35 ms latency, 0 Bytes VRAM, and $0.0000 cost ([nekuda-ai/WindTunnel#25](https://github.com/nekuda-ai/WindTunnel/issues/25)).
    * **JevBench Evaluation:** Self-run on the public split (Overall Score: 81.65, 100/100 speed, 100/100 cost, 2.76 ms latency; official board evaluation pending under [fstandhartinger/jevbench#10](https://github.com/fstandhartinger/jevbench/issues/10)).
    * **Continuous Reflex Loop (Snake AI):** 273–302 moves/second real-time closed-loop reflex throughput (3.7× faster than Laya-MLX on Apple M3 Max) with zero VRAM ([mizorewww/laya-mlx#3](https://github.com/mizorewww/laya-mlx/issues/3)).
@@ -245,7 +245,7 @@ Building upon the foundational zero-storage fractal parameter synthesis introduc
 [![Preprint PDF](https://img.shields.io/badge/Preprint%20PDF-7%20Pages%20(Open%20Access)-10b981.svg)](docs/Orbital_Error_Dynamics_Preprint.pdf)
 
 > **Official Research Preprint & National Patent Application:**  
-> **Title:** *Orbital Error Dynamics: Self-Organized Criticality, Ephemeral Parameter Resonance, and Non-Linear Biological Ontologies in Zero-Storage Neural Synthesis*  
+> **Title:** *Orbital Error Dynamics: Self-Organized Criticality, Ephemeral Parameter Resonance, and Non-Linear Biological Ontologies in Constant-Storage Neural Synthesis*  
 > **Authors:** Volkan Dağlı, Dr. Zerrin Dağlı, Dağhan Dağlı  
 > **Permanent Zenodo Record:** [https://doi.org/10.5281/zenodo.22896856](https://doi.org/10.5281/zenodo.22896856) &bull; **Çatı DOI:** [10.5281/zenodo.22896855](https://doi.org/10.5281/zenodo.22896855)  
 > **Official Patent Pending:** Turkish Patent and Trademark Office (TÜRKPATENT), Application No: **`TR 2026/016285`**, Priority Date: **September 22, 2026 (14:42:15 UTC+3)**.
@@ -287,9 +287,9 @@ Empirical evaluation conducted across 5 randomized initializations on continuous
 | Architecture / Model | Clean Test Accuracy (Mean $\pm$ Std [95% CI]) | Distribution Shift ($\mathcal{N}(1.2, 0.4)$) | Persistent Memory Footprint | Optimization Scheme |
 | :--- | :---: | :---: | :---: | :--- |
 | **Standard Logistic Regression (GLM)** | **85.67% $\pm$ 5.35%** [79.03%, 92.31%] | **80.33% $\pm$ 7.21%** [71.38%, 89.28%] | 16 Bytes (Float32) / 32 Bytes (Float64) [$O(W)$] | Direct unconstrained gradient descent on $W$ |
-| **OED (Zero-Storage Synthesis)** | 77.67% $\pm$ 5.35% [71.03%, 84.31%]<br><sub>Paired Diff: 8.00% $\pm$ 7.30% [-1.07%, 17.07%]</sub> | 71.33% $\pm$ 3.80% [66.61%, 76.05%]<br><sub>Paired Diff: 9.00% $\pm$ 6.52% [0.91%, 17.09%]</sub> | **24 Bytes (3 Float64 coords) [$O(1)$]** | Critical boundary parameter surfing with Zinc Spark ($\delta = 0.02$) |
+| **OED (Constant-Storage Synthesis)** | 77.67% $\pm$ 5.35% [71.03%, 84.31%]<br><sub>Paired Diff: 8.00% $\pm$ 7.30% [-1.07%, 17.07%]</sub> | 71.33% $\pm$ 3.80% [66.61%, 76.05%]<br><sub>Paired Diff: 9.00% $\pm$ 6.52% [0.91%, 17.09%]</sub> | **24 Bytes (3 Float64 coords) [$O(1)$]** | Critical boundary parameter surfing with Zinc Spark ($\delta = 0.02$) |
 
-*Statistical & Storage Note: The paired difference 95% CI for clean test accuracy spans [-1.07%, 17.07%], which contains 0, confirming that OED operates within an 8.00-point margin of the unconstrained baseline without statistically significant degradation at $\alpha = 0.05$. Evaluation is conducted in 100% pure feedforward mode with zero test-time updates and zero label leakage. For an elementary single decision cell (4 weights), standard Float32 requires 16 bytes while OED uses 24 bytes (3 double-precision coordinates); the decisive zero-storage scaling advantage ($O(1)$ constant vs. $O(W)$ linear) manifests when scaling to multi-layer or multi-neuron architectures (extrapolated in Fig. 7c).*
+*Statistical & Storage Note: The paired difference 95% CI for clean test accuracy spans [-1.07%, 17.07%], which contains 0, confirming that OED operates within an 8.00-point margin of the unconstrained baseline without statistically significant degradation at $\alpha = 0.05$. Evaluation is conducted in 100% pure feedforward mode with zero test-time updates and zero label leakage. For an elementary single decision cell (4 weights), standard Float32 requires 16 bytes while OED uses 24 bytes (3 double-precision coordinates); the decisive constant-storage scaling advantage ($O(1)$ constant vs. $O(W)$ linear) manifests when scaling to multi-layer or multi-neuron architectures (extrapolated in Fig. 7c).*
 
 ### 🖼️ The Seven Publication Figures (300 DPI Vector)
 All 7 original figures are generated programmatically and stored at `figures/`:
@@ -446,7 +446,7 @@ If you utilize this research, procedural weight generation methodology, or inter
 
 ```bibtex
 @article{dagli2026orbital,
-  title={Orbital Error Dynamics: Self-Organized Criticality, Ephemeral Parameter Resonance, and Non-Linear Biological Ontologies in Zero-Storage Neural Synthesis},
+  title={Orbital Error Dynamics: Self-Organized Criticality, Ephemeral Parameter Resonance, and Non-Linear Biological Ontologies in Constant-Storage Neural Synthesis},
   author={Da{\u{g}}l{\i}, Volkan and Da{\u{g}}l{\i}, Zerrin and Da{\u{g}}l{\i}, Da{\u{g}}han},
   journal={Zenodo Open Science Archive},
   year={2026},
@@ -456,7 +456,7 @@ If you utilize this research, procedural weight generation methodology, or inter
 }
 
 @article{dagli2026mandelbrot,
-  title={Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries},
+  title={Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries},
   author={Da{\u{g}}l{\i}, Volkan and Da{\u{g}}l{\i}, Zerrin and Da{\u{g}}l{\i}, Da{\u{g}}han},
   journal={Zenodo Open Science Archive},
   year={2026},
@@ -488,7 +488,7 @@ If you utilize this research, procedural weight generation methodology, or inter
 }
 
 @article{dagli2026lean4_oed,
-  title        = {Zero-Storage Procedural Neural Synthesis via Boundary Dynamics: Formal Verification in Lean 4 and Bare-Metal Gauntlet Validation},
+  title        = {Constant-Storage Procedural Neural Synthesis via Boundary Dynamics: Formal Verification in Lean 4 and Bare-Metal Gauntlet Validation},
   author       = {Da{\u{g}}l{\i}, Volkan and Da{\u{g}}l{\i}, Zerrin and Da{\u{g}}l{\i}, Da{\u{g}}han},
   journal      = {arXiv preprint arXiv:2609.33066 [cs.AI, cs.LO]},
   year         = {2026},
@@ -499,7 +499,7 @@ If you utilize this research, procedural weight generation methodology, or inter
 }
 
 @article{dagli2026werrsoma,
-  title        = {Bio-Synthetic Neuromorphic Interfacing: Integration of a Zero-Memory Fractal Decision Engine with the Whole-Brain Drosophila Melanogaster Connectome},
+  title        = {Bio-Synthetic Neuromorphic Interfacing: Integration of a Constant-Storage Fractal Decision Engine with the Whole-Brain Drosophila Melanogaster Connectome},
   author       = {Da{\u{g}}l{\i}, Da{\u{g}}han and Da{\u{g}}l{\i}, Volkan and Da{\u{g}}l{\i}, Zerrin},
   journal      = {Zenodo Open Science Archive},
   year         = {2026},
@@ -630,7 +630,7 @@ This software and its mathematical algorithms are licensed under the **[Business
 [![GitHub Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=github&logoColor=white)](https://github.com/sponsors/pCwOrM)
 [![Support on USDT TRC20](https://img.shields.io/badge/Support-USDT%20TRC20-009393?logo=tether&logoColor=white)](#-sponsor--grant-funding)
 
-This research into Zero-Storage Fractal Neural Synthesis and Orbital Error Dynamics (OED) is an independent, patented open-science initiative. Community sponsorships and foundation grants directly support open academic benchmarking, browser-based public laboratories, and next-generation zero-VRAM AI architectures.
+This research into Constant-Storage Fractal Neural Synthesis and Orbital Error Dynamics (OED) is an independent, patented open-science initiative. Community sponsorships and foundation grants directly support open academic benchmarking, browser-based public laboratories, and next-generation zero-VRAM AI architectures.
 
 ### 💳 Official Receiving Wallet
 | Channel / Platform | Network | Receiving Address |

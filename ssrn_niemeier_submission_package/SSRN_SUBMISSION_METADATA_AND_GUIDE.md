@@ -43,13 +43,13 @@ ITouch Systems Deep Tech Research Working Paper Series, No. 2026-11
 * **First Name:** `Zerrin`
 * **Last Name:** `Dağlı`
 * **Primary Affiliation:** `Mersin University, Mersin, Turkey`
-* **Secondary Affiliation:** `Yusuf Kalkavan Anatolian High School, Mersin, Turkey`
+* **Secondary Affiliation:** `Mersin University, Mersin, Turkey`
 * **ORCID:** `0000-0001-9490-6425`
 
 #### Yazar 3:
 * **First Name:** `Dağhan`
 * **Last Name:** `Dağlı`
-* **Primary Affiliation:** `Toros Science High School, MEV (Toros University), Mersin, Turkey`
+* **Primary Affiliation:** `Toros University, Mersin, Turkey`
 * **ORCID:** `0009-0003-2492-8313`
 
 ---

@@ -260,7 +260,7 @@ Bir işleyiciye (agent) yeni bir yayın yazma veya mevcut bir WERR makalesini re
 ### Adım 1 — Bağlamı Kilitle (Zorunlu)
 * Eğer klasör büyükse veya çoklu makale içeriyorsa **önce `Graphify`** (`/graphify .`) ile kod + makale bilgi grafiğini çıkar.
 * Tüm isimlendirme ve afiliasyonlarda WERR kanonik standartlarını zorunlu tut:
-  * **Terminoloji:** *Procedural Boundary Dynamics / Polynomial Escape-Time Kernels* (Mandelbrot değil), *$\mathbb{Z}/9\mathbb{Z}$ Modüler Kalan Halkası* (Tesla 3-6-9 değil).
+  * **Terminoloji:** *Procedural Boundary Dynamics / Polynomial Escape-Time Kernels* (Mandelbrot değil), *$\mathbb{Z}/9\mathbb{Z}$ Modüler Kalan Halkası* (Z/9Z Modüler Kalan Halkası değil).
   * **Afiliasyon:** Volkan Dağlı (*Anadolu University*), Dr. Zerrin Dağlı (*Mersin University*), Dağhan Dağlı (*Toros University*) — Lise alt-detayı yok.
   * **Kurumsal / Ticari:** **ITouch Systems** (*Cukurova University Technopark* / *Çukurova Üniversitesi Teknokent*); Volkan Dağlı (CTO & IP Temsilcisi), Bekirhan Dağlı (CEO).
   * **DOI Standardı:** Daima **Concept DOI** + **Version DOI** çiftini doğrula.

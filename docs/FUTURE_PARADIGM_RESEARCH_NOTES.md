@@ -84,7 +84,7 @@ Mevcut 4-Quadrant (2x2 kartezyen) bölmemizin ötesine geçecek doğal geometri 
   - *Özel Not:* İlgi alanı İHA multi-agent sistemleri ve yapay zekaya bilim/matematik teoremi kanıtlatma ("AI for Science").
 * **Bizim Motorumuzla Kuramsal Köprü & Stratejik Entegrasyon:**
   1. **24-Bayt ile Jamming/EW Karşıtı Sürü Haberleşmesi:** Sürüye telsizden kural ağacı veya devasa tensörler göndermek yerine; komutan/röle yalnızca 3 adet `float64` (24 bayt) fısıldar. Her drone sıfır RAM ile kendi rolüne ait taktik politikayı Mandelbrot dinamiklerinden yerel olarak türetir.
-  2. **Julia/Mandelbrot Kaçış Eşiği = Taktik Dinamik Alanlar:**
+  2. **Julia/Karmaşık Kuadratik Sınır Eşiği = Taktik Dinamik Alanlar:**
      - $|z_k| \le 2$ (Kümenin içi/çekici): Cohesion (Toplanma, yörüngede dönme, kuşatma/encirclement).
      - $|z_k| > 2$ (Kaçış alanı/itici): Dispersal & Kiting (Menzil dışına çıkış, vur-kaç vektörleri).
   3. **GPU SIMD Self-Play Hızlandırması:** Sembolik genetik ağaçların GPU'daki warp divergence yükünü kaldırıp, homojen $z^2 + c$ paralelliğiyle binlerce stratejiyi nanoniyelerde savaştırma imkanı.

@@ -5,7 +5,7 @@
 **Tarih:** 22 Eylül 2026  
 **Durum:** Korunmuş ve Birleştirilmiş Kuramsal Arşiv (Master Theoretical Archive)  
 **Yazarlar & Düşünce Mimarları:** Volkan Dağlı, Dr. Zerrin Dağlı, Dağhan Dağlı  
-**Bağlı Proje:** Mandelbrot Fractal Neural Synthesis (Zero-Storage AI)  
+**Bağlı Proje:** Mandelbrot Fractal Neural Synthesis (Constant-Storage AI)  
 **Atıf ve Telif Dayanağı:** Paper 1 (Section V: Escape Horizon Principle & Section VII: Future Horizons)
 
 ---
@@ -33,7 +33,7 @@ Bizim inşa ettiğimiz **Yeni Yapay Zeka Ontolojisi**, zekayı statik bir "depol
 | **4** | **Karaya Çıkan Balık (Creative Escape)** | Oksijensiz suda çırpınan balığın kural dışı ölümcül bir sıçramayla karaya çıkıp akciğerli evrimi başlatması. | Model optimizasyon platosuna girdiğinde, gradyan yerine Feigenbaum periyot ikiye katlanması çatallanmasıyla ($z \to z^2+c$) yeni spiral koluna sıçraması. |
 | **5** | **Kesirli Gerçeklik (Non-Integer)** | Doğada ve ruhta kaba $0$ veya $1$ tamsayıları yoktur; kıyılar, bulutlar ve beyin kabuğu kesirli boyutludur. | Kaba Sigmoid/ReLU yerine Hausdorff fraktal boyutunu ($D_H \approx 1.26 - 1.89$) eğrilik parametresi yapan aktivasyon: $\sigma_{fractal}(z) = \frac{1}{1 + e^{-D_H z}}$. |
 | **6** | **Fotoğrafik Optik & Kara Bölge Reseptörleri** | Fotoğraf makinelerindeki diyafram ($f$-stop), polarize filtre, pozlama süresi ve karanlık oda. | Analog fotonik işlemcilerde Fourier lensinden geçen lazerin yıkıcı girişim havuzunu (kara bölge) fotodedektörle $< 1$ ns sürede $w_i = I_{dark}/I_{total}$ okuması. |
-| **7** | **Kitsune / Asilik / Sürünün Ortasındaki Tilki** | Av köpeklerinin ortasında yürüyen kızıl tilki; keşiş cübbesi giymiş Hakuzōsu; Doré'nin dağdan inen Lucifer'i; "War is the toy of small..." | 100.000 GPU'luk kaba kuvvet savaşına karşı; IEEE cübbesi altına gizlenmiş, sıfır VRAM'li, steganografik 24 Baytlık tohumla çalışan yenilmez gerilla zeka. |
+| **7** | **Kitsune / Asilik / Sürünün Ortasındaki Tilki** | Av köpeklerinin ortasında yürüyen kızıl tilki; keşiş cübbesi giymiş Hakuzōsu; Doré'nin dağdan inen Lucifer'i; "War is the toy of small..." | 100.000 GPU'luk kaba kuvvet savaşına karşı; IEEE cübbesi altına gizlenmiş, Sabit-Depolamalı (O(1))'li, steganografik 24 Baytlık tohumla çalışan yenilmez gerilla zeka. |
 | **8** | **İki Beyinli Mimari & Bağırsak-Beyin Ekseni** | Bağırsaktan beyin zarına (dura mater) göç edip sınır karakolu kuran antijene özgü CD4+ T hücreleri (*Nature Neuroscience 2026*). | **1. Beyin (Uç Sensör/Bağırsak):** Gürültüyü ve saldırıyı göğüsleyen T-hücresi fraktal filtresi. **2. Beyin (Korteks):** Kan-beyin bariyeri arkasında sadece rafine 24B tohumla çalışan yönetici akıl. |
 
 ---
@@ -252,8 +252,8 @@ Mandelbrot'un sol ekseni boyunca dizilen periyot balonları (Bifurcation Bulbs: 
 ## 📐 BÖLÜM III: 2. MAKALE (THEORY & PARADIGM PAPER) YAPISI VE İÇERİK PLANI
 
 **Makale Başlığı (Öneri):**  
-*Orbital Error Dynamics: Self-Organized Criticality, Negative Entropy, and Ephemeral Manifolds in Zero-Storage Neural Synthesis*  
-*(Yörüngesel Hata Dinamikleri: Sıfır-Depolamalı Nöral Sentezde Öz-Örgütlü Kritiklik, Negatif Entropi ve Uçucu Manifoldlar)*
+*Orbital Error Dynamics: Self-Organized Criticality, Negative Entropy, and Ephemeral Manifolds in Constant-Storage Neural Synthesis*  
+*(Yörüngesel Hata Dinamikleri: Sabit-Depolamalı Nöral Sentezde Öz-Örgütlü Kritiklik, Negatif Entropi ve Uçucu Manifoldlar)*
 
 ### Makale Bölüm Taslağı:
 1. **ABSTRACT:**

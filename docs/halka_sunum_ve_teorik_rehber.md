@@ -106,7 +106,7 @@ Her bölüm iki katmandan oluşur:
 
 ### 🔬 Teknik & Teorik Bilgi Notu (Bilimsel Zemin ve Yasalar):
 * **Yasa & Teori:** *Quadtree Hiyerarşik Ayrıştırma, Lang & Witbrock (1988) Spiral Kıyaslaması & RKHS Projeksiyonu.*
-* **Akademik Karşılık:** Bölüm IV-F Quadtree ayrıştırması (p=3), tek bir 128x128 pencereden 64 bağımsız ağırlık türetir. İki Spiral probleminde ise katmanlar analitik özyineleme ile bağlanmıştır. Mandelbrot kaçış uzayı, girdileri doğrusal ayrılabilen yüksek boyutlu bir Çoğaltan Çekirdek Hilbert Uzayına (RKHS) transfer ederek geriye yayılımsız kusursuz ayrıştırma sağlar.
+* **Akademik Karşılık:** Bölüm IV-F Quadtree ayrıştırması (p=3), tek bir 128x128 pencereden 64 bağımsız ağırlık türetir. İki Spiral probleminde ise katmanlar analitik özyineleme ile bağlanmıştır. Karmaşık kuadratik sınır ($\partial \mathcal{M}$) uzayı, girdileri doğrusal ayrılabilen yüksek boyutlu bir Çoğaltan Çekirdek Hilbert Uzayına (RKHS) transfer ederek geriye yayılımsız kusursuz ayrıştırma sağlar.
 
 | Kıyaslama | Örneklem ($N$) | Bellek Ayak İzi | Doğruluk | F1-Score |
 | :--- | :---: | :---: | :---: | :---: |

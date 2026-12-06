@@ -40,7 +40,7 @@ Aşağıdaki iki dosya `c:\Users\maat\Documents\antigravity\wonderful-raman\zeno
 
 * **Title (Başlık):**
 ```text
-Zero-Storage Procedural Neural Synthesis via Boundary Dynamics: Formal Verification in Lean 4 and Bare-Metal Gauntlet Validation
+Constant-Storage Procedural Neural Synthesis via Boundary Dynamics: Formal Verification in Lean 4 and Bare-Metal Gauntlet Validation
 ```
 
 ---
@@ -92,7 +92,7 @@ Aşağıdaki hazır metni kopyalayıp doğrudan **Description** kutusuna yapış
 ### ADIM 6: Keywords (Anahtar Kelimeler)
 Aşağıdaki kelimeleri teker teker veya virgülle ayırarak girin:
 - `Neural Synthesis`
-- `Zero-Storage AI`
+- `Constant-Storage AI`
 - `Complex Boundary Dynamics`
 - `Lean 4 Formal Verification`
 - `Orbital Error Dynamics`

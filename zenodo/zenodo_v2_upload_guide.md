@@ -38,7 +38,7 @@ Masaüstünüzde yalnızca bu işlem için gereken 4 dosyanın yer aldığı tem
 * **Digital Object Identifier (DOI):** Dokunmayın (Zenodo v2 için otomatik yeni sürüm DOI'si atayacaktır; ana Concept DOI'niz her iki sürümü de kapsar).
 * **Publication date:** Bugünün tarihi (Örn: `2026-09-17`)
 * **Title:**  
-  `Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries`
+  `Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries`
 * **Version:**  
   `2.0.0`
 * **Language:**  
@@ -47,7 +47,7 @@ Masaüstünüzde yalnızca bu işlem için gereken 4 dosyanın yer aldığı tem
   Aşağıdaki iki dilli metni kopyalayıp kutunun içine yapıştırın:
 
 ```markdown
-# Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries
+# Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries
 
 ## What's New in Version 2.0 (Major Revision & Q1 Readiness)
 - **Systems Trade-Off Framing:** Reframed the central research question from raw parameter fitting to fundamental systems architecture: trading deterministic local compute (O(M) escape iterations) for extreme memory footprint elimination (>99.99999998% reduction).

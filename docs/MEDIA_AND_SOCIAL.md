@@ -6,7 +6,7 @@ Social media announcements, X Articles, LinkedIn Pulse essays, Hugging Face show
 
 - **2026-09-23** — MFNS Launch: 24-Byte Coordinate Seed & Zero Persistent DRAM (Patent TR 2026/016285): [https://x.com/pCwOrM/status/2102574580158062854](https://x.com/pCwOrM/status/2102574580158062854)
 - **2026-09-26** — 40-Core HPC Black Hole Evaporation & Unitary Page Curve (0.0000 nats, R^2=0.9822): [https://x.com/pCwOrM/status/2103791299631472777](https://x.com/pCwOrM/status/2103791299631472777)
-- **2026-09-26** — Lean 4 / Mathlib4 Zero-Storage Boundary Proof (0 sorry): [https://x.com/pCwOrM/status/2103799654714585359](https://x.com/pCwOrM/status/2103799654714585359)
+- **2026-09-26** — Lean 4 / Mathlib4 Constant-Storage Boundary Proof (0 sorry): [https://x.com/pCwOrM/status/2103799654714585359](https://x.com/pCwOrM/status/2103799654714585359)
 - **2026-09-29** — Black Hole Firewall Paradox v3.0 (573x shock suppression, Zenodo): [https://x.com/pCwOrM/status/2104862838619586583](https://x.com/pCwOrM/status/2104862838619586583)
 - **2026-09-30** — C^2/Z_9 Kleinian Orbifold Horizon v4.0 Preprint (Zenodo): [https://x.com/pCwOrM/status/2105257869721681983](https://x.com/pCwOrM/status/2105257869721681983)
 - **2026-10-02** — WERR v5.0 Canonical Synthesis (DOI: 10.5281/zenodo.23072120): [https://x.com/pCwOrM/status/2106039838642188792](https://x.com/pCwOrM/status/2106039838642188792)
@@ -26,7 +26,7 @@ Social media announcements, X Articles, LinkedIn Pulse essays, Hugging Face show
 - **2026-09-17** — Mandelbrot Fraktal Noron Sentezi (Zero-VRam) Turkish Article: [https://www.linkedin.com/feed/update/urn:li:activity:7506308387274383361](https://www.linkedin.com/feed/update/urn:li:activity:7506308387274383361)
 - **2026-09-17** — Mandelbrot Fractal Neural Synthesis (Zero-VRAM) English Article: [https://www.linkedin.com/feed/update/urn:li:activity:7506309425582956544](https://www.linkedin.com/feed/update/urn:li:activity:7506309425582956544)
 - **2026-09-25** — Wormhole Error Kernel v1 Conceptual Model Article: [https://www.linkedin.com/feed/update/urn:li:activity:7509373365128683520](https://www.linkedin.com/feed/update/urn:li:activity:7509373365128683520)
-- **2026-09-27** — Zero-Storage Procedural Neural Synthesis & Bare-Metal Gauntlet Article: [https://www.linkedin.com/feed/update/urn:li:activity:7510106618882146306](https://www.linkedin.com/feed/update/urn:li:activity:7510106618882146306)
+- **2026-09-27** — Constant-Storage Procedural Neural Synthesis & Bare-Metal Gauntlet Article: [https://www.linkedin.com/feed/update/urn:li:activity:7510106618882146306](https://www.linkedin.com/feed/update/urn:li:activity:7510106618882146306)
 - **2026-09-30** — Canonical Cumulative Synthesis v5.0 (Black Hole Page Curve) Article: [https://www.linkedin.com/feed/update/urn:li:activity:7510981779143720960](https://www.linkedin.com/feed/update/urn:li:activity:7510981779143720960)
 - **2026-11-09** — Holomorphic Generalized Collatz Dynamics Monograph (20 Lean 4 theorems): [https://www.linkedin.com/feed/update/urn:li:activity:7525490682241822720](https://www.linkedin.com/feed/update/urn:li:activity:7525490682241822720)
 - **2026-11-25** — WERR Lab on Hugging Face Launch (Volkan Dagli): [https://lnkd.in/p/dRrYmETa](https://lnkd.in/p/dRrYmETa)

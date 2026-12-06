@@ -18,7 +18,7 @@
     urlcolor=blue
 }
 
-\title{\textbf{\Large Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries}}
+\title{\textbf{\Large Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries}}
 
 \author{
     \textbf{Volkan Dağlı}\textsuperscript{1,2,*} \quad \textbf{Zerrin Dağlı}\textsuperscript{3} \quad \textbf{Dağhan Dağlı}\textsuperscript{4} \\
@@ -40,7 +40,7 @@
 \end{abstract}
 
 \vspace{0.2cm}
-\noindent\textbf{Keywords:} Fractal Neural Synthesis, Mandelbrot Set, Procedural Weight Generation, Zero-Storage AI, Non-Linear Decision Boundaries, Escape Horizon, Dynamical Systems.
+\noindent\textbf{Keywords:} Fractal Neural Synthesis, Mandelbrot Set, Procedural Weight Generation, Constant-Storage AI, Non-Linear Decision Boundaries, Escape Horizon, Dynamical Systems.
 
 \footnotetext{Source code, replication scripts, empirical benchmark datasets, and interactive simulation suites are publicly available at GitHub repository: \url{https://github.com/pCwOrM/mandelbrot-fractal-neural-synthesis} and project portal: \url{https://pcworm.github.io/mandelbrot-fractal-neural-synthesis/demos/interactive_lab.html}.}
 
@@ -52,7 +52,7 @@ In biological systems, genetic encoding does not store neural connections point-
 
 Fractal geometry, epitomized by the Mandelbrot set \cite{mandelbrot1980fractal, mandelbrot1982fractal}, presents an extreme mathematical realization of this principle: an elementary iterative equation ($z \leftarrow z^2 + c$) generates infinite structural depth, self-similarity across scales, and rich boundary morphology. 
 
-In this work, we investigate a fundamental systems and representation question: \textit{How effectively can procedural parameter derivation from Mandelbrot fractal dynamics approximate non-linear neural decision boundaries, and what is the resulting trade-off between persistent memory elimination and computational latency?} Rather than claiming immediate replacement of large-scale datacenter models, we present a foundational proof-of-concept demonstrating that zero-storage parameterization is mathematically viable on non-linear manifolds, establishing the explicit systems trade-off between constant $O(1)$ storage complexity and procedural generation latency.
+In this work, we investigate a fundamental systems and representation question: \textit{How effectively can procedural parameter derivation from Mandelbrot fractal dynamics approximate non-linear neural decision boundaries, and what is the resulting trade-off between persistent memory elimination and computational latency?} Rather than claiming immediate replacement of large-scale datacenter models, we present a foundational proof-of-concept demonstrating that constant-storage parameterization is mathematically viable on non-linear manifolds, establishing the explicit systems trade-off between constant $O(1)$ storage complexity and procedural generation latency.
 
 \begin{figure}[t]
 \centering
@@ -69,7 +69,7 @@ In this work, we investigate a fundamental systems and representation question: 
 \textbf{FractalNet:} Larsson et al. \cite{larsson2016fractalnet} explored self-similar structural routing within ultra-deep convolutional networks, demonstrating competitive accuracy without residual bypass connections. In FractalNet, however, the individual weights remain conventional backpropagated tensors; only topological wiring is fractal. Our approach focuses specifically on generating the parameter values themselves.
 
 \section{The Escape Horizon \& Error Boundary Principle}
-A central theoretical foundation of this work is the distinction between unconstrained, uniform parameter exploration and boundary-guided non-linear dynamics. In human motor neuroscience \cite{shadmehr2010error}, motor calibration is strongly governed by directional error boundaries (such as avoiding physical collision or tissue damage) rather than isotropic gradient descent. While we introduce this as an intuitive biological parallel, the Mandelbrot escape boundary $\partial \mathcal{M}$ provides an exact mathematical realization of a non-linear decision horizon:
+A central theoretical foundation of this work is the distinction between unconstrained, uniform parameter exploration and boundary-guided non-linear dynamics. In human motor neuroscience \cite{shadmehr2010error}, motor calibration is strongly governed by directional error boundaries (such as avoiding physical collision or tissue damage) rather than isotropic gradient descent. While we introduce this as an intuitive biological parallel, the complex quadratic boundary boundary $\partial \mathcal{M}$ provides an exact mathematical realization of a non-linear decision horizon:
 \begin{equation}
 \partial \mathcal{M} = \left\{ c \in \mathbb{C} : \limsup_{n \to \infty} |z_n| = 2.0 \right\}
 \end{equation}
@@ -430,7 +430,7 @@ To ensure complete open-science verifiability and compliance with rigorous repli
 Every empirical figure and table in this paper is directly verifiable via dedicated scripts in the repository (\texttt{python -m src.evaluation}).
 
 \section{Conclusion}
-This paper establishes that fractal geometry can serve as a functional, multi-dimensional parameter generation engine for artificial neural networks. By validating 4-Quadrant extraction, establishing the $128 \times 128$ resolution standard, proving 24-byte zero-storage operation, and solving non-linear decision tasks with 100\% empirical accuracy, this work provides a rigorous foundation for procedural, chaos-driven neural computing.
+This paper establishes that fractal geometry can serve as a functional, multi-dimensional parameter generation engine for artificial neural networks. By validating 4-Quadrant extraction, establishing the $128 \times 128$ resolution standard, proving 24-byte constant-storage operation, and solving non-linear decision tasks with 100\% empirical accuracy, this work provides a rigorous foundation for procedural, chaos-driven neural computing.
 
 \section*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}
 During the preparation of this work, the authors used AI assistance (Google DeepMind Antigravity / Gemini) in order to assist with LaTeX mathematical typesetting, code documentation, and English language clarity. After using this tool, the authors reviewed, validated, and edited the resulting content, and take full responsibility for the scientific integrity and conclusions of the publication.

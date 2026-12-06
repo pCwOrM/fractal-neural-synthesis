@@ -1346,7 +1346,7 @@
         <button class="btn-copy-cmd" onclick="copyBibtex(this)">📋 Copy BibTeX</button>
       </div>
       <pre style="color: var(--text-main); font-size: 12px; line-height: 1.6; overflow-x: auto;" id="bibtexContent">@article{dagli2026mandelbrot,
-  title     = {Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries},
+  title     = {Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries},
   author    = {Da{\u{g}}l{\i}, Volkan and Da{\u{g}}l{\i}, Zerrin and Da{\u{g}}l{\i}, Da{\u{g}}han},
   journal   = {Zenodo Open Science Research Archive},
   year      = {2026},
@@ -1475,7 +1475,7 @@
       navWerr: "WERR Çekirdeği",
       navAnswerr: "ANSWERR API",
       navSnake: "1v1 Arena",
-      heroBadge: "Sıfır VRAM Meydan Okuması • Hodri Meydan",
+      heroBadge: "Sabit-Depolamalı (O(1)) Meydan Okuması • Hodri Meydan",
       heroTitle: '<span class="gradient-text">0 Bayt VRAM. 0 Bayt Ağırlık.</span><br>2 Milisaniye Altı Mutlak Karar Üstünlüğü.',
       heroDesc: "Modern derin öğrenme dünyası; güvenilir ve kararlı kararlar alabilmek için 80GB H100 GPU'lara, yüzlerce gigabaytlık statik tensör ağırlıklarına ve megavatlarca enerjiye mecbur olduğunuzu iddia ediyor. Bu dayatmayı kökten reddediyoruz. Prosedürel sınır dinamikleri (polinomiyal kaçış çekirdeği) ile güçlendirilen Sistem-1 karar çekirdeğimiz; <strong>0 Bayt kalıcı tensör belleği</strong> ve <strong>%100 matematiksel determinizm</strong> ile mikrosaniyelik omurilik refleksleri üretir.",
       btnViewLeaderboard: "Kafa Kafaya Liderlik Tablosu",
@@ -1500,7 +1500,7 @@
       sec2Title: "Resmi Benchmark Paketleri: %100 Doğrulanmış Telemetri",
       sec2Desc: "Her bir benchmark bağımsız olarak tekrarlanabilir, Git deposunda kayıtlı ve otomatik test koşucularıyla anında doğrulanabilir durumdadır.",
       sec2Badge: "Açık Bilim Doğrulaması",
-      wtCardBody: "8 gerçek dünya web uygulamasında (HackerNews, GitHub, Wikipedia, E-ticaret, Linear vb.) ajan eylemi seçimini ölçen resmi kıyaslama. WERR sıfır hata, sıfır VRAM ve $0 maliyetle tüm 49 görevi çözmüştür.",
+      wtCardBody: "8 gerçek dünya web uygulamasında (HackerNews, GitHub, Wikipedia, E-ticaret, Linear vb.) ajan eylemi seçimini ölçen resmi kıyaslama. WERR sıfır hata, Sabit-Depolamalı (O(1)) ve $0 maliyetle tüm 49 görevi çözmüştür.",
       btnWtIssue: "WindTunnel Issue #25 İncele",
       jevCardBody: "Kesikli karar hızını, tip-güvenli şema sözleşmelerini (<code>noul</code>, <code>choice</code>, <code>score</code>) ve bellek tüketimini ölçen resmi REST tel formatı (<code>POST /v1/systemone</code>) testi. Açık test veri setinde kendi koşumuzla değerlendirilmiştir (<a href=\"https://github.com/fstandhartinger/jevbench/issues/10\" target=\"_blank\" style=\"color: var(--cyan); text-decoration: underline;\">Issue #10</a> incelemesinde).",
       btnJevIssue: "JevBench Issue #10 İncele",
@@ -1571,7 +1571,7 @@ const setTxt = (id, val) => { const el = document.getElementById(id); if (el && 
     setTxt('sec4Desc', t.sec4Desc);
     setTxt('sec5Title', t.sec5Title);
     document.getElementById('sec5Desc').innerHTML = t.sec5Desc;
-    document.title = lang === 'tr' ? 'Sıfır-VRAM Meydan Okuması (The Gauntlet) · FNS & WERR Kıyaslamaları' : 'The Zero-VRAM Gauntlet · FNS & WERR Benchmarks — 0-Byte VRAM vs LLM & RL';
+    document.title = lang === 'tr' ? 'Sabit-Depolamalı (O(1)) Meydan Okuması (The Gauntlet) · FNS & WERR Kıyaslamaları' : 'The Zero-VRAM Gauntlet · FNS & WERR Benchmarks — 0-Byte VRAM vs LLM & RL';
     localStorage.setItem('gauntlet_lang', lang);
   }
 

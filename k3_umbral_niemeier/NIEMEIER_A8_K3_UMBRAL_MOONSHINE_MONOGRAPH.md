@@ -4,7 +4,7 @@
 **Authors:** Volkan Dağlı¹, Dr. Zerrin Dağlı², Dağhan Dağlı³  
 **Contributor:** Bekirhan Dağlı⁴  
 ¹ *Anadolu University, Eskişehir & ITouch Systems Research Group, Mersin, Turkey*  
-² *Mersin University & Yusuf Kalkavan Anatolian High School, Mersin, Turkey*  
+² *Mersin University, Mersin, Turkey*  
 ³ *Toros Science College, Mersin, Turkey*  
 ⁴ *ITouch Systems Infrastructure & Discrete Systems*  
 **Date:** October 12, 2026  

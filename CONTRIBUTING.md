@@ -88,7 +88,7 @@ If your contribution builds upon this research or incorporates parts of the code
 
 ```bibtex
 @article{dagli2026mandelbrot,
-  title={Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries},
+  title={Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries},
   author={Da{\u{g}}l{\u{i}}, Volkan and Da{\u{g}}l{\u{i}}, Zerrin and Da{\u{g}}l{\u{i}}, Da{\u{g}}han},
   year={2026},
   doi={10.5281/zenodo.22774934},

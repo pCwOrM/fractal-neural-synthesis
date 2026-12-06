@@ -14,7 +14,7 @@ Can an entire AI decision model live inside a single 32-byte EVM storage slot?
 
 No off-chain coprocessors. No multi-megabyte weights. Sub-cent intra-block execution inside the very same transaction as the call it protects.
 
-At ITouch Systems, we are proud to introduce Werracle — the zero-storage on-chain AI decision oracle and independent DeFi risk observatory, engineered at Adana Çukurova Technopark.
+At ITouch Systems, we are proud to introduce Werracle — the constant-storage on-chain AI decision oracle and independent DeFi risk observatory, engineered at Adana Çukurova Technopark.
 
 Here is what makes Werracle a fundamental shift in on-chain intelligence:
 

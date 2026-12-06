@@ -1,4 +1,4 @@
-# Zero-Storage Procedural Neural Synthesis via Boundary Dynamics: Formal Verification in Lean 4, Biomimetic Quantum-Resonant Dynamics, and Bare-Metal Gauntlet Validation
+# Constant-Storage Procedural Neural Synthesis via Boundary Dynamics: Formal Verification in Lean 4, Biomimetic Quantum-Resonant Dynamics, and Bare-Metal Gauntlet Validation
 
 **Volkan Dağlı**$^{1,2}$, **Dr. Zerrin Dağlı**$^3$, **Dağhan Dağlı**$^4$  
 *$^1$Anadolu University, Turkey • $^2$ITouch Systems, Turkey • $^3$Mersin University, Turkey • $^4$Toros Science College, Turkey*  

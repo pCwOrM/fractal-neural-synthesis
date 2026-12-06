@@ -28,8 +28,8 @@ Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation via Comp
 
 ### Authors & Affiliations (Online Portal ASCII Standard)
 1. **Volkan Dagli** (`*` Corresponding, ORCID `0009-0000-1587-8703`) — *Anadolu University* (+ *ITouch Systems*)
-2. **Zerrin Dagli** (ORCID `0000-0001-9490-6425`) — *Mersin University* *(Printed PDF also includes Yusuf Kalkavan Anatolian High School, MoNE)*
-3. **Daghan Dagli** (ORCID `0009-0003-2492-8313`) — *Toros University* *(Printed PDF lists Toros Science High School, MEV (Toros University))*
+2. **Zerrin Dagli** (ORCID `0000-0001-9490-6425`) — *Mersin University* **
+3. **Daghan Dagli** (ORCID `0009-0003-2492-8313`) — *Toros University* *(Printed PDF lists Toros University)*
 
 ### Abstract (1,472 Characters — Identical to arXiv:2611.32393 & Zenodo v4.0)
 ```text

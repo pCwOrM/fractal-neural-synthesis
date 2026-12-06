@@ -39,7 +39,7 @@ Masaüstünüzde yükleme için hazır temiz klasör oluşturuldu:
 
 * **Publication date:** `2026-09-22`
 * **Title:**  
-  `Orbital Error Dynamics: Self-Organized Criticality, Ephemeral Parameter Resonance, and Non-Linear Biological Ontologies in Zero-Storage Neural Synthesis`
+  `Orbital Error Dynamics: Self-Organized Criticality, Ephemeral Parameter Resonance, and Non-Linear Biological Ontologies in Constant-Storage Neural Synthesis`
 * **Version:**  
   `3.0.0`
 * **Language:**  
@@ -57,7 +57,7 @@ Masaüstünüzde yükleme için hazır temiz klasör oluşturuldu:
 <p><b>Version 3.0 Revision Notes (Methodological Rigor & Prior Art Integration):</b> This revised preprint incorporates comprehensive peer and community review feedback: (1) <i>Zero Label Leakage Protocol:</i> Test evaluations are conducted in 100% pure feedforward inference with zero test-time gradient steps and zero label access; (2) <i>Consistent Grid Resolution:</i> Standardized sampling resolution to a uniform 32&times;32 grid across training and evaluation; (3) <i>Finite Difference Step & Gradient Dynamics:</i> Verified &delta; = 0.02 traversing discrete pixel boundaries, achieving 0.0% zero-gradient epochs (0/250) and 0.0% Zinc Spark invocations with T = 50 epochs; (4) <i>Rigorous Statistical Reporting:</i> Exact Student-t distributions for N=5 (t_4 = 2.776), paired differences and 95% Confidence Intervals reported for both clean and distribution shift regimes; (5) <i>Literature & Prior Art Integration:</i> Contextualized against intrinsic dimension projections (Li et al., 2018), HyperNetworks (Ha et al., 2017), and HashedNets (Chen et al., 2015), substantiating the distinct O(1) non-linear dynamical formulation and patent claims (TR 2026/016285); and (6) <i>Clarified CD4+ Immune Gating:</i> Formulated as an active cybernetic defense mechanism for online streaming data against anomalous sensory shocks.</p>
 
 <p><b>🏛️ Official Patent Priority Notice:</b><br>
-The procedural weight derivation architectures, the adaptive CD4+ immune gating mask mechanism, and the zero-storage hardware co-processor implementations disclosed in this record and associated preprint files are subject to an official national priority patent application:<br>
+The procedural weight derivation architectures, the adaptive CD4+ immune gating mask mechanism, and the constant-storage hardware co-processor implementations disclosed in this record and associated preprint files are subject to an official national priority patent application:<br>
 • <b>Patent Office:</b> Turkish Patent and Trademark Office (TÜRKPATENT)<br>
 • <b>Application Number:</b> 2026/016285<br>
 • <b>Official Priority Timestamp:</b> September 22, 2026 (14:42:15 UTC+3)<br>
@@ -72,7 +72,7 @@ The procedural weight derivation architectures, the adaptive CD4+ immune gating 
   2. `Dağlı, Zerrin` (Mersin University) — ORCID: `0000-0001-9490-6425`
   3. `Dağlı, Dağhan` (Toros Science College) — ORCID: `0009-0003-2492-8313`
 * **Keywords:**
-  `Orbital Error Dynamics`, `Mandelbrot Fractal Neural Synthesis`, `Zero-Storage AI`, `Self-Organized Criticality`, `Non-Equilibrium Thermodynamics`, `Perturbed Gradient Descent`, `Zinc Spark`, `Enteric Cybernetics`, `CD4+ Immune Gating`, `Non-Linear Manifolds`, `Complex Dynamics`
+  `Orbital Error Dynamics`, `Mandelbrot Fractal Neural Synthesis`, `Constant-Storage AI`, `Self-Organized Criticality`, `Non-Equilibrium Thermodynamics`, `Perturbed Gradient Descent`, `Zinc Spark`, `Enteric Cybernetics`, `CD4+ Immune Gating`, `Non-Linear Manifolds`, `Complex Dynamics`
 * **License:** `Creative Commons Attribution 4.0 International` (CC-BY-4.0)
 
 ### 6. Adım: Yayınlayın (Publish)

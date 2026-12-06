@@ -2,8 +2,8 @@
 
 **Authors:**  
 - **Volkan Dağlı** (Anadolu University & ITouch Systems Research Desk, ORCID: `0009-0000-1587-8703`)  
-- **Zerrin Dağlı** (Mersin University & Yusuf Kalkavan Anadolu Lisesi, ORCID: `0000-0001-9490-6425`)  
-- **Dağhan Dağlı** (Toros Science High School, MEV / Toros University, ORCID: `0009-0003-2492-8313`)  
+- **Zerrin Dağlı** (Mersin University, ORCID: `0000-0001-9490-6425`)  
+- **Dağhan Dağlı** (Toros University, ORCID: `0009-0003-2492-8313`)  
 
 **Infrastructure & Contributor Attribution:** Bekirhan Dağlı (ITouch Systems, Adana Cukurova University Technopark)  
 **Publication Date:** October 24, 2026  

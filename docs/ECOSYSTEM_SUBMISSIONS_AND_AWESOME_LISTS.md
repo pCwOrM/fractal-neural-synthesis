@@ -24,11 +24,11 @@ This document contains pre-formatted Pull Request (PR) snippets, direct submissi
 * **Target Repositories:**
   - [`awesome-decentralized-ai`](https://github.com/topics/decentralized-ai)
   - [`awesome-web3-ai`](https://github.com/topics/web3-ai)
-* **PR / Issue Title:** `Add Werracle: Zero-Storage On-Chain AI Decision Oracle in 32-Byte Slot (~21k gas)`
+* **PR / Issue Title:** `Add Werracle: Constant-Storage On-Chain AI Decision Oracle in 32-Byte Slot (~21k gas)`
 * **Category:** *On-Chain AI / Smart Contract Oracles*
 * **Snippet to Add into `README.md`:**
 ```markdown
-- [Werracle](https://github.com/pCwOrM/werracle) - Zero-storage on-chain AI decision oracle running inside a single 32-byte EVM storage slot (`bytes32`). Uses Q16.16 fixed-point polynomial escape dynamics to execute intra-block reflex triage in 21,438 gas, providing sub-millisecond MEV and flash-loan defense (15x cheaper than ZK-ML).
+- [Werracle](https://github.com/pCwOrM/werracle) - Constant-storage on-chain AI decision oracle running inside a single 32-byte EVM storage slot (`bytes32`). Uses Q16.16 fixed-point polynomial escape dynamics to execute intra-block reflex triage in 21,438 gas, providing sub-millisecond MEV and flash-loan defense (15x cheaper than ZK-ML).
 ```
 
 ---
@@ -50,11 +50,11 @@ This document contains pre-formatted Pull Request (PR) snippets, direct submissi
 * **Target Repositories:**
   - [`svenmanthe/awesome-lean4`](https://github.com/svenmanthe/awesome-lean4)
   - [`leanprover-community/mathlib4`](https://github.com/leanprover-community/mathlib4)
-* **PR / Issue Title:** `Add Zero-Storage Neural Synthesis: Lean 4 Formal Verification (0 sorry) & 40-Core Gauntlet`
+* **PR / Issue Title:** `Add Constant-Storage Neural Synthesis: Lean 4 Formal Verification (0 sorry) & 40-Core Gauntlet`
 * **Category:** *Verified Dynamical Systems / Mathematical AI / Open Science*
 * **Snippet to Add into `README.md`:**
 ```markdown
-- [Zero-Storage Neural Synthesis (Lean 4)](https://doi.org/10.5281/zenodo.22974544) - Machine-verified proof in Lean 4 (Mathlib4, 0 sorry) proving that neural decision boundaries can be synthesized dynamically from boundary dynamics without persistent weight tensors. Validated with a 40-core Dual Xeon gauntlet benchmark (15,397.4 dec/s, 0 Bytes VRAM). [Zenodo: 22974544](https://zenodo.org/records/22974544).
+- [Constant-Storage Neural Synthesis (Lean 4)](https://doi.org/10.5281/zenodo.22974544) - Machine-verified proof in Lean 4 (Mathlib4, 0 sorry) proving that neural decision boundaries can be synthesized dynamically from boundary dynamics without persistent weight tensors. Validated with a 40-core Dual Xeon gauntlet benchmark (15,397.4 dec/s, 0 Bytes VRAM). [Zenodo: 22974544](https://zenodo.org/records/22974544).
 ```
 
 ---

@@ -17,9 +17,9 @@
 ---
 
 ### 🏛️ Mevcut SSRN Makale Ailemiz
-1. 🏛️ **SSRN ID: 7659198** — *Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries*
+1. 🏛️ **SSRN ID: 7659198** — *Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries*
 2. 🛡️ **SSRN ID: 7626279** — *Werracle: Sub-Cent Intra-Block EVM AI Decision Oracle & Flash-Loan Circuit Breaker*
-3. 🎓 **SSRN ID: 7641538** — *Procedural Fractal Pedagogy: Zero-Storage Educational Reflex Engine & 1PL Rasch Benchmarks*
+3. 🎓 **SSRN ID: 7641538** — *Procedural Fractal Pedagogy: Constant-Storage Educational Reflex Engine & 1PL Rasch Benchmarks*
 4. ⚡ **YENİ BAŞVURU (Bu Paket):** *Empirical OEV & Liquidation Dynamics: Protocol Value Recapture in Chainlink SVR and Structural Centralization on Ethereum L1*
 
 ---
@@ -74,13 +74,13 @@ ITouch Systems Cryptoeconomics & DeFi Research Series, No. 2026-02
 * **First Name:** `Zerrin`
 * **Last Name:** `Dağlı`
 * **Primary Affiliation:** `Mersin University, Mersin, Turkey`
-* **Secondary Affiliation:** `Yusuf Kalkavan Anadolu Lisesi, Mersin, Turkey`
+* **Secondary Affiliation:** `Mersin Üniversitesi, Mersin, Turkey`
 * **ORCID:** `0000-0001-9490-6425`
 
 #### Yazar 3:
 * **First Name:** `Dağhan`
 * **Last Name:** `Dağlı`
-* **Primary Affiliation:** `Toros Science High School, MEV (Toros University), Mersin, Turkey`
+* **Primary Affiliation:** `Toros University, Mersin, Turkey`
 * **ORCID:** `0009-0003-2492-8313`
 
 *(Not: SSRN'de yazarların isimlerini arattığınızda önceki makalelerimizden dolayı profilleri anında çıkacaktır; doğrudan ekleyebilirsiniz).*

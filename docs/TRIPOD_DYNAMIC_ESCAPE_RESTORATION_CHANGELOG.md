@@ -10,7 +10,7 @@
 ---
 
 ## 1. Değişikliğin Kapsamı
-WERR mimarisinde 3-ölçekli tripod Mandelbrot kaçış analizi (`0.60x`, `1.00x`, `1.60x` zoom seviyeleri) sonucunda elde edilen `fused_avg_escape` değerinin statik `0.5` sabitine kurban edilmesi sorunu ekosistemdeki tüm repolarda ve sunucu ortamlarında giderildi.
+WERR mimarisinde 3-ölçekli tripod karmaşık kuadratik sınır analizi (`0.60x`, `1.00x`, `1.60x` zoom seviyeleri) sonucunda elde edilen `fused_avg_escape` değerinin statik `0.5` sabitine kurban edilmesi sorunu ekosistemdeki tüm repolarda ve sunucu ortamlarında giderildi.
 
 | Dosya Yolu / Ortam | Eski Durum | Yeni Durum | Durum |
 | :--- | :--- | :--- | :--- |

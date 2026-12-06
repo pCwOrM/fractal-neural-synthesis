@@ -46,11 +46,11 @@ Zenodo'da **"New Upload"** dedikten sonra aşağıdaki alanları birebir doldura
    * **ORCID:** `0009-0000-1587-8703`
 2. **Yazar 2:**
    * **Family Name, Given Names:** `Dağlı, Zerrin`
-   * **Affiliation:** `Mersin University, Mersin, Türkiye & Yusuf Kalkavan Anadolu Lisesi, Mersin, Türkiye`
+   * **Affiliation:** `Mersin University, Mersin, Türkiye & Mersin Üniversitesi, Mersin, Türkiye`
    * **ORCID:** `0000-0001-9490-6425`
 3. **Yazar 3:**
    * **Family Name, Given Names:** `Dağlı, Dağhan`
-   * **Affiliation:** `Toros Science High School, MEV (Toros University), Mersin, Türkiye`
+   * **Affiliation:** `Toros University, Mersin, Türkiye`
    * **ORCID:** `0009-0003-2492-8313`
 
 ---

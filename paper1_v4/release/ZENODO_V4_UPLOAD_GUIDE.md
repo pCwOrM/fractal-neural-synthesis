@@ -13,8 +13,8 @@
 - **Title:** `Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation via Complex Quadratic Boundary Dynamics`
 - **Creators (Online Form ASCII + ROR Selection vs. Printed PDF `Dağlı`):**
   1. `Dagli, Volkan` — ORCID: `0009-0000-1587-8703` — Portal ROR: `Anadolu University` *(2nd: `ITouch Systems, Cukurova University Technopark`)*
-  2. `Dagli, Zerrin` — ORCID: `0000-0001-9490-6425` — Portal ROR: `Mersin University` *(Printed PDF also lists `Yusuf Kalkavan Anatolian High School, Ministry of National Education`)*
-  3. `Dagli, Daghan` — ORCID: `0009-0003-2492-8313` — Portal ROR: `Toros University` *(Printed PDF lists `Toros Science High School, MEV (Toros University)`)*
+  2. `Dagli, Zerrin` — ORCID: `0000-0001-9490-6425` — Portal ROR: `Mersin University` **
+  3. `Dagli, Daghan` — ORCID: `0009-0003-2492-8313` — Portal ROR: `Toros University` *(Printed PDF lists `Toros University`)*
 - **License:** `Creative Commons Attribution 4.0 International (CC-BY-4.0)`
 - **Keywords:** `Fractal Neural Synthesis`, `Procedural Weight Generation`, `Complex Quadratic Boundary Dynamics`, `TinyML`, `Model Compression`, `Random Features`, `Evolution Strategies`
 - **Related Identifiers:**

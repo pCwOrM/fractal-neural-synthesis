@@ -1,4 +1,4 @@
-# 📜 REPLICATION PACKAGE: ZERO-STORAGE PROCEDURAL NEURAL SYNTHESIS VIA BOUNDARY DYNAMICS
+# 📜 REPLICATION PACKAGE: CONSTANT-STORAGE PROCEDURAL NEURAL SYNTHESIS VIA BOUNDARY DYNAMICS
 ### Formal Verification in Lean 4 and Bare-Metal 40-Core Gauntlet Validation
 
 **Authors:** Volkan Dağlı$^{1,2}$, Dr. Zerrin Dağlı$^3$, Dağhan Dağlı$^4$  

@@ -30,7 +30,7 @@ Bu rehber, **Mandelbrot Fractal Neural Synthesis** çalışmanızı CERN destekl
 ### 3. Adım: Temel Bilgileri Doldurun (Otomatik Bilgiler)
 * **Resource type:** `Publication` → `Preprint` (veya `Technical note`)
 * **Title:**  
-  `Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries`
+  `Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries`
 * **Authors (Yazarlar - Zenodo'da Dr. gibi unvanlar yazılmaz, Family name / Given names ayrı kutulardır):**
   1. Family name: `Dağlı`, Given names: `Volkan` • Affiliation: `ITouch Systems, Turkey`
   2. Family name: `Dağlı`, Given names: `Zerrin` • Affiliation: `Mersin University, Mersin, Turkey` • ORCID: `0000-0001-9490-6465`
@@ -43,7 +43,7 @@ Bu rehber, **Mandelbrot Fractal Neural Synthesis** çalışmanızı CERN destekl
 ### 4. Adım: Description Alanına Yapıştırılacak Metin (İki Dilli)
 
 ```markdown
-# Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries
+# Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries
 
 ## English Abstract
 Modern deep learning architectures store billions or trillions of parameters as independent floating-point scalars across dense tensor arrays, trained via backpropagation. While exceptionally capable, this paradigm incurs severe storage footprints, memory bandwidth bottlenecks ("the memory wall"), and excessive energy consumption. 

@@ -1,5 +1,5 @@
 # Elsevier SSRN Yayın Başvuru & Kayıt Rehberi (SSRN Submission Package)
-## Paper 1: Mandelbrot Fractal Neural Synthesis (Zero-Storage AI)
+## Paper 1: Mandelbrot Fractal Neural Synthesis (Constant-Storage AI)
 
 > **🎉 BAŞVURU TAMAMLANDI & TESCİLLENDİ!**  
 > **SSRN Abstract ID:** [7659198](https://papers.ssrn.com/abstract=7659198)  
@@ -7,12 +7,12 @@
 > **Lisans Modeli:** Creative Commons Attribution-NonCommercial-NoDerivs (CC BY-NC-ND)  
 > **Tarih:** 23 Ekim 2026
 
-Bu paket, **Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries** başlıklı temel araştırma makalemizin [Elsevier SSRN (Social Science Research Network)](https://www.ssrn.com/) platformuna yüklenmesi ve tescili için hazırlanmıştır.
+Bu paket, **Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries** başlıklı temel araştırma makalemizin [Elsevier SSRN (Social Science Research Network)](https://www.ssrn.com/) platformuna yüklenmesi ve tescili için hazırlanmıştır.
 
 Ekosistemimizin Elsevier SSRN'deki Güncel Makale Ailesi:
-1. 🏛️ **SSRN Abstract ID: 7659198** — *Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries* ([papers.ssrn.com/abstract=7659198](https://papers.ssrn.com/abstract=7659198))
+1. 🏛️ **SSRN Abstract ID: 7659198** — *Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries* ([papers.ssrn.com/abstract=7659198](https://papers.ssrn.com/abstract=7659198))
 2. 🛡️ **SSRN Abstract ID: 7626279** — *Werracle: Sub-Cent Intra-Block EVM AI Decision Oracle & Flash-Loan Circuit Breaker* ([papers.ssrn.com/abstract=7626279](https://papers.ssrn.com/abstract=7626279))
-3. 🎓 **SSRN Abstract ID: 7641538** — *Procedural Fractal Pedagogy: Zero-Storage Educational Reflex Engine & 1PL Rasch Benchmarks* ([papers.ssrn.com/abstract=7641538](https://papers.ssrn.com/abstract=7641538))
+3. 🎓 **SSRN Abstract ID: 7641538** — *Procedural Fractal Pedagogy: Constant-Storage Educational Reflex Engine & 1PL Rasch Benchmarks* ([papers.ssrn.com/abstract=7641538](https://papers.ssrn.com/abstract=7641538))
 
 ---
 
@@ -29,7 +29,7 @@ Ekosistemimizin Elsevier SSRN'deki Güncel Makale Ailesi:
 
 ### 1. Title (Makale Başlığı)
 ```text
-Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries
+Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries
 ```
 
 ### 2. Working Paper Series / Paper Number (Opsiyonel / Tavsiye Edilen)
@@ -71,7 +71,7 @@ By specifying a 3-parameter coordinate tuple Theta = (c_x, c_y, zoom) in the com
 Key Empirical and Theoretical Findings:
 1. Optimal Pareto Scaling: A 128x128 grid matches the asymptotic precision of 256x256 within +/-0.08% while evaluating 15x faster (~15.6 ms).
 2. Deterministic Logic Resolution: All linearly separable boolean logic gates (AND, OR, NAND, NOR) and the non-linearly separable XOR problem are solved with 100% classification accuracy across all independent random seeds (K=10).
-3. Zero-Storage Scaling: Functional decision units require zero persistent weight tensors, retaining only 24 bytes of coordinate metadata (three Float64 values), exhibiting constant O(1) storage complexity compared to linear O(W) storage in conventional tensor models.
+3. Constant-Storage Scaling: Functional decision units require zero persistent weight tensors, retaining only 24 bytes of coordinate metadata (three Float64 values), exhibiting constant O(1) storage complexity compared to linear O(W) storage in conventional tensor models.
 4. Continuous Non-Convex Manifolds: Evaluated across repeated runs (K=10), procedural networks achieve 99.30% +/- 0.18% accuracy on Two-Moons (N=1000) and 98.50% +/- 0.32% on Two-Spirals (N=200).
 5. Edge Runtime & Ephemeral Buffering: Formulates the Ephemeral Volatile Buffer model for ultra-low-power microcontrollers (STM32L4 sleep retention 330 nA / <1 uW), establishing sub-0.05 ms runtime forward-pass latency with zero persistent Flash memory footprint.
 6. Escape Horizon Principle: Links fractal boundary sharpness (Lyapunov exponent transition lambda = 0) to error-driven motor learning in biological systems and Cybenko universal approximation.
@@ -83,7 +83,7 @@ All simulation scripts, empirical benchmark datasets, and interactive simulation
 
 ### 5. Keywords (Anahtar Kelimeler)
 ```text
-Fractal Neural Synthesis, Mandelbrot Set, Zero-Storage AI, Procedural Weight Derivation, Edge Computing, Non-Linear Decision Boundaries, Complex Dynamical Systems, Escape Horizon Principle, Memory Wall, Embedded Intelligence, Information Systems
+Fractal Neural Synthesis, Mandelbrot Set, Constant-Storage AI, Procedural Weight Derivation, Edge Computing, Non-Linear Decision Boundaries, Complex Dynamical Systems, Escape Horizon Principle, Memory Wall, Embedded Intelligence, Information Systems
 ```
 
 ---
