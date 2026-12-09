@@ -25,10 +25,10 @@ SUITES = [
     },
     {
         "id": "gap-lean4-phase1-2",
-        "title": "GAP -> Lean 4 Computational Group Theory (Phase 1-2, v0.2.0)",
+        "title": "GAP -> Lean 4 Computational Group Theory (Phase 1-2, v2.0.1 / Codebase v0.2.0)",
         "repo": "https://github.com/pCwOrM/gap-lean4-port",
-        "doi": "10.5281/zenodo.23045504",
-        "arxiv": "arXiv:2609.38492",
+        "doi": "10.5281/zenodo.25019442",
+        "arxiv": "arXiv:2609.38492 (v2 submit/8504409)",
         "root": BASE / "gap-lean4-port",
         "glob": "RequestProject/**/*.lean",
     },
@@ -184,7 +184,7 @@ def has_real_sorry(text: str) -> bool:
 def extract_decls_from_text(text: str) -> list[str]:
     decls = []
     for line in text.splitlines():
-        m = re.match(r"^\s*(?:private\s+|protected\s+)?(theorem|lemma)\s+([A-Za-z0-9_'.]+)", line)
+        m = re.match(r"^\s*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+)?(theorem|lemma)\s+([A-Za-z0-9_'.]+)", line)
         if m:
             decls.append(m.group(2))
     return decls
