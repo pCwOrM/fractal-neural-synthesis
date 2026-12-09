@@ -65,6 +65,15 @@ SUITES = [
         "glob": "*.lean",
     },
     {
+        "id": "single-seed-procedural-xor",
+        "title": "Single-Seed Procedural XOR & Complete 16/16 Boolean Expressivity (XorBoundaryProof.lean)",
+        "repo": "https://github.com/pCwOrM/fractal-neural-synthesis",
+        "doi": "10.5281/zenodo.24808068",
+        "arxiv": "arXiv:2612.10752 [cs.LG]",
+        "root": BASE / "wonderful-raman" / "xor_paper_v1" / "lean",
+        "glob": "XorBoundaryProof.lean",
+    },
+    {
         "id": "holomorphic-collatz",
         "title": "Holomorphic Collatz Dynamics & 2-Adic Parity Barrier",
         "repo": "https://github.com/pCwOrM/hermes-verifiable-math",
@@ -75,10 +84,10 @@ SUITES = [
     },
     {
         "id": "werracle-fixedpoint",
-        "title": "Werracle Procedural Boundary, ZMod 9 & Q16.16 Fixed-Point Safety",
+        "title": "Werracle Procedural Boundary, ZMod 9 & Q16.16 Fixed-Point Safety (WerracleProofV3.lean)",
         "repo": "https://github.com/pCwOrM/werracle",
-        "doi": "10.5281/zenodo.22983889",
-        "arxiv": "arXiv:2609.33066 [cs.AI, cs.LO]",
+        "doi": "10.5281/zenodo.24856848",
+        "arxiv": "arXiv:2609.33066v2 [cs.LG]",
         "root": BASE / "werracle" / "formal_proofs",
         "glob": "WerracleProof_40Theorems_DynamicTurnover.lean",
     },
@@ -139,7 +148,7 @@ EXTERNAL_REFERENCE_SUITES = [
         "github_raw": {
             "owner": "google-deepmind",
             "repo": "formal-papers",
-            "branch": "main",
+            "branch": "91adefe6461210c45db016e24d90cbff62062886",
             "paths": [
                 "PaperLib/Dynamics/Complex/MandelbrotSet.lean",
                 "PaperLib/Dynamics/Complex/BoettcherMandelbrot.lean",
