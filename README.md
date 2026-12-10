@@ -127,7 +127,7 @@ The research corpus developed in this repository serves as the foundational theo
 graph TD
     FNS["🏛️ Fractal Neural Synthesis (Central Research Corpus)\npcworm.github.io/fractal-neural-synthesis"]
     
-    FNS -->|"Zero-VRAM Decision Kernel"| WERR["⚡ werr (Open-Source Core)\nwerr.io • GitHub: pCwOrM/werr"]
+    FNS -->|"Constant-Storage Decision Kernel"| WERR["⚡ werr (Open-Source Core)\nwerr.io • GitHub: pCwOrM/werr"]
     FNS -->|"On-Chain Pre-Signing Reflex"| WERRACLE["🔮 Werracle (Web3 Risk Oracle)\nwerracle.io • radar.werracle.com"]
     FNS -->|"Formal Lean 4 Proof Bridge"| LEAN["📐 Lean 4 Formal Verification\ngithub.com/pCwOrM/gap-lean4-port"]
     
@@ -195,7 +195,7 @@ All monographs, formal Lean 4 specifications, and empirical datasets across the 
   * ✅ **[`yh-yao/awesome-edge-ai-agents#13`](https://github.com/yh-yao/awesome-edge-ai-agents/pull/13) & [`#16`](https://github.com/yh-yao/awesome-edge-ai-agents/pull/16):** Featured for both `werr` / `answerr` and `WerreduR` edge reflex engines.
   * ✅ **[`MartinuzziFrancesco/awesome-scientific-machine-learning#9`](https://github.com/MartinuzziFrancesco/awesome-scientific-machine-learning/pull/9) & [`#10`](https://github.com/MartinuzziFrancesco/awesome-scientific-machine-learning/pull/10):** Featured under *Model Discovery*.
   * ✅ **[`meta-introspector/lean-workers-union#2`](https://github.com/meta-introspector/lean-workers-union/pull/2):** Registered verified member (`gap-lean4-port`).
-  * ✅ **Jev Ecosystem & Agentic Benchmarks:** Listed on [`awesome-jev#69`](https://github.com/hellogumbo/awesome-jev/issues/69) / `madewithjev`; **100% (49/49)** on [WindTunnel WebMCP (`3.35 ms`, `0 VRAM`)](https://github.com/nekuda-ai/WindTunnel/issues/25); **100% Tool Schema Adherence (`0.38 ms`)** on [Sierra Tau-Bench](https://github.com/sierra-research/tau-bench/issues/95); **23.74** on [JevBench v1.4.1 (`7.32 ms`)](https://github.com/fstandhartinger/jevbench/issues/10); **38.0× speedup** on [Jevenator 2](https://github.com/mmastrac/jevenator2/issues/1).
+  * ✅ **Jev Ecosystem & Agentic Benchmarks:** Listed on [`boyuh/Awesome-Jev`](https://github.com/boyuh/Awesome-Jev) (ICT-CAS Survey) & [`awesome-jev#69`](https://github.com/hellogumbo/awesome-jev/issues/69) / `madewithjev`; **100% (49/49)** on [WindTunnel WebMCP (`3.35 ms`, `constant-storage`)](https://github.com/nekuda-ai/WindTunnel/issues/25); **100% Tool Schema Adherence (`0.38 ms`)** on [Sierra Tau-Bench](https://github.com/sierra-research/tau-bench/issues/95); **23.74** on [JevBench v1.4.1 (`7.32 ms`)](https://github.com/fstandhartinger/jevbench/issues/10); **38.0× speedup** on [Jevenator 2](https://github.com/mmastrac/jevenator2/issues/1).
   * ✅ **Independent External Research Audit (`PR #9` — [`Moissanite-Labs`](contrib/su2_procedural_transport/README.md)):** Clean-room contribution verifying Paper 1 v4.0 §7.3, documenting the IEEE-754 `float64` $\ell \ge 15$ mantissa collision cliff, contributing an exact log-free $\mathbb{Z}/\mathbb{Q}$ escape-time kernel, and demonstrating **zero-readout (`0 B` readout, `32 B` seed) Procedural `SU(2)` Cayley Transport** on non-Abelian $A_5$ word equivalence (**`92.38% ± 5.16%`**, **`+37.50 pp`** over `SHA-256`, **`+52.38 pp`** over fixed Fourier, and **`+22.88 pp`** over scale-matched Fourier, $p = 0.0016$).
 
 ### 3. Sovereign On-Chain Deployments (`Werrium / $WERR`), Multi-Chain Testnets & Grant Pipelines
