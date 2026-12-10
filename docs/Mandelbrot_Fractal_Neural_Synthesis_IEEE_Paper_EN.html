@@ -11,9 +11,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Primary SEO & Metadata -->
-  <title>IEEE Technical Monograph · FNS — Zero-Storage Procedural Weight Derivation</title>
+  <title>IEEE Technical Monograph · FNS — Constant-Storage Procedural Weight Derivation</title>
   <meta name="description" content="IEEE-format technical monograph on Fractal Neural Synthesis: Zero-storage procedural weight derivation and non-linear decision boundaries via complex polynomial escape dynamics.">
-  <meta name="keywords" content="Fractal Neural Synthesis IEEE Paper, Zero-Storage Procedural Weight Derivation, Polynomial Escape Dynamics, Non-Linear Decision Boundaries">
+  <meta name="keywords" content="Fractal Neural Synthesis IEEE Paper, Constant-Storage Procedural Weight Derivation, Polynomial Escape Dynamics, Non-Linear Decision Boundaries">
   <meta name="author" content="Volkan Dağlı, Zerrin Dağlı, Dağhan Dağlı — ITouch Systems">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://pcworm.github.io/fractal-neural-synthesis/docs/Mandelbrot_Fractal_Neural_Synthesis_IEEE_Paper_EN.html">
@@ -22,14 +22,14 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://pcworm.github.io/fractal-neural-synthesis/docs/Mandelbrot_Fractal_Neural_Synthesis_IEEE_Paper_EN.html">
   <meta property="og:site_name" content="Fractal Neural Synthesis (FNS) · WERR">
-  <meta property="og:title" content="📄 Fractal Neural Synthesis (IEEE Monograph) — Zero-Storage Procedural Weight Derivation">
-  <meta property="og:description" content="Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries via Complex Polynomial Escape Dynamics. Full IEEE technical paper.">
+  <meta property="og:title" content="📄 Fractal Neural Synthesis (IEEE Monograph) — Constant-Storage Procedural Weight Derivation">
+  <meta property="og:description" content="Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries via Complex Polynomial Escape Dynamics. Full IEEE technical paper.">
   <meta property="og:image" content="https://pcworm.github.io/fractal-neural-synthesis/assets/og-image.png">
   <meta property="og:image:secure_url" content="https://pcworm.github.io/fractal-neural-synthesis/assets/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="📄 Fractal Neural Synthesis (IEEE Monograph) — Zero-Storage Procedural Weight Derivation">
+  <meta property="og:image:alt" content="📄 Fractal Neural Synthesis (IEEE Monograph) — Constant-Storage Procedural Weight Derivation">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
 
@@ -39,9 +39,9 @@
   <meta name="twitter:creator" content="@pcworm">
   <meta name="twitter:url" content="https://pcworm.github.io/fractal-neural-synthesis/docs/Mandelbrot_Fractal_Neural_Synthesis_IEEE_Paper_EN.html">
   <meta name="twitter:title" content="📄 Fractal Neural Synthesis | IEEE Technical Monograph (0-Byte VRAM)">
-  <meta name="twitter:description" content="Full IEEE technical monograph: Zero-Storage Procedural Weight Derivation in O(1) memory.">
+  <meta name="twitter:description" content="Full IEEE technical monograph: Constant-Storage Procedural Weight Derivation in O(1) memory.">
   <meta name="twitter:image" content="https://pcworm.github.io/fractal-neural-synthesis/assets/og-image.png">
-  <meta name="twitter:image:alt" content="📄 Fractal Neural Synthesis (IEEE Monograph) — Zero-Storage Procedural Weight Derivation">
+  <meta name="twitter:image:alt" content="📄 Fractal Neural Synthesis (IEEE Monograph) — Constant-Storage Procedural Weight Derivation">
 <style>
   @page {
     size: A4 portrait;
@@ -359,7 +359,7 @@
 <body>
 
 <div class="paper-header">
-  <div class="paper-title">Mandelbrot Fractal Neural Synthesis: Zero-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries</div>
+  <div class="paper-title">Mandelbrot Fractal Neural Synthesis: Constant-Storage Procedural Weight Derivation and Non-Linear Decision Boundaries</div>
   
   <div class="authors-block">
     <span class="author-name">Volkan Dağlı</span><sup>1,2,*</sup> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -375,7 +375,7 @@
     <span class="abstract-heading">Abstract</span>—Modern deep learning architectures store billions or trillions of parameters as independent floating-point scalars across dense tensor arrays, trained via stochastic gradient descent. While remarkably capable, this paradigm incurs immense storage requirements, memory bandwidth bottlenecks (the "memory wall"), and high carbon costs. In this paper, we propose and empirically validate an alternative weight generation paradigm: deriving synaptic weights and threshold biases procedurally from the non-linear visual morphology of the Mandelbrot fractal set (&fnof;<sub>M</sub>). By specifying a 3-parameter coordinate tuple &Theta; = (c<sub>x</sub>, c<sub>y</sub>, zoom) in the complex plane, a 128 &times; 128 pixel patch is sampled via the quadratic escape recurrence z<sub>n+1</sub> = z<sub>n</sub><sup>2</sup> + c. We introduce a <em>4-Quadrant Partitioning</em> method that maps the non-escaping "dark area" (convergent pixel ratio) of four sub-quadrants directly to synaptic weights (w<sub>1</sub>, w<sub>2</sub>, w<sub>3</sub>) and neuron bias (b). Our results show that: (1) a 128 &times; 128 grid represents an optimal Pareto trade-off, matching the convergence precision of 256 &times; 256 within &plusmn;0.08% while evaluating 15 times faster (&sim;15.6 ms); (2) all linearly separable boolean logic gates (AND, OR, NAND, NOR) are solved with 100% classification accuracy; (3) the non-linearly separable XOR problem is resolved with 100% accuracy using a two-layer composite fractal network; and (4) functional decision units require zero persistent weight tensors, retaining only 24 bytes of coordinate metadata (three Float64 values), representing a &gt;99.99999998% storage reduction relative to conventional tensor arrays. Finally, we formulate the "Escape Horizon Principle" linking fractal boundary sharpness to error-driven motor learning in biological systems, and outline prospective implementations on analog optical/photonic processors.
     
     <div class="keywords-block">
-      <span class="keywords-heading">Keywords:</span> Fractal Neural Synthesis, Mandelbrot Set, Procedural Weight Generation, Zero-Storage AI, Non-Linear Decision Boundaries, Escape Horizon, HyperNEAT, Optical Computing.
+      <span class="keywords-heading">Keywords:</span> Fractal Neural Synthesis, Mandelbrot Set, Procedural Weight Generation, Constant-Storage AI, Non-Linear Decision Boundaries, Escape Horizon, HyperNEAT, Optical Computing.
     </div>
 
     <div style="margin-top: 10px; padding-top: 8px; border-top: 0.5px dashed #ccc; font-size: 8.5pt; color: #222;">
@@ -700,7 +700,7 @@
   <p><strong>Steganographic & Obfuscated AI:</strong> Parameter matrices never exist in persistent storage, preventing weight extraction or model theft without private 24-byte coordinate keys.</p>
 
   <h2>VIII. Conclusion</h2>
-  <p>This paper establishes that fractal geometry can serve as a functional, multi-dimensional parameter generation engine for artificial neural networks. By validating 4-Quadrant extraction, establishing the 128 &times; 128 resolution standard, proving 24-byte zero-storage operation, and solving non-linear decision tasks with 100% empirical accuracy, this work provides a rigorous foundation for procedural, chaos-driven neural computing.</p>
+  <p>This paper establishes that fractal geometry can serve as a functional, multi-dimensional parameter generation engine for artificial neural networks. By validating 4-Quadrant extraction, establishing the 128 &times; 128 resolution standard, proving 24-byte constant-storage operation, and solving non-linear decision tasks with 100% empirical accuracy, this work provides a rigorous foundation for procedural, chaos-driven neural computing.</p>
 
   <h2>Acknowledgment</h2>
   <p>The authors acknowledge the computational support and automated pair programming environment provided by Google DeepMind's Antigravity AI framework.</p>
