@@ -1,0 +1,4 @@
+*.lean text eol=lf
+SHA256SUMS.txt text eol=lf
+lean-toolchain text eol=lf
+THEOREM_INVENTORY.json text eol=lf

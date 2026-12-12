@@ -1,0 +1,92 @@
+name: Lean 4.21.0 Standalone Proof Verification
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  pull_request:
+    branches: [ "master", "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-lean4:
+    name: Verify Standalone Lean 4.21.0 Proofs (0 sorry, 0 deps)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Verify SHA-256 Checksums of Frozen Proof Files
+        working-directory: lean
+        run: |
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Audit Static Purity & Theorem Inventory Parity
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, sys
+
+          inv = json.load(open("lean/THEOREM_INVENTORY.json", encoding="utf-8"))
+          for entry in inv["files"]:
+              path = os.path.join("lean", entry["file"])
+              raw = open(path, "rb").read()
+              sha = hashlib.sha256(raw).hexdigest()
+              assert sha == entry["sha256"], f"SHA mismatch for {path}: {sha} != {entry['sha256']}"
+              txt = raw.decode("utf-8")
+
+              # Strip comments for purity audit
+              stripped = re.sub(r"/-[\s\S]*?-/", "", txt)
+              stripped = re.sub(r"--[^\n]*", "", stripped)
+
+              assert not re.search(r"^\s*import\s+", stripped, re.M), f"Unexpected import in {path}"
+              assert not re.search(r"\bsorry\b", stripped), f"Found sorry in {path}"
+              assert not re.search(r"^\s*axiom\s+", stripped, re.M), f"Found custom axiom in {path}"
+              assert "native_decide" not in stripped, f"Found native_decide in {path}"
+              assert "implemented_by" not in stripped, f"Found implemented_by in {path}"
+
+              found = []
+              for lineno, line in enumerate(txt.splitlines(), 1):
+                  m = re.match(r"^(?:private\s+)?(theorem|lemma)\s+([A-Za-z0-9_.]+)", line)
+                  if m:
+                      found.append((m.group(1), m.group(2), lineno))
+
+              expected = [(d["kind"], d["name"], d["line"]) for d in entry["declarations"]]
+              assert found == expected, f"Inventory mismatch in {path}"
+              print(f"AUDIT_OK {entry['file']}: {entry['headline_theorems']} headline + {entry['internal_helpers']} helpers = {entry['total_declarations']} decls | SHA256={sha[:16]}...")
+          PY
+
+      - name: Install Lean 4.21.0 via elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.21.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Verify Lean Toolchain Version
+        run: |
+          lean --version
+
+      - name: Kernel-Check XorBoundaryProof.lean (arXiv:2612.10752)
+        run: |
+          set -o pipefail
+          lean lean/XorBoundaryProof.lean 2>&1 | tee /tmp/xor_check.log
+          if grep -E "warning:|error:|sorryAx|trustCompiler" /tmp/xor_check.log; then
+            echo "FAILED: forbidden diagnostic or axiom detected in XorBoundaryProof.lean"
+            exit 1
+          fi
+          echo "PASS: XorBoundaryProof.lean verified cleanly with 0 warnings, 0 sorry, 0 trustCompiler"
+
+      - name: Kernel-Check WerracleProofV3.lean (arXiv:2609.33066)
+        run: |
+          set -o pipefail
+          lean lean/WerracleProofV3.lean 2>&1 | tee /tmp/werracle_check.log
+          if grep -E "warning:|error:|sorryAx|trustCompiler" /tmp/werracle_check.log; then
+            echo "FAILED: forbidden diagnostic or axiom detected in WerracleProofV3.lean"
+            exit 1
+          fi
+          echo "PASS: WerracleProofV3.lean verified cleanly with 0 warnings, 0 sorry, 0 trustCompiler"

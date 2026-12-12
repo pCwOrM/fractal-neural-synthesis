@@ -1,0 +1,366 @@
+{
+  "schema": "werr.lean4_standalone_inventory.v1",
+  "lean_toolchain": "leanprover/lean4:v4.21.0",
+  "zero_external_dependencies": true,
+  "zero_sorry": true,
+  "files": [
+    {
+      "file": "XorBoundaryProof.lean",
+      "paper": "Paper 22: Single-Seed Procedural XOR & Complete 16/16 Two-Input Boolean Expressivity in Lean 4",
+      "arxiv": "arXiv:2612.10752",
+      "zenodo_doi": "10.5281/zenodo.24808068",
+      "sha256": "d76bf5cdfd2dc3bd001bb03e3d5f6e5e661484ee78b35772def1ce5be354fa81",
+      "bytes": 22026,
+      "lines": 467,
+      "headline_theorems": 27,
+      "internal_helpers": 2,
+      "total_declarations": 29,
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "minsky_papert_1969_xor_impossibility",
+          "line": 34,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "minsky_papert_1969_evalAffine_xor_impossibility",
+          "line": 43,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "minsky_papert_1969_xnor_impossibility",
+          "line": 55,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "minsky_papert_1969_centered_xor_impossibility",
+          "line": 64,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "minsky_papert_1969_centered_xnor_impossibility",
+          "line": 73,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "affine_linear_achieves_three_of_four",
+          "line": 84,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "ExactRat.den_pos",
+          "line": 106,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "minsky_papert_1969_rational_xor_impossibility",
+          "line": 135,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "quadro_xor_exact_spectrum",
+          "line": 276,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "quadro_single_seed_solves_xor",
+          "line": 284,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "quadro_xnor_exact_spectrum",
+          "line": 289,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "quadro_single_seed_solves_xnor",
+          "line": 297,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_00_false",
+          "line": 303,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_01_and",
+          "line": 304,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_02_gt",
+          "line": 305,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_03_proja",
+          "line": 306,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_04_lt",
+          "line": 307,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_05_projb",
+          "line": 308,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_07_or",
+          "line": 309,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_08_nor",
+          "line": 310,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_10_notb",
+          "line": 311,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_11_bimp",
+          "line": 312,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_12_nota",
+          "line": 313,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_13_aimp",
+          "line": 314,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_14_nand",
+          "line": 315,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_15_true",
+          "line": 316,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "complete_16_boolean_expressivity",
+          "line": 342,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "all_16_seeds_fit_in_3_int8_bytes",
+          "line": 432,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "unified_1969_wall_and_procedural_resolution",
+          "line": 445,
+          "role": "headline_theorem"
+        }
+      ]
+    },
+    {
+      "file": "WerracleProofV3.lean",
+      "paper": "Paper 5 v3: Constant-Storage Procedural Synthesis: Lean 4 Verification & Bare-Metal Gauntlet Validation",
+      "arxiv": "arXiv:2609.33066",
+      "zenodo_doi": "10.5281/zenodo.24856848",
+      "sha256": "12b930d5ed3fbe0b463c655a3328bf8388b59f791e7b4009969fc141a15640db",
+      "bytes": 29983,
+      "lines": 602,
+      "headline_theorems": 20,
+      "internal_helpers": 6,
+      "total_declarations": 26,
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "allZMod9_complete",
+          "line": 71,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "zmod9_resonant_additive_closure",
+          "line": 76,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "zmod9_resonant_ideal_absorption",
+          "line": 82,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "zmod9_triadic_projection",
+          "line": 87,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "zmod9_partition_cardinality",
+          "line": 92,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "zmod9_error_kernel_iff_coprime_unit",
+          "line": 99,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "zmod9_unit_group_closure_and_totient",
+          "line": 115,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "orthogonal_8state_autoguard_invariance",
+          "line": 129,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "ediv_squeeze",
+          "line": 154,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "iterate_escape_step_bounds",
+          "line": 193,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "escape_zmod9_bounds",
+          "line": 212,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "escape_werracle_bounds",
+          "line": 222,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sq_nonneg",
+          "line": 232,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_bound_int",
+          "line": 241,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "escape_guard_implies_component_bound",
+          "line": 263,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "step_recurrence_next_state_bound",
+          "line": 296,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "iterate_escape_loop_no_int64_overflow",
+          "line": 346,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "q16_16_numeric_margins",
+          "line": 373,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "sigmoid_bps_tight_range_safety",
+          "line": 400,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "tripod_12pt_tight_bps_and_iters",
+          "line": 461,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "escape_zmod9_complete_spectrum",
+          "line": 484,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "tripod_fixed_risk_decision_sensitivity",
+          "line": 500,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "eth_usdc_default_seed_66_iters",
+          "line": 510,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "evm_opcode_iter_cost_calibrated",
+          "line": 567,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "evm_tripod_view_gas_universal_sub_24k",
+          "line": 576,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "evm_warm_tx_gas_universal_sub_zkml",
+          "line": 590,
+          "role": "headline_theorem"
+        }
+      ]
+    }
+  ]
+}
