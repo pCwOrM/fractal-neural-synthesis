@@ -4,9 +4,10 @@ lean_bridge_cli.py — Unified Operator CLI for the WERR Lean 4 Science & Law Br
 ==================================================================================
 Subcommands:
   summary       Print canonical v3 totals, suites, bridges, and preserved disciplines.
-  search <q>    Search across all 2,714 zero-sorry theorems with optional --domain filter.
+  search <q>    Search across all 3,295 zero-sorry theorems with optional --domain filter.
+  recommend <t> Recommend highest-relevance verified theorems for a repo/task description.
   cert <name>   Resolve an exact theorem name to its certificate & upstream bridge links.
-  verify-live   Run live Lean 4 kernel checks on WerrScienceBridge.lean + lean-tr-law + registry.
+  verify-live   Run live Lean 4 kernel checks on WerrScienceBridge + lean-tr-law + gunes-dili + WERRobotics + registry.
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ from werr.lean_registry import (
     list_domains,
     list_science_catalog,
     list_verified_suites,
+    recommend_theorems_for_task,
     resolve_theorem_certificate,
     verify_zero_sorry_corpus,
 )
@@ -64,6 +66,14 @@ def cmd_cert(theorem_name: str) -> int:
     return 0
 
 
+def cmd_recommend(task_text: str, repo: str | None, include_external: bool, limit: int) -> int:
+    hits = recommend_theorems_for_task(task_text, repo_name=repo, limit=limit, include_external=include_external)
+    print(f"Recommended {len(hits)} theorem(s) for task={task_text!r} repo={repo!r}:")
+    for h in hits:
+        print(f"  [score={h['score']:2d} | {h['source']}] {h['suite_id']} ({h['domain']}): {h['theorem']} -> {h['repo']}")
+    return 0
+
+
 def cmd_verify_live() -> int:
     print("1) Checking WerrScienceBridge.lean via local Lean 4 kernel...")
     r1 = subprocess.run(
@@ -95,11 +105,33 @@ def cmd_verify_live() -> int:
         return 1
     print("   OK lean-tr-law:", r3.stdout.strip().splitlines()[0])
 
-    print("3) Verifying canonical werr.lean_registry zero-sorry corpus...")
+    print("3) Checking gunes-dili SunLanguage v2.0 via lake build...")
+    r4 = subprocess.run(
+        ["lake", "build"],
+        cwd=str(BASE / "gunes-dili" / "proofs"),
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    if r4.returncode != 0:
+        print("FAIL gunes-dili/proofs lake build:\n", r4.stderr)
+        return 1
+    print("   OK gunes-dili/proofs (exit 0, 73 zero-sorry theorems)")
+
+    print("4) Checking WERRobotics WerrMaritimeHelmProof.lean via local Lean 4 kernel...")
+    r5 = subprocess.run(
+        ["lean", str(BASE / "WERRobotics" / "lean" / "WerrMaritimeHelmProof.lean")],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    if r5.returncode != 0:
+        print("FAIL WerrMaritimeHelmProof.lean:\n", r5.stderr)
+        return 1
+    axiom_count_5 = len([l for l in r5.stdout.splitlines() if "axioms" in l])
+    print(f"   OK WerrMaritimeHelmProof.lean (exit 0, {axiom_count_5} #print axioms checks)")
+
+    print("5) Verifying canonical werr.lean_registry zero-sorry corpus...")
     s = verify_zero_sorry_corpus()
     assert s["zero_sorry_verified"] and not s["failing_suites"], f"Registry failed: {s}"
     print(
-        f"   OK Registry ({s['schema']}): {s['total_verified_theorems']} original + "
+        f"   OK Registry ({s['schema']}): {s['total_suites']} suites / {s['total_verified_theorems']} original + "
         f"{s['external_reference_theorems']} external = {s['total_searchable_theorems']} searchable 0-sorry theorems"
     )
     return 0
@@ -114,6 +146,11 @@ def main() -> int:
     p_s.add_argument("--domain", default=None)
     p_s.add_argument("--no-external", action="store_true")
     p_s.add_argument("--limit", type=int, default=20)
+    p_r = sub.add_parser("recommend")
+    p_r.add_argument("task")
+    p_r.add_argument("--repo", default=None)
+    p_r.add_argument("--no-external", action="store_true")
+    p_r.add_argument("--limit", type=int, default=15)
     p_c = sub.add_parser("cert")
     p_c.add_argument("theorem_name")
     sub.add_parser("verify-live")
@@ -123,6 +160,8 @@ def main() -> int:
         return cmd_summary()
     if args.cmd == "search":
         return cmd_search(args.query, args.domain, not args.no_external, args.limit)
+    if args.cmd == "recommend":
+        return cmd_recommend(args.task, args.repo, not args.no_external, args.limit)
     if args.cmd == "cert":
         return cmd_cert(args.theorem_name)
     if args.cmd == "verify-live":

@@ -41,11 +41,24 @@ SYNC_TARGETS: List[Tuple[Path, Path]] = [
     (BASE / "hermes-werracle-guard" / "data" / "lean4_theorem_registry.json", BASE / "hermes-werracle-guard" / "docs" / "LEAN4_ECOSYSTEM_PROOFS.md"),
     (BASE / "fractal-neural-synthesis" / "docs" / "lean4_theorem_registry.json", BASE / "fractal-neural-synthesis" / "docs" / "LEAN4_ECOSYSTEM_PROOFS.md"),
     (BASE / "lean-tr-law" / "docs" / "lean4_theorem_registry.json", BASE / "lean-tr-law" / "docs" / "LEAN4_ECOSYSTEM_PROOFS.md"),
+    (BASE / "gunes-dili" / "docs" / "lean4_theorem_registry.json", BASE / "gunes-dili" / "docs" / "LEAN4_ECOSYSTEM_PROOFS.md"),
+    (BASE / "WERRobotics" / "docs" / "lean4_theorem_registry.json", BASE / "WERRobotics" / "docs" / "LEAN4_ECOSYSTEM_PROOFS.md"),
 ]
 
 THEOREM_RE = re.compile(r"^\s*(?:private\s+|protected\s+)?(?:theorem|lemma)\s+([A-Za-z0-9_.']+)", re.MULTILINE)
 SORRY_RE = re.compile(r"\b(?:sorry|admit)\b")
-ORIGINAL_TRLAW_MARKERS = ("Hierarchy.lean", "AYM.lean", "DeonticTR.lean", "TrLaw/Struct/", "TrLaw/Acts/", "TrLaw/Verify.lean")
+ORIGINAL_TRLAW_MARKERS = (
+    "Hierarchy.lean",
+    "AYM.lean",
+    "DeonticTR.lean",
+    "OpenTexture.lean",
+    "AlgebraicLaw.lean",
+    "TrLaw/Eval.lean",
+    "TrLaw/Struct/",
+    "TrLaw/Acts/",
+    "TrLaw/Corpus/",
+    "TrLaw/Verify.lean",
+)
 
 
 def strip_lean_comments(src: str) -> str:
@@ -81,12 +94,12 @@ def scan_lean_tr_law() -> Tuple[Dict[str, Any], Dict[str, Any]]:
 
     orig_suite = {
         "id": "lean-tr-law",
-        "title": "Lean-TR-Law: Machine-Checked Turkish Legislation (Kelsen Hierarchy, AYM m.153/3, KVKK 6698, TCK 5237)",
+        "title": "Lean-TR-Law: Machine-Checked Turkish Legislation, Human Rights Treaties & Official Gazette Audits (Core Lean 4, Zero Mathlib)",
         "domain": "formal-law-turkish",
         "license": "Apache-2.0",
         "repo": "https://github.com/pCwOrM/lean-tr-law",
         "doi": "https://pcworm.github.io/lean-tr-law/",
-        "arxiv": "Phase 1 Pilot (v0.1.0)",
+        "arxiv": "v0.5.0 (Core Lean 4, Zero Mathlib, Dan Hawkley PR #2 merged)",
         "files_count": len(orig_files),
         "theorems_count": len(orig_thms),
         "real_sorry_files": orig_sorry,
@@ -108,6 +121,137 @@ def scan_lean_tr_law() -> Tuple[Dict[str, Any], Dict[str, Any]]:
         "all_theorems": ext_thms,
     }
     return orig_suite, ext_suite
+
+
+def scan_sun_language() -> Dict[str, Any]:
+    sun_dir = BASE / "gunes-dili" / "proofs" / "SunLanguage"
+    files: List[str] = []
+    thms: List[str] = []
+    sorry_files: List[str] = []
+    for lf in sorted(sun_dir.glob("*.lean")):
+        rel = lf.relative_to(BASE / "gunes-dili").as_posix()
+        clean = strip_lean_comments(lf.read_text(encoding="utf-8"))
+        t = THEOREM_RE.findall(clean)
+        files.append(rel)
+        thms.extend(t)
+        if SORRY_RE.search(clean):
+            sorry_files.append(rel)
+    return {
+        "id": "gunes-dili",
+        "title": "Sun Language (Gunes Dili) v2.0: Deterministic Morphology, F_53 53-TET Field, Sun-Lang Semantics & Ecosystem Bridge",
+        "domain": "linguistics-morphology",
+        "license": "BSL-1.1",
+        "repo": "https://github.com/pCwOrM/gunes-dili",
+        "doi": "https://doi.org/10.5281/zenodo.23273005",
+        "arxiv": "v2.0 (Lean 4.21.0, Zero Dependencies, CI Verified)",
+        "files_count": len(files),
+        "theorems_count": len(thms),
+        "real_sorry_files": sorry_files,
+        "files": files,
+        "all_theorems": thms,
+    }
+
+
+def scan_werrobotics() -> Dict[str, Any]:
+    wm = BASE / "WERRobotics" / "lean" / "WerrMaritimeHelmProof.lean"
+    clean = strip_lean_comments(wm.read_text(encoding="utf-8"))
+    thms = THEOREM_RE.findall(clean)
+    sorry_files = ["lean/WerrMaritimeHelmProof.lean"] if SORRY_RE.search(clean) else []
+    return {
+        "id": "werrobotics-maritime-helm",
+        "title": "WERRobotics Maritime Helm Cybernetics: Z/9Z Closure, Q16.16 Overflow Freedom, GPS/AIS Spoofing Isolation & Pitchfork Deadlock Resolution",
+        "domain": "robotics-maritime-cybernetics",
+        "license": "BSL-1.1 / Open Science",
+        "repo": "https://github.com/pCwOrM/WERRobotics",
+        "doi": "https://github.com/pCwOrM/WERRobotics/blob/main/lean/WerrMaritimeHelmProof.lean",
+        "arxiv": "v2.0 (Lean 4.21.0, Zero Dependencies, TR 2026/020266)",
+        "files_count": 1,
+        "theorems_count": len(thms),
+        "real_sorry_files": sorry_files,
+        "files": ["lean/WerrMaritimeHelmProof.lean"],
+        "all_theorems": thms,
+    }
+
+
+def scan_erdos30_public_safe() -> List[Dict[str, Any]]:
+    """Scan local Erdos #30 Lean 4 artifacts WITHOUT emitting any private repository name or URL."""
+    art_dir = BASE / "erdos30-sidon-publications" / "artifacts"
+    if not art_dir.exists():
+        return []
+
+    def _collect(filenames: List[str]) -> Tuple[List[Dict[str, Any]], List[str], List[str]]:
+        f_entries: List[Dict[str, Any]] = []
+        all_t: List[str] = []
+        s_files: List[str] = []
+        for fn in filenames:
+            p = art_dir / fn
+            if not p.exists():
+                continue
+            clean = strip_lean_comments(p.read_text(encoding="utf-8"))
+            t = THEOREM_RE.findall(clean)
+            f_entries.append({"file": fn, "theorems": len(t)})
+            all_t.extend(t)
+            if SORRY_RE.search(clean):
+                s_files.append(fn)
+        return f_entries, all_t, s_files
+
+    pa_files, pa_thms, pa_sorry = _collect([
+        "Erdos30_Exact_Renewal_2sqrt2_Over_3.lean",
+        "Erdos30_Cyclic_AntiHyperuniformity_And_L2_Stability.lean",
+        "Erdos30_Renewal_ZeroPsi_And_MicroscopicBochner.lean",
+    ])
+    pb_files, pb_thms, pb_sorry = _collect([
+        "Erdos30_Root_Key_Mold.lean",
+    ])
+    w_files, w_thms, w_sorry = _collect([
+        "Erdos30_O_one_RootDisproof_Engine.lean",
+        "Erdos30_Wave42_43_OnePerBlock_And_SparseTail.lean",
+        "Erdos30_Wave44_CarrySum_And_DualResidueBarrier.lean",
+        "Erdos30_Wave45_MasterCarrySum_And_SubgroupObstruction.lean",
+        "Erdos30_Wave46_CyclicUncertainty_And_SpectralIdempotency.lean",
+    ])
+
+    return [
+        {
+            "id": "erdos30-sidon-renewal",
+            "title": "Erdos Problem #30: Closed-Form Renewal Proof of h(N) <= sqrt(N) + (2*sqrt(2)/3) N^(1/4) + 1, Zero-Psi Microscopic Bochner & Cyclic/Linear Anti-Hyperuniformity",
+            "domain": "combinatorics-number-theory",
+            "repo": "https://zenodo.org/records/25064340",
+            "doi": "10.5281/zenodo.25064340",
+            "arxiv": "arXiv:submit/8510442 [cs.LO]",
+            "files_count": len(pa_files),
+            "theorems_count": len(pa_thms),
+            "real_sorry_files": pa_sorry,
+            "files": pa_files,
+            "all_theorems": pa_thms,
+        },
+        {
+            "id": "erdos30-sidon-galois-lasserre",
+            "title": "Erdos Problem #30: Universal-Field Galois Self-Reciprocal Parity, Eisenstein/Gaussian Norms & Lasserre-2 Meta-Barrier",
+            "domain": "combinatorics-number-theory",
+            "repo": "https://zenodo.org/records/25069726",
+            "doi": "10.5281/zenodo.25069726",
+            "arxiv": "arXiv:submit/8511047 [cs.LO]",
+            "files_count": len(pb_files),
+            "theorems_count": len(pb_thms),
+            "real_sorry_files": pb_sorry,
+            "files": pb_files,
+            "all_theorems": pb_thms,
+        },
+        {
+            "id": "erdos30-sidon-waves-42-46",
+            "title": "Erdos Problem #30 (Waves 42-46): O(1) Root-Disproof Engine, Subgroup Carry-Sum Impossibility, Unconditional 1/11 Spatial-Residue Uncertainty & Exact C1 Spectral Idempotency",
+            "domain": "combinatorics-number-theory",
+            "repo": "https://zenodo.org/records/25069726",
+            "doi": "Forthcoming CERN Zenodo Archive (Erdos #30 Series, Waves 42-46)",
+            "arxiv": "Pre-submission Formal Engine Suite (0 sorry, Standard Axioms)",
+            "files_count": len(w_files),
+            "theorems_count": len(w_thms),
+            "real_sorry_files": w_sorry,
+            "files": w_files,
+            "all_theorems": w_thms,
+        },
+    ]
 
 
 def upsert_by_id(items: List[Dict[str, Any]], entry: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -182,17 +326,34 @@ def render_markdown(reg: Dict[str, Any]) -> str:
 def main() -> int:
     reg = json.loads(SEED_JSON.read_text(encoding="utf-8"))
     orig_law, ext_lexifina = scan_lean_tr_law()
+    orig_sun = scan_sun_language()
+    orig_robotics = scan_werrobotics()
+    orig_erdos = scan_erdos30_public_safe()
 
     assert not orig_law["real_sorry_files"], f"Sorry found in lean-tr-law original: {orig_law['real_sorry_files']}"
     assert not ext_lexifina["real_sorry_files"], f"Sorry found in lexifina logic: {ext_lexifina['real_sorry_files']}"
+    assert not orig_sun["real_sorry_files"], f"Sorry found in gunes-dili SunLanguage: {orig_sun['real_sorry_files']}"
+    assert not orig_robotics["real_sorry_files"], f"Sorry found in WERRobotics: {orig_robotics['real_sorry_files']}"
+    for es in orig_erdos:
+        assert not es["real_sorry_files"], f"Sorry found in {es['id']}: {es['real_sorry_files']}"
+
+    # Keep GAP Phase 1-2 metadata current (arXiv:2609.38492v2 / Zenodo v2 25019442)
+    for s in reg.get("suites", []):
+        if s.get("id") == "gap-lean4-phase1-2":
+            s["arxiv"] = "arXiv:2609.38492v2"
+            s["doi"] = "10.5281/zenodo.25019442"
 
     reg["suites"] = upsert_by_id(reg.get("suites", []), orig_law)
+    reg["suites"] = upsert_by_id(reg.get("suites", []), orig_sun)
+    reg["suites"] = upsert_by_id(reg.get("suites", []), orig_robotics)
+    for es in orig_erdos:
+        reg["suites"] = upsert_by_id(reg.get("suites", []), es)
     reg["external_reference_suites"] = upsert_by_id(reg.get("external_reference_suites", []), ext_lexifina)
 
     law_bridge = {
         "id": "bridge-formal-law-tr-lexifina",
         "domain": "formal-law",
-        "bridge_module": "TrLaw/Logic/{Hierarchy,AYM,DeonticTR}.lean + TrLaw/Acts/{Anayasa1982,KVKK6698,TCK5237}.lean",
+        "bridge_module": "TrLaw/Logic/{Hierarchy,AYM,DeonticTR,OpenTexture,AlgebraicLaw}.lean + TrLaw/Acts/*",
         "upstream_suite": "lexifina-lean-us-law-logic",
         "upstream_repo": "https://github.com/lexifina/lean-us-law",
         "license": "Apache-2.0 bridging CC0-1.0",
@@ -211,10 +372,30 @@ def main() -> int:
             "NLaw.complete_iff",
             "sound_iff_no_fault",
         ],
-        "notes": "Bridges Turkish Kelsen 6-tier constitutional hierarchy, AYM m.153/3 deferred annulments, KVKK 6698 Helly fine limits, and TCK m.31 finite-grid age brackets onto the universal CC0-1.0 abstract legal kernel.",
+        "notes": "Bridges Turkish Kelsen constitutional hierarchy, AYM m.153/3 deferred annulments, ECHR/ICCPR human rights treaties, KVKK 6698, TCK 5237, and TTK 6102 Maritime onto the universal CC0-1.0 abstract legal kernel.",
     }
-    bridges = [b for b in reg.get("bridge_links", []) if b.get("upstream_suite") != "lexifina-lean-us-law-logic"]
+    maritime_bridge = {
+        "id": "bridge-maritime-cybernetics-zmod9-q16",
+        "domain": "robotics-maritime-cybernetics",
+        "bridge_module": "WERRobotics/lean/WerrMaritimeHelmProof.lean",
+        "upstream_suite": "operatorphoenix-quadro-vc",
+        "upstream_repo": "https://github.com/OperatorPhoenix/lean4-standalone-proofs",
+        "license": "BSL-1.1 bridging Apache-2.0 / WerrScienceBridge",
+        "werr_theorems": orig_robotics["all_theorems"][:6],
+        "upstream_theorems": [
+            "q16_square_no_int64_overflow",
+            "zmod9_ideal_mul_closed",
+            "zmod9_unit_constructive_inv",
+        ],
+        "notes": "Bridges maritime helm Q16.16 overflow freedom, Z/9Z residue closure, GPS/AIS spoofing isolation (TR 2026/020266), and pitchfork deadlock resolution with WerrScienceBridge and OperatorPhoenix Q16.16 rounding bounds.",
+    }
+    bridges = [
+        b for b in reg.get("bridge_links", [])
+        if b.get("id") not in ("bridge-formal-law-tr-lexifina", "bridge-maritime-cybernetics-zmod9-q16")
+        and b.get("upstream_suite") != "lexifina-lean-us-law-logic"
+    ]
     bridges.append(law_bridge)
+    bridges.append(maritime_bridge)
     reg["bridge_links"] = bridges
 
     catalog = reg.get("science_discipline_catalog", [])
@@ -254,6 +435,11 @@ def main() -> int:
 
     json_txt = json.dumps(reg, indent=2, ensure_ascii=False) + "\n"
     md_txt = render_markdown(reg)
+
+    # Privacy gate: never emit private repo slugs in public registry or markdown
+    for forbidden in ("erdos30-sidon-publications", "readable-physics-wm-bridge"):
+        assert forbidden not in json_txt, f"PRIVACY VIOLATION in JSON: {forbidden}"
+        assert forbidden not in md_txt, f"PRIVACY VIOLATION in MD: {forbidden}"
 
     CANONICAL_JSON.write_text(json_txt, encoding="utf-8")
     CANONICAL_MD.write_text(md_txt, encoding="utf-8")
