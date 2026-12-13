@@ -206,13 +206,13 @@ def lint_text(text: str, platform: str, use_gunes: bool = False) -> Tuple[List[s
         if m:
             errors.append(f"DEPRECATED TERM '{m.group(0)}': {advice}")
 
-    # 5b. Bilingual Naming Gate (WERR-STD-2026-REV4.2): Use 'Sun Language' / 'Sun Language Theory' in English prose
+    # 5b. Bilingual Naming Gate (WERR-STD-2026-REV4.2): Use 'Sun Language' (CS) / 'Sun-Language Theory' (historical) in English prose
     if platform in TECH_PLATFORMS and not detect_turkish(text):
         text_no_urls = re.sub(r"https?://\S+", "", text)
         m_gd = re.search(r"\bg[uü]ne[sş]\s+dili\b", text_no_urls, flags=re.IGNORECASE)
-        if m_gd and not re.search(r"\bsun\s+language\b", text_no_urls, flags=re.IGNORECASE):
+        if m_gd and not re.search(r"\bsun[- ]language\b", text_no_urls, flags=re.IGNORECASE):
             errors.append(
-                f"ENGLISH NAMING GATE (WERR-STD-2026-REV4.2): Found '{m_gd.group(0)}' in English prose without 'Sun Language'. Use 'Sun Language' (engine) or 'Sun Language Theory' (1935 historical framework)."
+                f"ENGLISH NAMING GATE (WERR-STD-2026-REV4.2): Found '{m_gd.group(0)}' in English prose without 'Sun Language'. Use 'Sun Language' (CS/technical engine, short 'Sun-Lang') or 'Sun-Language Theory' (1935 historical/academic framework)."
             )
 
     # 6. Platform Gate: Hard ban cosmic/mystical words on technical platforms
