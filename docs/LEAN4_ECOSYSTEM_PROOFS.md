@@ -1,12 +1,12 @@
 # WERR / Dagli Lab Canonical Lean 4 Science & Law Bridge Proofs
 
-> **Schema:** `werr.lean4_science_bridge.v3` | **Generated (UTC):** `2026-12-11T11:58:56Z` | **Zero-Sorry Verified:** `True`
+> **Schema:** `werr.lean4_science_bridge.v3` | **Generated (UTC):** `2026-12-13T10:22:16Z` | **Zero-Sorry Verified:** `True`
 
 ## Summary Metrics
 
-- **Original Verified Corpus:** `15` suites | `76` files | **`1,061` machine-checked theorems** (`0 real sorry`)
+- **Original Verified Corpus:** `15` suites | `95` files | **`1,461` machine-checked theorems** (`0 real sorry`)
 - **Indexed External Axiom-Free Reference Libraries (Cited Separately with Upstream Licenses):** `4` libraries | `69` files | **`1,653` verified theorems**
-- **Total Searchable `0 sorry` Theorems:** **`2,714`** across **`11` preserved disciplines** and **`5` verified formal bridges**
+- **Total Searchable `0 sorry` Theorems:** **`3,114`** across **`11` preserved disciplines** and **`5` verified formal bridges**
 
 ## 1. Original Verified Suites (`0 real sorry`)
 
@@ -26,7 +26,7 @@
 | `erdos30-sidon-renewal` | `combinatorics-number-theory` | 2 | **70** | https://zenodo.org/records/25064340 |
 | `erdos30-sidon-galois-lasserre` | `combinatorics-number-theory` | 1 | **51** | https://zenodo.org/records/25069726 |
 | `werr-science-bridge` | `cross-domain-bridge` | 1 | **34** | https://github.com/pCwOrM/fractal-neural-synthesis |
-| `lean-tr-law` | `formal-law-turkish` | 8 | **41** | https://github.com/pCwOrM/lean-tr-law |
+| `lean-tr-law` | `formal-law-turkish` | 27 | **441** | https://github.com/pCwOrM/lean-tr-law |
 
 ## 2. Indexed External Axiom-Free Reference Suites (Upstream Libraries)
 
