@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>WERR Lab &amp; ITouch Systems Research Corpus</title>
+    <link>https://pcworm.github.io/fractal-neural-synthesis/corpus.html</link>
+    <description>Official open-science releases, Lean 4 formal verification milestones, and research preprints from ITouch Systems (Cukurova University Technopark) and WERR Lab.</description>
+    <language>en-us</language>
+    <atom:link href="https://pcworm.github.io/fractal-neural-synthesis/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 23 Dec 2026 09:30:00 +0000</lastBuildDate>
+
+    <item>
+      <title>lean-tr-law v0.6.0 &amp; Mutalai v0.3: Machine-Checked Turkish Statutory Law in Core Lean 4</title>
+      <link>https://github.com/pCwOrM/lean-tr-law</link>
+      <guid isPermaLink="true">https://github.com/pCwOrM/lean-tr-law</guid>
+      <pubDate>Tue, 22 Dec 2026 18:00:00 +0000</pubDate>
+      <description>527 zero-sorry theorems across 41 Core Lean 4.21.0 modules (0 Mathlib, 506/506 axiom checks, 30/30 negative controls) paired with Mutalai v0.3 covering 36,996 verified articles across 1,013 Turkish laws.</description>
+    </item>
+
+    <item>
+      <title>Proof-carrying readable programs for continuum physics and foundation models</title>
+      <link>https://doi.org/10.21203/rs.3.rs-12154003/v1</link>
+      <guid isPermaLink="true">https://doi.org/10.21203/rs.3.rs-12154003/v1</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Research Square Preprint (DOI: 10.21203/rs.3.rs-12154003/v1) by Kamer Ali Yuksel, Volkan Dagli, and Daghan Dagli: 73-family physical operator dictionary, lag-1 conservation budgets, and 9 Core Lean 4.21.0 modules.</description>
+    </item>
+
+    <item>
+      <title>Machine-Checked Single-Seed Procedural XOR (v1.0.1 / arXiv:2612.10752)</title>
+      <link>https://doi.org/10.5281/zenodo.24808067</link>
+      <guid isPermaLink="true">https://doi.org/10.5281/zenodo.24808067</guid>
+      <pubDate>Thu, 17 Dec 2026 10:00:00 +0000</pubDate>
+      <description>29 zero-dependency Lean 4.21.0 theorems resolving XOR, XNOR, and all 16/16 two-input Boolean gates from a single 3-scalar procedural seed.</description>
+    </item>
+
+    <item>
+      <title>Sun Language (v2.0): Deterministic Agglutinative Morphology and 53-TET Finite Field in Lean 4</title>
+      <link>https://doi.org/10.5281/zenodo.25154049</link>
+      <guid isPermaLink="true">https://doi.org/10.5281/zenodo.25154049</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+      <description>73 zero-sorry Lean 4.21.0 theorems across 4 zero-dependency modules, 99.28% valid generation on UD Turkish BOUN+IMST, and 53-TET finite-field acoustics.</description>
+    </item>
+
+    <item>
+      <title>Fractal Neural Synthesis (FNS v4.0): Constant-Storage Procedural Weight Derivation</title>
+      <link>https://arxiv.org/abs/2611.32393</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2611.32393</guid>
+      <pubDate>Tue, 24 Nov 2026 12:00:00 +0000</pubDate>
+      <description>Constant-Storage (O(1) / 24-Byte) procedural weight derivation via complex quadratic boundary dynamics (arXiv:2611.32393, Zenodo: 10.5281/zenodo.24495977, SSRN: 7659198).</description>
+    </item>
+  </channel>
+</rss>
