@@ -361,6 +361,321 @@
           "role": "headline_theorem"
         }
       ]
+    },
+    {
+      "file": "PublishedCircuitUnitarity.lean",
+      "paper": "Paper 7 v6.0 companion: Whole-Circuit Unitarity of the Published Yang-Baxter / Cayley Brickwork",
+      "zenodo_doi": "10.5281/zenodo.25433516",
+      "contributor": "Dan Hawkley — research and software contributions using Reading Level Test (RLT)",
+      "license": "CC-BY-4.0",
+      "sha256": "f7f6ff2564f6a0b1c49f8459e64119c4a76d19707b62544a13203b9e00e7fb48",
+      "bytes": 26261,
+      "lines": 475,
+      "headline_theorems": 8,
+      "internal_helpers": 42,
+      "total_declarations": 50,
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "gext",
+          "line": 72,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "add4",
+          "line": 82,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_add",
+          "line": 83,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "add_mul",
+          "line": 84,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_assoc",
+          "line": 85,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_comm",
+          "line": 86,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_left",
+          "line": 87,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "conj_add",
+          "line": 89,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "conj_mul",
+          "line": 90,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "ofInt_mul",
+          "line": 91,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "one_mul",
+          "line": 92,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "set_same",
+          "line": 169,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "set_other",
+          "line": 170,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "set_set",
+          "line": 171,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "set_self",
+          "line": 173,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "set_comm",
+          "line": 177,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "set_left",
+          "line": 182,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "set_three",
+          "line": 184,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "sumBit_congr",
+          "line": 188,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_sumBit",
+          "line": 189,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "sumBit_mul",
+          "line": 190,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "conj_sumBit",
+          "line": 191,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "sumBit_comm",
+          "line": 192,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "sumReg_congr",
+          "line": 195,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "sumReg_add",
+          "line": 196,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "sumReg_mul",
+          "line": 200,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "sumReg_sumBit",
+          "line": 204,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "set_cons_zero",
+          "line": 207,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "set_cons_succ",
+          "line": 211,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_exchange",
+          "line": 218,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "inner_apply1",
+          "line": 231,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "inner_apply2",
+          "line": 238,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "regroup2",
+          "line": 254,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "dagger_apply1",
+          "line": 259,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "dagger_apply2",
+          "line": 271,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "inner_scale",
+          "line": 299,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_preserves_inner",
+          "line": 305,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "circuit_preserves_inner",
+          "line": 313,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "rotation_unitary",
+          "line": 347,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "R_int_unitary",
+          "line": 354,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "D_pos",
+          "line": 357,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "bond_distinct",
+          "line": 375,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "scale_append",
+          "line": 403,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "scale_finRange",
+          "line": 408,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "prodTo_const",
+          "line": 417,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "pow_add",
+          "line": 422,
+          "role": "internal_helper"
+        },
+        {
+          "kind": "theorem",
+          "name": "published_scale",
+          "line": 429,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "published_scale_pos",
+          "line": 441,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "published_circuit_unitary",
+          "line": 453,
+          "role": "headline_theorem"
+        },
+        {
+          "kind": "theorem",
+          "name": "published_bonds_ten",
+          "line": 460,
+          "role": "headline_theorem"
+        }
+      ]
     }
   ]
 }
