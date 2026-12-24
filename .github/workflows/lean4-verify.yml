@@ -90,3 +90,13 @@ jobs:
             exit 1
           fi
           echo "PASS: WerracleProofV3.lean verified cleanly with 0 warnings, 0 sorry, 0 trustCompiler"
+
+      - name: Kernel-Check PublishedCircuitUnitarity.lean (Paper 7 v6.0 companion)
+        run: |
+          set -o pipefail
+          lean lean/PublishedCircuitUnitarity.lean 2>&1 | tee /tmp/circuit_check.log
+          if grep -E "warning:|error:|sorryAx|trustCompiler" /tmp/circuit_check.log; then
+            echo "FAILED: forbidden diagnostic or axiom detected in PublishedCircuitUnitarity.lean"
+            exit 1
+          fi
+          echo "PASS: PublishedCircuitUnitarity.lean verified cleanly with 0 warnings, 0 sorry, 0 trustCompiler"
